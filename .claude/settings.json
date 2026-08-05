@@ -25,7 +25,17 @@
       "Bash(git commit -q -m ' *)",
       "Bash(git remote *)",
       "Bash(GIT_TERMINAL_PROMPT=0 timeout 30 git ls-remote origin)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/zones/__TRACKED_VAR__/dns_records)",
+      "Bash(dig +short kodewari.com A)",
+      "Bash(dig +short kodewari.com CNAME)",
+      "Bash(dig +short www.kodewari.com)",
+      "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" --max-time 12 https://kodewari.com)",
+      "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" --max-time 12 https://www.kodewari.com)",
+      "Bash(curl -s -H 'Authorization: Bearer __TRACKED_VAR__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/services/kodewari)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/settings)",
+      "Bash(curl -s -X DELETE -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/zones/__TRACKED_VAR__/workers/routes/__TRACKED_VAR__)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/domains?service=kodewari)"
     ]
   }
 }
