@@ -1,0 +1,1079 @@
+---
+const apps = [
+	{
+		name: "Duo",
+		eyebrow: "SHARED FINANCE",
+		title: "Money, split fairly.",
+		description:
+			"Duo splits shared expenses proportionally to what each partner earns, tracks savings goals together, and reports back every month. No bank connections — your data stays on your device.",
+		href: "https://duo.kodewari.com",
+		icon: "/duo-icon.png",
+		preview: "/duo-preview.png",
+		accent: "#d4f562",
+		theme: "light",
+		platforms: ["android", "web"],
+	},
+	{
+		name: "Orion",
+		eyebrow: "SOCIAL ASTROLOGY",
+		title: "Birth charts, for groups.",
+		description:
+			"Orion generates real astronomical birth charts, compares compatibility between two people, and reads the dynamics of an entire friend group. No signup, calculated on-device.",
+		href: "https://orion.kodewari.com",
+		icon: "/orion-icon.png",
+		preview: "/orion-preview.png",
+		accent: "#c98bf0",
+		theme: "dark",
+		platforms: ["android"],
+	},
+	{
+		name: "Nova",
+		eyebrow: "IN PROGRESS",
+		title: "Something new.",
+		description: "A third Kodewari app is taking shape. Details soon.",
+		href: null,
+		icon: null,
+		preview: null,
+		accent: "#8fb3ff",
+		theme: "soon",
+		platforms: [],
+	},
+	{
+		name: "Vega",
+		eyebrow: "IN PROGRESS",
+		title: "Something new.",
+		description: "A fourth Kodewari app is taking shape. Details soon.",
+		href: null,
+		icon: null,
+		preview: null,
+		accent: "#ff9d7a",
+		theme: "soon",
+		platforms: [],
+	},
+	{
+		name: "Lyra",
+		eyebrow: "IN PROGRESS",
+		title: "Something new.",
+		description: "A fifth Kodewari app is taking shape. Details soon.",
+		href: null,
+		icon: null,
+		preview: null,
+		accent: "#7ae0c9",
+		theme: "soon",
+		platforms: [],
+	},
+];
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Kodewari — an independent software studio building small, carefully made apps." />
+		<title>Kodewari — Software Studio</title>
+	</head>
+	<body>
+		<main>
+			<div class="frame">
+				<header class="top">
+					<img class="mark" src="/kodewari.svg" alt="Kodewari" />
+				</header>
+
+				<div class="grid">
+					<section class="hero">
+						<h1>
+							Small apps,<br />
+							<span class="dim">built with</span> care.
+						</h1>
+						<p class="lede">
+							Kodewari is an independent software studio. One person, a
+							few ideas, shipped as real products instead of side projects
+							that never leave the drafts folder.
+						</p>
+						<div class="nav">
+							<div class="nav-cluster">
+								<button class="nav-btn" data-scroll="-1" aria-label="Scroll up">&uarr;</button>
+								<div class="nav-row">
+									<button class="nav-btn" data-dir="-1" aria-label="Previous slide">&larr;</button>
+									<button class="nav-btn" data-scroll="1" aria-label="Scroll down">&darr;</button>
+									<button class="nav-btn" data-dir="1" aria-label="Next slide">&rarr;</button>
+								</div>
+							</div>
+							<button class="nav-btn" id="playPause" aria-label="Pause autoplay">
+								<span id="playPauseIcon">&#10073;&#10073;</span>
+							</button>
+						</div>
+					</section>
+
+					<div class="vslider-wrap">
+						<div class="vslider" id="vslider">
+							<div class="vpanel">
+								<div class="slider-wrap">
+									<div class="slider" id="slider">
+										{apps.map((app) => (
+											app.href ? (
+												<a
+													class:list={["card", app.theme]}
+													href={app.href}
+													target="_blank"
+													rel="noopener noreferrer"
+													style={`--accent: ${app.accent}`}
+												>
+													<img class="preview" src={app.preview} alt={`${app.name} preview`} />
+													<div class="card-body">
+														<div class="meta">
+															<span class="eyebrow">{app.eyebrow}</span>
+															<span class="platforms">
+																{app.platforms.includes("android") && (
+																	<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Android app">
+																		<path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 0 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25m10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25" />
+																	</svg>
+																)}
+																{app.platforms.includes("web") && (
+																	<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Web app">
+																		<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8M12 4.04A14.1 14.1 0 0 1 13.9 8h-3.8A14.1 14.1 0 0 1 12 4.04M4.26 14a7.8 7.8 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4Zm.84 2h2.95a15.7 15.7 0 0 0 1.38 3.56A8 8 0 0 1 5.1 16m2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8M12 19.96A14.1 14.1 0 0 1 10.1 16h3.8A14.1 14.1 0 0 1 12 19.96M14.34 14H9.66a14.9 14.9 0 0 1 0-4h4.68a14.9 14.9 0 0 1 0 4m.23 5.56A15.7 15.7 0 0 0 15.95 16h2.95a8 8 0 0 1-4.33 3.56M16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.8 7.8 0 0 1 0 4Z" />
+																	</svg>
+																)}
+															</span>
+														</div>
+														<h2>{app.title}</h2>
+														<p>{app.description}</p>
+														<span class="cta">
+															<img class="app-icon" src={app.icon} alt="" />
+															Open {app.name}
+															<span class="arrow" aria-hidden="true">&rarr;</span>
+														</span>
+													</div>
+												</a>
+											) : (
+												<div
+													class:list={["card", app.theme]}
+													style={`--accent: ${app.accent}`}
+												>
+													<div class="soon-visual" aria-hidden="true">
+														<span class="soon-dot"></span>
+													</div>
+													<div class="card-body">
+														<span class="eyebrow">{app.eyebrow}</span>
+														<h2>{app.title}</h2>
+														<p>{app.description}</p>
+														<span class="cta muted">{app.name} &middot; TBA</span>
+													</div>
+												</div>
+											)
+										))}
+									</div>
+									<div class="dots" id="dots">
+										{apps.map((_, i) => <span class="dot" data-index={i}></span>)}
+									</div>
+								</div>
+							</div>
+
+							<div class="vpanel">
+								<section class="about">
+									<div class="about-figure">
+										<span class="scribble" aria-hidden="true">that's me</span>
+										<svg class="scribble-arrow" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+											<path d="M8 2 C 8 45, 30 60, 46 88" />
+										</svg>
+										<svg class="scribble-tip" viewBox="0 0 20 20" aria-hidden="true">
+											<path d="M2 4 L10 15 L17 6" />
+										</svg>
+										<img class="about-photo" src="/fede.png" alt="Fede" />
+									</div>
+									<div class="about-text">
+										<h2>Hi, I'm Fede.</h2>
+										<p>I'm an <s>indie hacker</s> <strong class="hl">independent developer</strong>. Kodewari is my <strong class="hl">studio of one</strong>: I design, build, and maintain every app that carries this name, from the first line of code to the App Store listing. Everything here started as something I wanted for myself — and I'm sharing it because I think it's <strong class="hl">worth using</strong>. I hope you enjoy them ❤️</p>
+										<a class="about-link" href="https://instagram.com/kodewari_dev" target="_blank" rel="noopener noreferrer">
+											@kodewari_dev <span class="arrow" aria-hidden="true">&rarr;</span>
+										</a>
+									</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<footer class="foot">
+					<span>&copy; 2026 Kodewari</span>
+					<span>Made with ❤️ from Barcelona</span>
+				</footer>
+			</div>
+		</main>
+
+		<script>
+			const slider = document.getElementById("slider") as HTMLElement;
+			const dots = Array.from(document.querySelectorAll<HTMLElement>(".dot"));
+			const dirButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-dir]"));
+			const playPause = document.getElementById("playPause") as HTMLButtonElement;
+			const playPauseIcon = document.getElementById("playPauseIcon") as HTMLElement;
+			const cardCount = dots.length;
+			const AUTOPLAY_MS = 3500;
+
+			// Clone the first and last real cards so the slider can scroll
+			// past either end, then silently snap back to the matching real
+			// card to fake an infinite loop.
+			//
+			// A card is narrower than the viewport, so the card *after* the
+			// snapped one is always partly visible. One trailing clone isn't
+			// enough: while it's snapped, its right-hand neighbour is
+			// whatever padding follows, which reads as a blank gap until the
+			// loop snaps back. Clone every real card after the first too, so
+			// the trailing clone always has a real-looking neighbour, and
+			// pad only the leftover after the last clone so it can still
+			// reach its snapped position instead of being clamped short.
+			const realCards = Array.from(slider.querySelectorAll<HTMLElement>(".card"));
+			const headClones = realCards.map((card) => card.cloneNode(true) as HTMLElement);
+			const tailClone = realCards[realCards.length - 1].cloneNode(true) as HTMLElement;
+			headClones.forEach((clone) => slider.appendChild(clone));
+			slider.insertBefore(tailClone, realCards[0]);
+
+			const sliderSpacer = document.createElement("div");
+			sliderSpacer.setAttribute("aria-hidden", "true");
+			sliderSpacer.style.flex = "0 0 auto";
+			sliderSpacer.style.width = `${Math.max(slider.clientWidth - headClones[0].offsetWidth, 0)}px`;
+			slider.appendChild(sliderSpacer);
+
+			let playing = true;
+			let timer: ReturnType<typeof setInterval> | null = null;
+			let settling = false;
+			// Set while a programmatic scroll is in flight. Reading
+			// currentIndex() mid-animation gives a half-way slot, so a fast
+			// second press would aim from the wrong place; ignore presses
+			// until scrollend clears this.
+			let sliding = false;
+
+			function cardWidth() {
+				const card = slider.querySelector<HTMLElement>(".card");
+				if (!card) return 0;
+				const style = getComputedStyle(slider);
+				const gap = parseFloat(style.columnGap || style.gap || "0");
+				return card.offsetWidth + gap;
+			}
+
+			// Position 0 is the leading clone, 1..cardCount are the real
+			// cards, cardCount + 1 is the trailing clone.
+			function currentSlot() {
+				return Math.round(slider.scrollLeft / cardWidth());
+			}
+
+			function currentIndex() {
+				return (currentSlot() - 1 + cardCount) % cardCount;
+			}
+
+			function updateDots() {
+				const index = currentIndex();
+				dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+			}
+
+			function scrollToSlot(slot: number, behavior: ScrollBehavior) {
+				slider.scrollTo({ left: slot * cardWidth(), behavior });
+			}
+
+			let slideTimer: ReturnType<typeof setTimeout> | null = null;
+
+			function goTo(index: number) {
+				sliding = true;
+				scrollToSlot(index + 1, "smooth");
+				// Safari has no scrollend event, so the lock needs a
+				// fallback release or the arrows would stay dead there.
+				if (slideTimer) clearTimeout(slideTimer);
+				slideTimer = setTimeout(() => { sliding = false; }, 800);
+			}
+
+			function settleLoop() {
+				const slot = currentSlot();
+				if (slot === 0) {
+					settling = true;
+					scrollToSlot(cardCount, "instant");
+					requestAnimationFrame(() => { settling = false; });
+				} else if (slot === cardCount + 1) {
+					settling = true;
+					scrollToSlot(1, "instant");
+					requestAnimationFrame(() => { settling = false; });
+				}
+			}
+
+			function startAutoplay() {
+				stopAutoplay();
+				timer = setInterval(() => goTo(currentIndex() + 1), AUTOPLAY_MS);
+			}
+
+			function stopAutoplay() {
+				if (timer) clearInterval(timer);
+				timer = null;
+			}
+
+			function setPlaying(next: boolean) {
+				playing = next;
+				playPauseIcon.textContent = playing ? "⏸" : "▶";
+				playPause.setAttribute("aria-label", playing ? "Pause autoplay" : "Play autoplay");
+				if (playing) startAutoplay();
+				else stopAutoplay();
+			}
+
+			dirButtons.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					if (sliding) return;
+					goTo(currentIndex() + Number(btn.dataset.dir));
+					setPlaying(false);
+				});
+			});
+
+			scrollToSlot(1, "instant");
+
+			const vslider = document.getElementById("vslider") as HTMLElement;
+			const realVPanels = Array.from(vslider.querySelectorAll<HTMLElement>(".vpanel"));
+			const vpanelCount = realVPanels.length;
+
+			// Same trick as the horizontal slider: clone the first/last
+			// panels so the vertical slide always keeps moving in the
+			// direction the user pressed, then silently snap back to the
+			// matching real panel once the transition ends — no reverse
+			// animation, no restart.
+			// These clones are decorative only (never interacted with), so
+			// strip every id from them — the real panel's slider/dots own
+			// the only live #slider/#dots, and a duplicate id would make
+			// getElementById/querySelectorAll pick the wrong element.
+			function stripIds(el: HTMLElement) {
+				el.removeAttribute("id");
+				el.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+				el.setAttribute("inert", "");
+			}
+
+			// Clone *after* the horizontal slider finished injecting its own
+			// clones and spacer, so the copy isn't a stale snapshot of a
+			// half-built slider.
+			const vHeadClone = realVPanels[0].cloneNode(true) as HTMLElement;
+			const vTailClone = realVPanels[realVPanels.length - 1].cloneNode(true) as HTMLElement;
+			stripIds(vHeadClone);
+			stripIds(vTailClone);
+			vslider.appendChild(vHeadClone);
+			vslider.insertBefore(vTailClone, realVPanels[0]);
+
+			// cloneNode copies markup, not scroll position, so the cloned
+			// apps panel always sat at scrollLeft 0 while the real one was
+			// wherever the user left it. Sliding down landed on that
+			// mismatched copy, then the loop snapped back to the real panel
+			// — the card popping in and vanishing a moment later. Mirror the
+			// live scroll position into the clone before it becomes visible.
+			const clonedSlider = vHeadClone.querySelector<HTMLElement>(".slider");
+			const clonedDots = Array.from(vHeadClone.querySelectorAll<HTMLElement>(".dot"));
+
+			function syncHeadClone() {
+				if (clonedSlider) clonedSlider.scrollLeft = slider.scrollLeft;
+				const index = currentIndex();
+				clonedDots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+			}
+
+			// Slot 0 is the trailing clone, 1..vpanelCount are the real
+			// panels, vpanelCount + 1 is the leading clone.
+			let vslot = 1;
+			let vsettling = false;
+
+			function setVTransform(slot: number, behavior: "smooth" | "instant") {
+				vslider.style.transition = behavior === "smooth" ? "" : "none";
+				vslider.style.transform = `translateY(-${slot * 100}%)`;
+				if (behavior === "instant") {
+					// Force the browser to apply the transform before re-enabling transitions.
+					void vslider.offsetHeight;
+					vslider.style.transition = "";
+				}
+			}
+
+			// Set while the panel transition is running, so a second press
+			// can't start a new slide from a half-way position.
+			let vsliding = false;
+
+			let vslideTimer: ReturnType<typeof setTimeout> | null = null;
+
+			function goToVSlot(nextSlot: number) {
+				// The head clone is about to scroll into view — make it match
+				// the real panel it's standing in for.
+				if (nextSlot === vpanelCount + 1) syncHeadClone();
+				vslot = nextSlot;
+				vsliding = true;
+				setVTransform(vslot, "smooth");
+				// transitionend never fires if the tab is backgrounded
+				// mid-slide; without this the arrows would stay dead.
+				if (vslideTimer) clearTimeout(vslideTimer);
+				vslideTimer = setTimeout(() => { vsliding = false; }, 800);
+			}
+
+			vslider.addEventListener("transitionend", (event) => {
+				// transitionend bubbles: a card hover inside a panel would
+				// otherwise clear the lock mid-slide.
+				if (event.target !== vslider || (event as TransitionEvent).propertyName !== "transform") return;
+				vsliding = false;
+				if (vsettling) return;
+				if (vslot === 0) {
+					vsettling = true;
+					vslot = vpanelCount;
+					setVTransform(vslot, "instant");
+					vsettling = false;
+				} else if (vslot === vpanelCount + 1) {
+					vsettling = true;
+					vslot = 1;
+					setVTransform(vslot, "instant");
+					vsettling = false;
+				}
+			});
+
+			setVTransform(vslot, "instant");
+
+			const scrollButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-scroll]"));
+			scrollButtons.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					if (vsliding) return;
+					goToVSlot(vslot + Number(btn.dataset.scroll));
+					if (Number(btn.dataset.scroll) > 0) setPlaying(false);
+				});
+			});
+
+			dots.forEach((dot, i) => {
+				dot.addEventListener("click", () => {
+					if (sliding) return;
+					goTo(i);
+					setPlaying(false);
+				});
+			});
+
+			playPause.addEventListener("click", () => setPlaying(!playing));
+
+			slider.addEventListener("wheel", () => setPlaying(false), { passive: true });
+			slider.addEventListener("touchstart", () => setPlaying(false), { passive: true });
+
+			slider.addEventListener("scroll", () => requestAnimationFrame(updateDots));
+			slider.addEventListener("scrollend", () => {
+				if (!settling) settleLoop();
+				sliding = false;
+			});
+			updateDots();
+			setPlaying(true);
+		</script>
+	</body>
+</html>
+
+<style>
+	:global(html, body) {
+		margin: 0;
+		height: 100%;
+		overflow: hidden;
+		background: #17181a;
+		color: #0c0c0d;
+		font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+	}
+
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	main {
+		height: 100dvh;
+		width: 100vw;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(0.75rem, 2vw, 1.75rem);
+	}
+
+	.frame {
+		--pad: clamp(1.5rem, 3vw, 3rem);
+		/* border-box border eats 1px of the content area the negative
+		   margins below try to bleed into — add it back so the slider
+		   reaches the true outer edge instead of stopping 1px short. */
+		--edge-bleed: calc(-1 * (var(--pad) + 1px));
+		width: 100%;
+		height: 100%;
+		max-width: 1400px;
+		background: #fbfbfa;
+		border-radius: 28px;
+		border: 1px solid #ececeb;
+		display: flex;
+		flex-direction: column;
+		padding: var(--pad);
+		opacity: 0;
+		animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	.top {
+		display: flex;
+		align-items: center;
+		/* Locked to the old text-mark height so a bigger logo can't steal
+		   rows from .grid — the logo overflows out of this box instead. */
+		height: clamp(1.1rem, 2vw, 1.5rem);
+		flex: 0 0 auto;
+	}
+
+	.mark {
+		--mark-h: clamp(4.5rem, 8.5vw, 8rem);
+		height: var(--mark-h);
+		width: auto;
+		display: block;
+		/* Bleed mostly downward: the frame has little headroom above the
+		   header, and .grid's top margin absorbs the overflow below. */
+		margin-top: calc(-0.3 * (var(--mark-h) - clamp(1.1rem, 2vw, 1.5rem)));
+		margin-bottom: calc(-0.7 * (var(--mark-h) - clamp(1.1rem, 2vw, 1.5rem)));
+	}
+
+	.grid {
+		flex: 1 1 auto;
+		display: grid;
+		grid-template-columns: minmax(260px, 1fr) 2fr;
+		gap: clamp(1rem, 1.6vw, 1.5rem);
+		margin-top: clamp(1.5rem, 3vh, 2.5rem);
+		min-height: 0;
+	}
+
+	.hero {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 1.25rem;
+		padding-right: 1rem;
+	}
+
+	.nav {
+		display: flex;
+		align-items: flex-end;
+		gap: 1rem;
+		margin-top: 0.5rem;
+	}
+
+	.nav-cluster {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.nav-row {
+		display: flex;
+		gap: 0.4rem;
+	}
+
+	.nav-btn {
+		width: 40px;
+		height: 40px;
+		border-radius: 999px;
+		border: 1px solid #e2e2e0;
+		background: #fff;
+		color: #0c0c0d;
+		font-size: 1rem;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+	}
+
+	.nav-btn:hover {
+		background: #0c0c0d;
+		color: #fff;
+		border-color: #0c0c0d;
+		transform: translateY(-1px);
+	}
+
+	.hero h1 {
+		margin: 0;
+		font-size: clamp(2rem, 3.4vw, 3.1rem);
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		font-weight: 600;
+		color: #0c0c0d;
+	}
+
+	.hero h1 .dim {
+		color: #b6b6b2;
+		font-weight: 500;
+	}
+
+	.lede {
+		margin: 0;
+		max-width: 34ch;
+		font-size: clamp(0.9rem, 1vw, 1.02rem);
+		line-height: 1.55;
+		color: #6b6b68;
+	}
+
+	.vslider-wrap {
+		min-height: 0;
+		min-width: 0;
+		margin-right: var(--edge-bleed);
+		overflow: hidden;
+	}
+
+	.vslider {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.vpanel {
+		flex: 0 0 100%;
+		min-height: 0;
+		display: flex;
+	}
+
+	.slider-wrap {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-height: 0;
+		min-width: 0;
+		width: 100%;
+		gap: 0.9rem;
+	}
+
+	.slider {
+		flex: 1 1 auto;
+		display: flex;
+		gap: clamp(1rem, 1.6vw, 1.5rem);
+		min-height: 0;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.slider::-webkit-scrollbar {
+		display: none;
+	}
+
+	.dots {
+		flex: 0 0 auto;
+		display: flex;
+		justify-content: center;
+		gap: 0.5rem;
+		padding-right: var(--pad);
+	}
+
+	.dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: #dedede;
+		cursor: pointer;
+		transition: background 0.25s ease, width 0.25s ease;
+	}
+
+	.dot.active {
+		background: #0c0c0d;
+		width: 18px;
+	}
+
+	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		flex: 0 0 min(78%, 460px);
+		scroll-snap-align: start;
+		border-radius: 22px;
+		text-decoration: none;
+		overflow: hidden;
+		min-height: 0;
+		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.card:hover {
+		transform: translateY(-4px);
+	}
+
+	.card.dark {
+		background: #101012;
+		color: #f2f2f0;
+	}
+
+	.card.light {
+		background: #f0f0ee;
+		color: #0c0c0d;
+	}
+
+	.card.soon {
+		background: #101012;
+		color: #f2f2f0;
+		cursor: default;
+	}
+
+	.card.soon:hover {
+		transform: none;
+	}
+
+	.soon-visual {
+		flex: 1 1 auto;
+		min-height: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background:
+			repeating-linear-gradient(
+				135deg,
+				rgba(255, 255, 255, 0.035) 0 2px,
+				transparent 2px 14px
+			);
+	}
+
+	.soon-dot {
+		width: 14px;
+		height: 14px;
+		border-radius: 999px;
+		background: var(--accent);
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+		animation: pulse 2.2s ease-in-out infinite;
+	}
+
+	@keyframes pulse {
+		0% {
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+		}
+		70% {
+			box-shadow: 0 0 0 22px color-mix(in srgb, var(--accent) 0%, transparent);
+		}
+		100% {
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+		}
+	}
+
+	.cta.muted {
+		color: rgba(242, 242, 240, 0.4);
+		font-weight: 500;
+	}
+
+	.preview {
+		flex: 1 1 auto;
+		width: 100%;
+		min-height: 0;
+		object-fit: cover;
+		object-position: top center;
+	}
+
+	.card.dark .preview {
+		object-position: center 15%;
+	}
+
+	.card-body {
+		flex: 0 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.25rem 1.4rem 1.5rem;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.platforms {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		opacity: 0.45;
+	}
+
+	.plat {
+		width: 15px;
+		height: 15px;
+		fill: currentColor;
+	}
+
+	.eyebrow {
+		align-self: flex-start;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: #0c0c0d;
+		background: var(--accent);
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+	}
+
+	.card-body h2 {
+		margin: 0;
+		font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+		letter-spacing: -0.01em;
+		font-weight: 600;
+	}
+
+	.card.dark .card-body p {
+		color: rgba(242, 242, 240, 0.55);
+	}
+
+	.card.light .card-body p {
+		color: rgba(12, 12, 13, 0.55);
+	}
+
+	.card-body p {
+		margin: 0;
+		font-size: 0.82rem;
+		line-height: 1.5;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.cta {
+		margin-top: 0.6rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+
+	.app-icon {
+		width: 20px;
+		height: 20px;
+		border-radius: 6px;
+	}
+
+	.arrow {
+		color: var(--accent);
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.card:hover .arrow {
+		transform: translateX(4px);
+	}
+
+	.about {
+		flex: 1 1 auto;
+		width: 100%;
+		margin-right: var(--pad);
+		display: flex;
+		/* Photo is a transparent cut-out: sit it on the card floor rather
+		   than centring it, so it reads as standing in the card. */
+		align-items: flex-end;
+		justify-content: center;
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		background: #f0f0ee;
+		border-radius: 22px;
+		padding: clamp(1.5rem, 3vw, 3rem);
+		/* Bottom padding is on the text instead — the photo bleeds to the
+		   edge, and overflow keeps it inside the rounded corners. */
+		padding-bottom: 0;
+		overflow: hidden;
+	}
+
+	/* Column so the handwritten note can use the empty space above the
+	   cut-out instead of overlapping it. */
+	/* space-between pins the note to the top of the card while the cut-out
+	   stays on the floor, so the empty area above the photo is used. */
+	.about-figure {
+		flex: 0 0 auto;
+		max-width: 42%;
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		padding-top: clamp(0.5rem, 2vh, 1.5rem);
+	}
+
+	.scribble {
+		flex: 0 0 auto;
+		font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+		font-size: clamp(1rem, 1.8vw, 1.5rem);
+		color: #6b6b68;
+		transform: rotate(-7deg);
+		white-space: nowrap;
+	}
+
+	/* Curved arrow bridging note and photo. It flexes to whatever gap is
+	   left over, so it always reaches the cut-out instead of stopping
+	   short at a fixed height. preserveAspectRatio="none" lets the curve
+	   stretch with it. */
+	.scribble-arrow {
+		flex: 1 1 auto;
+		width: clamp(45px, 6vw, 80px);
+		min-height: 0;
+		margin-left: clamp(10px, 3vw, 40px);
+		fill: none;
+		stroke: #c2c2be;
+		stroke-width: 2;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.scribble-tip {
+		flex: 0 0 auto;
+		width: clamp(14px, 1.4vw, 20px);
+		margin-left: clamp(45px, 9vw, 105px);
+		margin-top: -4px;
+		fill: none;
+		stroke: #c2c2be;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.about-photo {
+		width: auto;
+		height: clamp(200px, 30vh, 340px);
+		max-width: 100%;
+		object-fit: contain;
+		object-position: bottom;
+		flex: 0 1 auto;
+		min-height: 0;
+	}
+
+	.about-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding-bottom: clamp(1.5rem, 3vw, 3rem);
+	}
+
+	.about-text h2 {
+		margin: 0;
+		font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: #0c0c0d;
+	}
+
+	.about-text p {
+		margin: 0;
+		max-width: 56ch;
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: #6b6b68;
+	}
+
+	.about-text p strong {
+		font-weight: 600;
+		color: #0c0c0d;
+	}
+
+	/* Marker highlight: a background stripe sitting on the baseline, so it
+	   reads as swiped over the words rather than as a filled box. */
+	.about-text p .hl {
+		background: linear-gradient(transparent 55%, #ffe27a 55%);
+		padding: 0 0.15em;
+	}
+
+	/* Struck-through "wrong" version, dimmed so the correction reads louder. */
+	.about-text p s {
+		color: #b6b6b2;
+		text-decoration-color: #d94f4f;
+		text-decoration-thickness: 1.5px;
+	}
+
+	.about-link {
+		margin-top: 0.2rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		width: fit-content;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: #0c0c0d;
+		text-decoration: none;
+	}
+
+	.about-link .arrow {
+		color: #b6b6b2;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.about-link:hover .arrow {
+		transform: translateX(4px);
+	}
+
+	.foot {
+		flex: 0 0 auto;
+		margin-top: clamp(1rem, 2vh, 1.5rem);
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.75rem;
+		color: #a8a8a4;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+			filter: blur(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.frame {
+			animation: none;
+			opacity: 1;
+			filter: none;
+		}
+	}
+
+	@media (max-width: 900px) {
+		main {
+			overflow-y: auto;
+			align-items: flex-start;
+			padding: 0;
+		}
+
+		:global(html, body) {
+			overflow-y: auto;
+			height: auto;
+		}
+
+		.frame {
+			height: auto;
+			min-height: 100dvh;
+			border-radius: 0;
+			border: none;
+		}
+
+		.grid {
+			grid-template-columns: 1fr;
+		}
+
+		.card {
+			min-height: 360px;
+			flex-basis: 84%;
+		}
+
+		.hero {
+			padding-right: 0;
+		}
+
+		.about {
+			/* Stack text over photo so the cut-out still lands on the floor. */
+			flex-direction: column-reverse;
+			align-items: center;
+			text-align: left;
+			justify-content: flex-end;
+			gap: 0.5rem;
+		}
+
+		.about-figure {
+			max-width: 70%;
+			align-self: auto;
+			padding-top: 0;
+		}
+
+		.scribble-arrow {
+			flex: 0 0 auto;
+			height: 45px;
+		}
+
+		.about-photo {
+			height: clamp(140px, 22vh, 220px);
+		}
+
+		.about-text {
+			padding-bottom: 0;
+			align-self: flex-start;
+		}
+	}
+</style>

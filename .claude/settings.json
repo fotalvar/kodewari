@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node /private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/a0ddbba4-b38c-4b15-bbcf-503e55304957/scratchpad/verify.mjs)",
+      "Bash(node verify.mjs)",
+      "Bash(node verify2.mjs)",
+      "Bash(node -e ' *)",
+      "Bash(node verify3.mjs)",
+      "Bash(node verify4.mjs)",
+      "Bash(node verify5.mjs)",
+      "Bash(node verify6.mjs)",
+      "Bash(node verify7.mjs)",
+      "Bash(node /private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/99207684-bac8-436c-be62-babe5980b9f0/scratchpad/slots.mjs)",
+      "Bash(node -e \"console.log\\(require\\('./package.json'\\).devDependencies, require\\('./package.json'\\).dependencies\\)\")",
+      "Bash(node /private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/99207684-bac8-436c-be62-babe5980b9f0/scratchpad/vclone.mjs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4331/)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(python3 -c ' *)",
+      "Bash(perl -0pi -e 's/\\(\\\\t\\\\ttheme: \"soon\",\\\\n\\)/$1\\\\t\\\\tplatforms: [],\\\\n/g' src/pages/index.astro)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/33e40c32-d56e-4065-9256-6f8c3ab649e2/scratchpad/bio2.png --window-size=1400,900 --virtual-time-budget=8000 --hide-scrollbars http://localhost:4321/__bio.html)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/33e40c32-d56e-4065-9256-6f8c3ab649e2/scratchpad/bio3.png --window-size=1400,900 --virtual-time-budget=9000 --hide-scrollbars http://localhost:4399/__bio.html)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Bash(git init *)",
+      "Bash(git commit -q -m ' *)",
+      "Bash(git remote *)",
+      "Bash(GIT_TERMINAL_PROMPT=0 timeout 30 git ls-remote origin)",
+      "Bash(git commit *)"
+    ]
+  }
+}
