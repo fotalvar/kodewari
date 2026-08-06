@@ -35,7 +35,11 @@
       "Bash(curl -s -H 'Authorization: Bearer __TRACKED_VAR__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/services/kodewari)",
       "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/settings)",
       "Bash(curl -s -X DELETE -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/zones/__TRACKED_VAR__/workers/routes/__TRACKED_VAR__)",
-      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/domains?service=kodewari)"
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/domains?service=kodewari)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/deployments)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/versions/__TRACKED_VAR__)",
+      "Bash(perl -0pi -e 's/setPlaying\\\\\\(false\\\\\\)/stopAutoplay\\(\\)/g; s/setPlaying\\\\\\(true\\\\\\)/startAutoplay\\(\\)/g' src/pages/index.astro)",
+      "Bash(grep -o 'fill=\"[^\"]*\"\\\\|stroke=\"[^\"]*\"\\\\|#[0-9a-fA-F]\\\\{3,8\\\\}' /Users/fede/Desktop/kodewari_home/public/kodewari.svg)"
     ]
   }
 }
