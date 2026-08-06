@@ -39,7 +39,8 @@
       "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/deployments)",
       "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/versions/__TRACKED_VAR__)",
       "Bash(perl -0pi -e 's/setPlaying\\\\\\(false\\\\\\)/stopAutoplay\\(\\)/g; s/setPlaying\\\\\\(true\\\\\\)/startAutoplay\\(\\)/g' src/pages/index.astro)",
-      "Bash(grep -o 'fill=\"[^\"]*\"\\\\|stroke=\"[^\"]*\"\\\\|#[0-9a-fA-F]\\\\{3,8\\\\}' /Users/fede/Desktop/kodewari_home/public/kodewari.svg)"
+      "Bash(grep -o 'fill=\"[^\"]*\"\\\\|stroke=\"[^\"]*\"\\\\|#[0-9a-fA-F]\\\\{3,8\\\\}' /Users/fede/Desktop/kodewari_home/public/kodewari.svg)",
+      "Bash(perl -0pi -e 's{<br />Espero que las disfrutes}{<br class=\"gap\" />Espero que las disfrutes}; s{<br />Espero que les gaudeixis}{<br class=\"gap\" />Espero que les gaudeixis}; s{<br />I hope you enjoy them}{<br class=\"gap\" />I hope you enjoy them};' src/pages/index.astro)"
     ]
   }
 }
