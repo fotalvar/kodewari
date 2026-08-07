@@ -115,7 +115,7 @@ const cta = { es: "Abrir", ca: "Obrir", en: "Open" };
 // Index 0 is the default pair that renders server-side.
 const personas = [
 	{
-		img: "/fede.png",
+		img: "/fede.webp",
 		label: {
 			es: "un tío con un portátil",
 			ca: "un tio amb un portàtil",
@@ -123,7 +123,7 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-spiderman.png",
+		img: "/fede-spiderman.webp",
 		label: {
 			es: "un superhéroe encubierto",
 			ca: "un superheroi encobert",
@@ -131,7 +131,7 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-yoda.png",
+		img: "/fede-yoda.webp",
 		label: {
 			es: "un aprendiz de jedi",
 			ca: "un aprenent de jedi",
@@ -139,7 +139,7 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-chef.png",
+		img: "/fede-chef.webp",
 		label: {
 			es: "el chef del grupo",
 			ca: "el xef del grup",
@@ -147,7 +147,7 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-coffee.png",
+		img: "/fede-coffee.webp",
 		label: {
 			es: "adicto al café y al dulce",
 			ca: "addicte al cafè i al dolç",
@@ -164,8 +164,8 @@ const apps = [
 		name: "Duo",
 		key: "duo",
 		href: "https://duo.kodewari.com",
-		icon: "/duo-icon.png",
-		preview: "/duo-preview.png",
+		icon: "/duo-icon.webp",
+		preview: "/duo-preview.webp",
 		accent: "#d4f562",
 		theme: "light",
 		platforms: ["android", "web"],
@@ -174,8 +174,8 @@ const apps = [
 		name: "Orion",
 		key: "orion",
 		href: "https://orion.kodewari.com",
-		icon: "/orion-icon.png",
-		preview: "/orion-preview.png",
+		icon: "/orion-icon.webp",
+		preview: "/orion-preview.webp",
 		accent: "#c98bf0",
 		theme: "dark",
 		platforms: ["android"],
@@ -234,6 +234,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{/* Fetched before the CSS that references it, so the first paint is
+		    already in Inter rather than swapping a frame later. */}
+		<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={s("meta.description")} data-i18n="meta.description" data-i18n-attr="content" />
@@ -244,7 +247,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		<main>
 			<div class="frame">
 				<header class="top">
-					<img class="mark" src="/kodewari.svg" alt="Kodewari" />
+					<img class="mark" src="/kodewari.svg" alt="Kodewari" fetchpriority="high" />
 					<div class="langs" role="group" aria-label={s("a11y.lang")} data-i18n="a11y.lang" data-i18n-attr="aria-label">
 						{LOCALES.map((loc) => (
 							<button
@@ -289,8 +292,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 													rel="noopener noreferrer"
 													style={`--accent: ${app.accent}`}
 												>
-													<img class="preview" src={app.preview} alt={`${app.name} preview`} />
-													<img class="app-icon" src={app.icon} alt="" />
+													<img class="preview" src={app.preview} alt={`${app.name} preview`} loading="lazy" decoding="async" />
+													<img class="app-icon" src={app.icon} alt="" loading="lazy" decoding="async" />
 													<div class="card-body">
 														<div class="meta">
 															<span class="eyebrow" data-i18n={`${app.key}.eyebrow`}>{s(`${app.key}.eyebrow`)}</span>
@@ -462,16 +465,13 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				});
 			});
 
-			// The hero authored inside the vertical slider is panel 1 on mobile.
-			// On desktop it belongs in the left grid column instead, so the
-			// vertical cycle there is apps -> bio, exactly as before. Moving
-			// the node (rather than duplicating the markup) keeps one copy of
-			// the text, so the i18n switcher has a single target.
+			// The hero is panel 1 on mobile; on desktop it moves into the left
+			// grid column, leaving the cycle as apps -> bio. Moving the node
+			// rather than duplicating it keeps one i18n target.
 			//
-			// This runs before the slider clones anything: the clone/count
-			// logic below reads .vpanel once, so the panel set has to be final
-			// by then. A viewport that crosses the breakpoint afterwards
-			// reloads instead — see the matchMedia listener at the bottom.
+			// Must run before any cloning below — the panel set has to be final
+			// by then. Crossing the breakpoint later reloads instead (see the
+			// matchMedia listener at the bottom).
 			const MOBILE = "(max-width: 900px)";
 			const heroPanel = document.querySelector<HTMLElement>(".hero-panel")!;
 			const hero = heroPanel.querySelector<HTMLElement>(".hero")!;
@@ -496,18 +496,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			const cardCount = dots.length;
 			const AUTOPLAY_MS = 3500;
 
-			// Clone the first and last real cards so the slider can scroll
-			// past either end, then silently snap back to the matching real
-			// card to fake an infinite loop.
-			//
-			// A card is narrower than the viewport, so the card *after* the
-			// snapped one is always partly visible. One trailing clone isn't
-			// enough: while it's snapped, its right-hand neighbour is
-			// whatever padding follows, which reads as a blank gap until the
-			// loop snaps back. Clone every real card after the first too, so
-			// the trailing clone always has a real-looking neighbour, and
-			// pad only the leftover after the last clone so it can still
-			// reach its snapped position instead of being clamped short.
+			// Infinite loop: scroll past either end onto a clone, then snap
+			// back to the matching real card. Cards are narrower than the
+			// viewport, so the neighbour of a snapped card is always partly
+			// visible — hence a full run of head clones rather than one, plus
+			// a spacer so the last clone can still reach its snap position.
 			const realCards = Array.from(slider.querySelectorAll<HTMLElement>(".card"));
 			const headClones = realCards.map((card) => card.cloneNode(true) as HTMLElement);
 			const tailClone = realCards[realCards.length - 1].cloneNode(true) as HTMLElement;
@@ -566,11 +559,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				slideTimer = setTimeout(() => { sliding = false; }, 800);
 			}
 
-			// A fast trackpad flick carries momentum well past the boundary
-			// clone — into the head-clone run at slot cardCount + 2 and
-			// beyond — so matching only slots 0 and cardCount + 1 left those
-			// landings unsettled and the loop stuck at the end of the clones.
-			// Map any out-of-range slot back to its real counterpart instead.
+			// Maps any out-of-range slot back to its real counterpart: a fast
+			// flick carries momentum well past the boundary clone, so matching
+			// only slots 0 and cardCount + 1 isn't enough.
 			function settleLoop() {
 				const slot = currentSlot();
 				if (slot >= 1 && slot <= cardCount) return;
@@ -616,15 +607,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			const realVPanels = Array.from(vslider.querySelectorAll<HTMLElement>(".vpanel"));
 			const vpanelCount = realVPanels.length;
 
-			// Same trick as the horizontal slider: clone the first/last
-			// panels so the vertical slide always keeps moving in the
-			// direction the user pressed, then silently snap back to the
-			// matching real panel once the transition ends — no reverse
-			// animation, no restart.
-			// These clones are decorative only (never interacted with), so
-			// strip every id from them — the real panel's slider/dots own
-			// the only live #slider/#dots, and a duplicate id would make
-			// getElementById/querySelectorAll pick the wrong element.
+			// Same trick as the horizontal slider, so the vertical slide always
+			// keeps moving in the direction pressed instead of rewinding.
+			// The clones are decorative, so strip their ids — a duplicate id
+			// would make getElementById pick the wrong #slider/#dots.
 			function stripIds(el: HTMLElement) {
 				el.removeAttribute("id");
 				el.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
@@ -641,12 +627,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			vslider.appendChild(vHeadClone);
 			vslider.insertBefore(vTailClone, realVPanels[0]);
 
-			// cloneNode copies markup, not scroll position, so the cloned
-			// apps panel always sat at scrollLeft 0 while the real one was
-			// wherever the user left it. Sliding down landed on that
-			// mismatched copy, then the loop snapped back to the real panel
-			// — the card popping in and vanishing a moment later. Mirror the
-			// live scroll position into the clone before it becomes visible.
+			// cloneNode copies markup, not scroll position — mirror the live
+			// one into the clone before it slides into view, or the card the
+			// user was on pops in and vanishes when the loop snaps back.
 			const clonedSlider = vHeadClone.querySelector<HTMLElement>(".slider");
 			const clonedDots = Array.from(vHeadClone.querySelectorAll<HTMLElement>(".dot"));
 
@@ -713,10 +696,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 			// --- Persona easter egg -------------------------------------
 			// Derived, not hardcoded: the hero joins the panel set on mobile,
-			// which shifts the bio from slot 2 to slot 3. A fixed constant
-			// made the apps panel report itself as the bio there, so the
-			// left/right arrows cycled avatars instead of moving the cards.
-			// Slot numbering starts at 1 (slot 0 is the trailing clone).
+			// which shifts the bio from slot 2 to slot 3. Slot numbering
+			// starts at 1 (slot 0 is the trailing clone).
 			const BIO_SLOT = realVPanels.findIndex((p) => p.querySelector(".about")) + 1;
 			const onBio = () => vslot === BIO_SLOT;
 
@@ -725,17 +706,21 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			const HERO_SLOT = realVPanels.findIndex((p) => p.classList.contains("hero-panel")) + 1;
 			const onHero = () => HERO_SLOT > 0 && vslot === HERO_SLOT;
 
-			function applyPersona() {
+			// The bio panel is cloned for the vertical loop and stripIds() drops
+			// the id from those copies, so query by class to update the real
+			// node and its clones together.
+			function applyPersonaLabel() {
 				const persona = personas[personaIndex];
-				// The bio panel is cloned for the vertical loop and stripIds()
-				// drops the id from those copies, so query by class to update
-				// the real node and its clones together.
-				document.querySelectorAll<SVGImageElement>(".about-figure .avatar").forEach((img) => {
-					img.setAttribute("href", persona.img);
-				});
 				document.querySelectorAll<HTMLElement>(".about-text .persona").forEach((el) => {
 					el.textContent = persona.label[locale] ?? persona.label[defaultLocale];
 				});
+			}
+
+			function applyPersona() {
+				document.querySelectorAll<SVGImageElement>(".about-figure .avatar").forEach((img) => {
+					img.setAttribute("href", personas[personaIndex].img);
+				});
+				applyPersonaLabel();
 			}
 
 			// Guards against a second press mid-swap, which would otherwise
@@ -768,6 +753,32 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				else startPersonaAuto();
 			});
 
+			// Gate each swap on the target bitmap being decoded, or the avatar
+			// arrives half-painted mid-animation on a slow connection.
+			const personaReady = new Map<string, Promise<void>>();
+
+			function preloadPersona(src: string) {
+				let ready = personaReady.get(src);
+				if (!ready) {
+					// decode() resolves once the bitmap is usable; onload alone
+					// still leaves a decode to do on the first paint.
+					ready = new Promise<void>((resolve) => {
+						const img = new Image();
+						img.onload = () => img.decode().then(() => resolve(), () => resolve());
+						img.onerror = () => resolve();
+						img.src = src;
+					});
+					personaReady.set(src, ready);
+				}
+				return ready;
+			}
+
+			// ~800KB of avatars nobody sees until the bio panel. Warming them
+			// during load competes with the first paint, so wait for idle.
+			const warmPersonas = () => personas.forEach((p) => preloadPersona(p.img));
+			if ("requestIdleCallback" in window) requestIdleCallback(warmPersonas);
+			else addEventListener("load", warmPersonas);
+
 			function cyclePersona(dir: number) {
 				if (swapping) return;
 				personaIndex = (personaIndex + dir + personas.length) % personas.length;
@@ -776,10 +787,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					document.querySelectorAll<SVGImageElement>(".about-figure .avatar"),
 				);
 				// The label isn't animated, so swap it immediately.
-				document.querySelectorAll<HTMLElement>(".about-text .persona").forEach((el) => {
-					const persona = personas[personaIndex];
-					el.textContent = persona.label[locale] ?? persona.label[defaultLocale];
-				});
+				applyPersonaLabel();
 
 				const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 				if (reduced || !avatars.length) {
@@ -794,7 +802,23 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				const figures = Array.from(document.querySelectorAll<SVGElement>(".about-figure"));
 				figures.forEach((fig) => fig.classList.add("reacting"));
 
-				setTimeout(() => {
+				// Hold the avatar off-frame until both the drop has played and
+				// the incoming file is decoded — whichever takes longer. Without
+				// the second half the swap fired on time but with nothing to
+				// paint, which is what read as the image "jumping".
+				const target = personas[personaIndex].img;
+				Promise.all([
+					new Promise((resolve) => setTimeout(resolve, SWAP_OUT_MS)),
+					preloadPersona(target),
+				]).then(() => {
+					// A newer swap may have started while this one waited on the
+					// network; that one owns the avatar now. Release the lock so
+					// the field doesn't freeze on a stale swap.
+					if (personas[personaIndex].img !== target) {
+						swapping = false;
+						return;
+					}
+
 					// Swap the file while the avatar sits off-frame, then let
 					// it rise back up with the incoming easing.
 					applyPersona();
@@ -813,7 +837,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 						avatars.forEach((img) => img.classList.remove("entering"));
 						swapping = false;
 					}, 300);
-				}, SWAP_OUT_MS);
+				});
 			}
 
 			const scrollButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-scroll]"));
@@ -924,13 +948,39 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				}
 
 				// Two separate animations rather than animation-direction:
-				// reverse would play the same keyframes backwards, so pieces
-				// would retrace their path instead of continuing the other way.
-				// The arrow matches the travel: right arrow sends them right.
+				// reverse retraces the same path instead of continuing the
+				// other way. The tracks run opposite, so mirror each piece's
+				// progress (p -> 1-p) across the swap — same screen position on
+				// the new track, so pieces turn around where they stand.
+				function setDriftDirection(toRight: boolean) {
+					if (drift!.classList.contains("to-right") === toRight) return;
+
+					// Read progress off the old track first — once the class
+					// changes, getAnimations() reports the new one.
+					const pieces = Array.from(drift!.querySelectorAll<HTMLElement>(".drift-piece"));
+					const progress = pieces.map((piece) => {
+						const anim = piece.getAnimations()[0];
+						return anim
+							? ((anim.effect as KeyframeEffect).getComputedTiming().progress ?? 0)
+							: 0;
+					});
+
+					drift!.classList.toggle("to-right", toRight);
+
+					// Re-seed the negative delay instead of setting currentTime:
+					// the delay is what positioned these pieces at setup, and
+					// mixing the two leaves the animation unresolved for a frame
+					// (every piece snapping to its start position).
+					pieces.forEach((piece, i) => {
+						const dur = parseFloat(piece.style.getPropertyValue("--dur"));
+						piece.style.animationDelay = `${-(1 - progress[i]) * dur}s`;
+					});
+				}
+
 				dirButtons.forEach((btn) => {
 					btn.addEventListener("click", () => {
 						if (!onHero()) return;
-						drift.classList.toggle("to-right", Number(btn.dataset.dir) > 0);
+						setDriftDirection(Number(btn.dataset.dir) > 0);
 						syncDriftArrows();
 					});
 				});
@@ -965,17 +1015,34 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 </html>
 
 <style>
+	/* Self-hosted so every platform renders the same face. -apple-system used
+	   to win here, which meant SF Pro on Apple devices and Roboto everywhere
+	   else — the reason the type looked wrong on Android. Inter is the
+	   closest match to SF Pro that can actually be redistributed.
+	   One variable file covers every weight the page uses. */
+	@font-face {
+		font-family: "InterVar";
+		src: url("/fonts/inter-latin.woff2") format("woff2");
+		font-weight: 100 900;
+		font-style: normal;
+		font-display: swap;
+	}
+
 	:global(html, body) {
 		margin: 0;
 		height: 100%;
 		overflow: hidden;
 		background: #17181a;
 		color: #0c0c0d;
-		font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+		font-family: "InterVar", -apple-system, BlinkMacSystemFont, "Inter",
+			"Helvetica Neue", Arial, sans-serif;
 	}
 
 	:global(*) {
 		box-sizing: border-box;
+		/* Mobile browsers paint their own grey flash on tap, on top of
+		   whatever the element already does. */
+		-webkit-tap-highlight-color: transparent;
 	}
 
 	main {
@@ -1058,8 +1125,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: background 0.25s ease, color 0.25s ease;
 	}
 
-	.lang:hover {
-		color: #0c0c0d;
+	@media (hover: hover) and (pointer: fine) {
+		.lang:hover {
+			color: #0c0c0d;
+		}
 	}
 
 	.lang.active {
@@ -1146,10 +1215,16 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			box-shadow 0.1s ease, border-color 0.15s ease;
 	}
 
-	.nav-btn:hover {
-		background: linear-gradient(#0c0c0d, #232326);
-		color: #fff;
-		border-color: #0c0c0d;
+	/* Gated on a real pointer: on touch there's no un-hover, so a tap left
+	   the key stuck in its dark hover state until something else was
+	   touched. Keyed on the input device rather than a width breakpoint, so
+	   a touchscreen laptop behaves correctly too. */
+	@media (hover: hover) and (pointer: fine) {
+		.nav-btn:hover {
+			background: linear-gradient(#0c0c0d, #232326);
+			color: #fff;
+			border-color: #0c0c0d;
+		}
 	}
 
 	.nav-btn:active {
@@ -1278,8 +1353,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.card:hover {
-		transform: translateY(-4px);
+	@media (hover: hover) and (pointer: fine) {
+		.card:hover {
+			transform: translateY(-4px);
+		}
 	}
 
 	.card.dark {
@@ -1298,8 +1375,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		cursor: default;
 	}
 
-	.card.soon:hover {
-		transform: none;
+	@media (hover: hover) and (pointer: fine) {
+		.card.soon:hover {
+			transform: none;
+		}
 	}
 
 	.soon-visual {
@@ -1441,17 +1520,19 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.card:hover .app-icon {
-		transform: scale(1.05);
-	}
-
 	.arrow {
 		color: var(--accent);
 		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.card:hover .arrow {
-		transform: translateX(4px);
+	@media (hover: hover) and (pointer: fine) {
+		.card:hover .app-icon {
+			transform: scale(1.05);
+		}
+
+		.card:hover .arrow {
+			transform: translateX(4px);
+		}
 	}
 
 	.about {
@@ -1661,8 +1742,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.about-link:hover {
-		border-color: #c2c2be;
+	@media (hover: hover) and (pointer: fine) {
+		.about-link:hover {
+			border-color: #c2c2be;
+		}
 	}
 
 	.about-link strong {
@@ -1690,8 +1773,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.about-link:hover .arrow {
-		transform: translateX(4px);
+	@media (hover: hover) and (pointer: fine) {
+		.about-link:hover .arrow {
+			transform: translateX(4px);
+		}
 	}
 
 	/* On the dark page background, outside the card — grey so it reads as
@@ -1885,10 +1970,14 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		cursor: default;
 	}
 
-	.nav-btn.inert-dir:hover {
-		background: linear-gradient(#fff, #f4f4f2);
-		color: #55555a;
-		border-color: #dcdcd8;
+	/* Cancels the keycap hover above, which lives in the same pointer query
+	   — outside it this would have nothing to override. */
+	@media (hover: hover) and (pointer: fine) {
+		.nav-btn.inert-dir:hover {
+			background: linear-gradient(#fff, #f4f4f2);
+			color: #55555a;
+			border-color: #dcdcd8;
+		}
 	}
 
 	.nav-btn.inert-dir:active {
