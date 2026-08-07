@@ -238,6 +238,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={s("meta.description")} data-i18n="meta.description" data-i18n-attr="content" />
 		<title data-i18n="meta.title">{s("meta.title")}</title>
+		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9863223876053924" crossorigin="anonymous" is:inline></script>
 	</head>
 	<body>
 		<main>
@@ -884,10 +885,15 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				const HEART =
 					'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9Z"/></svg>';
 
-				// Spread across the panel height in even bands, so pieces don't
-				// clump into one lane. 12 is enough to feel populated without
-				// crowding the text.
-				const COUNT = 12;
+				// One piece per band, evenly spaced, with only a small jitter
+				// inside its own band — enough to look unplanned without two
+				// pieces sharing a lane. The field is inset from the top and
+				// bottom edges (see TOP/SPAN) so nothing clips against them.
+				const COUNT = 11;
+				const TOP = 6;
+				const SPAN = 84;
+				const bandHeight = SPAN / COUNT;
+
 				for (let i = 0; i < COUNT; i++) {
 					const piece = document.createElement("span");
 					piece.className = "drift-piece";
@@ -901,25 +907,53 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 						img.alt = "";
 						piece.appendChild(img);
 					}
-					const band = (i / COUNT) * 100;
-					piece.style.top = `${band + Math.random() * (100 / COUNT)}%`;
-					piece.style.setProperty("--size", `${28 + Math.random() * 26}px`);
-					piece.style.setProperty("--dur", `${16 + Math.random() * 14}s`);
+
+					// Jitter stays inside the band's middle 60%, so a piece
+					// can't drift into its neighbour's lane.
+					const jitter = (Math.random() - 0.5) * bandHeight * 0.6;
+					piece.style.top = `${TOP + i * bandHeight + bandHeight / 2 + jitter}%`;
+					piece.style.setProperty("--size", `${30 + Math.random() * 22}px`);
+					const dur = 19 + Math.random() * 10;
+					piece.style.setProperty("--dur", `${dur}s`);
 					// Negative delay starts each piece mid-flight, so the field
 					// is already populated on the first frame instead of
-					// streaming in from the right edge.
-					piece.style.animationDelay = `${-Math.random() * 30}s`;
+					// streaming in from one edge. Spread over the full duration
+					// so the spacing along each lane stays even.
+					piece.style.animationDelay = `${-Math.random() * dur}s`;
 					drift.appendChild(piece);
 				}
 
-				// reverse = travelling left-to-right. The arrows set it; the
-				// default (normal) drifts right-to-left.
+				// Two separate animations rather than animation-direction:
+				// reverse would play the same keyframes backwards, so pieces
+				// would retrace their path instead of continuing the other way.
+				// The arrow matches the travel: right arrow sends them right.
 				dirButtons.forEach((btn) => {
 					btn.addEventListener("click", () => {
 						if (!onHero()) return;
-						drift.classList.toggle("rtl", Number(btn.dataset.dir) < 0);
+						drift.classList.toggle("to-right", Number(btn.dataset.dir) > 0);
+						syncDriftArrows();
 					});
 				});
+
+				// The arrow pointing the way the field already travels does
+				// nothing, so it reads as disabled until the other one is used.
+				function syncDriftArrows() {
+					const toRight = drift!.classList.contains("to-right");
+					dirButtons.forEach((btn) => {
+						const isRight = Number(btn.dataset.dir) > 0;
+						btn.classList.toggle("inert-dir", isRight === toRight);
+					});
+				}
+
+				// The keyboard is shared with the other panels, where both
+				// arrows always work — so the disabled look is cleared on the
+				// way out and restored on the way back in.
+				function updateDriftArrows() {
+					if (onHero()) syncDriftArrows();
+					else dirButtons.forEach((btn) => btn.classList.remove("inert-dir"));
+				}
+				vslider.addEventListener("transitionend", updateDriftArrows);
+				syncDriftArrows();
 			}
 
 			updateDots();
@@ -1457,11 +1491,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	   only lever, and the viewBox keeps shapes and photo locked together. */
 	.about-figure {
 		flex: 0 1 auto;
-		height: clamp(210px, 34vh, 360px);
+		height: clamp(260px, 44vh, 460px);
 		width: auto;
 		/* Square viewBox — width follows height at that fixed ratio. */
 		aspect-ratio: 1 / 1;
-		max-width: 55%;
+		max-width: 62%;
 		min-height: 0;
 		/* Clips the avatar as it slides past the bottom edge on a swap. A
 		   clipPath would need an id, and the panel's clones get their ids
@@ -1712,18 +1746,21 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	   scoping attribute and a scoped selector would miss them entirely. */
 	.drift :global(.drift-piece) {
 		position: absolute;
-		/* Starts just off the right edge; the animation carries it left
-		   past the opposite edge. */
-		left: 100%;
+		/* Anchored left; each keyframe set starts it off the correct edge
+		   with its own translate, so the same node works either way. */
+		left: 0;
 		width: var(--size);
 		height: var(--size);
-		opacity: 0.16;
-		animation: drift var(--dur) linear infinite;
+		/* Opacity is driven entirely by the keyframes — pieces fade in after
+		   entering and fade out before leaving, so nothing pops at an edge. */
+		opacity: 0;
+		animation: drift-left var(--dur) linear infinite;
 	}
 
-	/* Flipped by the left arrow: same keyframes, played backwards. */
-	.drift.rtl :global(.drift-piece) {
-		animation-direction: reverse;
+	/* Set by the right arrow: a separate animation, not a reversed one, so
+	   pieces keep moving forward instead of retracing their path. */
+	.drift.to-right :global(.drift-piece) {
+		animation-name: drift-right;
 	}
 
 	.drift :global(.drift-piece img),
@@ -1735,9 +1772,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	/* A flat red fill reads heavier than the icons at the same opacity, so
-	   the hearts get their own, lower one. */
+	   the hearts peak lower. Set as a variable, not opacity — the keyframes
+	   own the property itself. */
 	.drift :global(.drift-piece.is-heart) {
-		opacity: 0.1;
+		--peak: 0.1;
 	}
 
 	.drift :global(.drift-piece.is-heart svg) {
@@ -1745,19 +1783,73 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		border-radius: 0;
 	}
 
-	/* Travels the panel's full width plus its own size, so it clears both
-	   edges completely and never pops mid-screen. The piece starts at
-	   left:100%, so -100% of the *container* lands it on the left edge —
-	   cqw needs the container-type below to resolve. */
-	@keyframes drift {
+	/* Each keyframe set spans edge to edge: the piece starts fully outside,
+	   fades up once it's clear of the border, holds, then fades out before
+	   reaching the far edge. cqw resolves against .drift's own width thanks
+	   to the container-type above. */
+	@keyframes drift-left {
+		from {
+			transform: translateX(100cqw);
+			opacity: 0;
+		}
+		12% {
+			opacity: var(--peak, 0.16);
+		}
+		88% {
+			opacity: var(--peak, 0.16);
+		}
 		to {
-			transform: translateX(calc(-100cqw - var(--size)));
+			transform: translateX(calc(-1 * var(--size)));
+			opacity: 0;
+		}
+	}
+
+	@keyframes drift-right {
+		from {
+			transform: translateX(calc(-1 * var(--size)));
+			opacity: 0;
+		}
+		12% {
+			opacity: var(--peak, 0.16);
+		}
+		88% {
+			opacity: var(--peak, 0.16);
+		}
+		to {
+			transform: translateX(100cqw);
+			opacity: 0;
+		}
+	}
+
+	/* The layer fades in as a whole; the pieces keep their own timing under
+	   it, so the field arrives already in motion rather than starting cold. */
+	@keyframes drift-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes hero-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.drift {
 			display: none;
+		}
+
+		.hero-text {
+			animation: none;
 		}
 	}
 
@@ -1782,6 +1874,25 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	.nav-btn.beckon {
 		animation: beckon 2.6s ease-in-out infinite;
 		border-color: #c9c9c4;
+	}
+
+	/* On the hero panel, the arrow pointing the way the field already flows
+	   is a no-op — dimmed so that reads before it's pressed. Still focusable
+	   and still a button: the state is about relevance, not availability. */
+	.nav-btn.inert-dir {
+		opacity: 0.4;
+		box-shadow: none;
+		cursor: default;
+	}
+
+	.nav-btn.inert-dir:hover {
+		background: linear-gradient(#fff, #f4f4f2);
+		color: #55555a;
+		border-color: #dcdcd8;
+	}
+
+	.nav-btn.inert-dir:active {
+		transform: none;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -1853,6 +1964,17 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			min-width: 0;
 			justify-content: center;
 			text-align: left;
+		}
+
+		/* The drift field is built in JS after first paint, so it would snap
+		   in fully formed. Fade the whole layer up once instead — the pieces
+		   are already mid-flight underneath. */
+		.drift {
+			animation: drift-in 1.1s ease-out both;
+		}
+
+		.hero-text {
+			animation: hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 
 		.hero-panel {
