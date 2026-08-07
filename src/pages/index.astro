@@ -96,9 +96,9 @@ const t: Record<string, Record<Locale, string>> = {
 		en: "Follow me on Instagram",
 	},
 	"foot.made": {
-		es: "Hecho con ❤️ desde Barcelona",
-		ca: "Fet amb ❤️ des de Barcelona",
-		en: "Made with ❤️ from Barcelona",
+		es: "Hecho con ♥ desde Barcelona",
+		ca: "Fet amb ♥ des de Barcelona",
+		en: "Made with ♥ from Barcelona",
 	},
 	"a11y.up": { es: "Subir", ca: "Pujar", en: "Scroll up" },
 	"a11y.down": { es: "Bajar", ca: "Baixar", en: "Scroll down" },
@@ -258,23 +258,24 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				</header>
 
 				<div class="grid">
-					<section class="hero">
-						<h1 data-i18n="hero.h1" set:html={s("hero.h1")}></h1>
-						<p class="lede" data-i18n="hero.lede">{s("hero.lede")}</p>
-						<div class="nav">
-							<div class="nav-cluster">
-								<button class="nav-btn" data-scroll="-1" aria-label={s("a11y.up")} data-i18n="a11y.up" data-i18n-attr="aria-label">&uarr;</button>
-								<div class="nav-row">
-									<button class="nav-btn" data-dir="-1" aria-label={s("a11y.prev")} data-i18n="a11y.prev" data-i18n-attr="aria-label">&larr;</button>
-									<button class="nav-btn" data-scroll="1" aria-label={s("a11y.down")} data-i18n="a11y.down" data-i18n-attr="aria-label">&darr;</button>
-									<button class="nav-btn" data-dir="1" aria-label={s("a11y.next")} data-i18n="a11y.next" data-i18n-attr="aria-label">&rarr;</button>
-								</div>
-							</div>
-						</div>
-					</section>
-
 					<div class="vslider-wrap">
 						<div class="vslider" id="vslider">
+							{/* The hero is panel 1 of the vertical cycle on mobile. On
+							    desktop it's lifted out of the slider into the left
+							    column, so the cycle there is apps -> bio only. */}
+							<div class="vpanel hero-panel">
+								<section class="hero">
+									{/* Mobile-only ambient layer: app icons and hearts drifting
+									    behind the copy. Built in JS so it costs nothing on
+									    desktop, where it never renders. */}
+									<div class="drift" aria-hidden="true"></div>
+									<div class="hero-text">
+										<h1 data-i18n="hero.h1" set:html={s("hero.h1")}></h1>
+										<p class="lede" data-i18n="hero.lede">{s("hero.lede")}</p>
+									</div>
+								</section>
+							</div>
+
 							<div class="vpanel">
 								<div class="slider-wrap">
 									<div class="slider" id="slider">
@@ -378,15 +379,31 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					</div>
 				</div>
 
-				<footer class="foot">
-					<span>&copy; 2026 Kodewari</span>
-					<span data-i18n="foot.made">{s("foot.made")}</span>
-				</footer>
+				<div class="deck">
+					<div class="nav">
+						<div class="nav-cluster">
+							<button class="nav-btn" data-scroll="-1" aria-label={s("a11y.up")} data-i18n="a11y.up" data-i18n-attr="aria-label">&uarr;</button>
+							<div class="nav-row">
+								<button class="nav-btn" data-dir="-1" aria-label={s("a11y.prev")} data-i18n="a11y.prev" data-i18n-attr="aria-label">&larr;</button>
+								<button class="nav-btn" data-scroll="1" aria-label={s("a11y.down")} data-i18n="a11y.down" data-i18n-attr="aria-label">&darr;</button>
+								<button class="nav-btn" data-dir="1" aria-label={s("a11y.next")} data-i18n="a11y.next" data-i18n-attr="aria-label">&rarr;</button>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
+
+			{/* Outside .frame on purpose: it sits on the dark page background
+			    below the rounded card, in both layouts. */}
+			<footer class="foot">
+				<span>&copy; 2026 Kodewari</span>
+				<span data-i18n="foot.made">{s("foot.made")}</span>
+			</footer>
 		</main>
 
 		<script id="i18n-data" is:inline type="application/json" set:html={JSON.stringify(dict)}></script>
 		<script id="persona-data" is:inline type="application/json" set:html={JSON.stringify(personas)}></script>
+		<script id="icon-data" is:inline type="application/json" set:html={JSON.stringify(apps.filter((a) => a.icon).map((a) => a.icon))}></script>
 
 		<script>
 			const dict: Record<string, Record<string, string>> = JSON.parse(
@@ -443,6 +460,34 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					applyLocale(locale);
 				});
 			});
+
+			// The hero authored inside the vertical slider is panel 1 on mobile.
+			// On desktop it belongs in the left grid column instead, so the
+			// vertical cycle there is apps -> bio, exactly as before. Moving
+			// the node (rather than duplicating the markup) keeps one copy of
+			// the text, so the i18n switcher has a single target.
+			//
+			// This runs before the slider clones anything: the clone/count
+			// logic below reads .vpanel once, so the panel set has to be final
+			// by then. A viewport that crosses the breakpoint afterwards
+			// reloads instead — see the matchMedia listener at the bottom.
+			const MOBILE = "(max-width: 900px)";
+			const heroPanel = document.querySelector<HTMLElement>(".hero-panel")!;
+			const hero = heroPanel.querySelector<HTMLElement>(".hero")!;
+			const grid = document.querySelector<HTMLElement>(".grid")!;
+			const isMobile = () => matchMedia(MOBILE).matches;
+
+			const deck = document.querySelector<HTMLElement>(".deck")!;
+			const nav = deck.querySelector<HTMLElement>(".nav")!;
+
+			if (!isMobile()) {
+				grid.insertBefore(hero, grid.firstChild);
+				heroPanel.remove();
+				// Desktop: the keyboard belongs under the hero copy. The deck
+				// only exists to stack it with the panels on mobile.
+				hero.appendChild(nav);
+				deck.remove();
+			}
 
 			const slider = document.getElementById("slider") as HTMLElement;
 			const dots = Array.from(document.querySelectorAll<HTMLElement>(".dot"));
@@ -554,6 +599,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 						startPersonaAuto();
 						return;
 					}
+					// The hero panel (mobile only) has neither cards nor an
+					// avatar — sliding the off-screen carousel from here would
+					// leave the user on a card they never saw move.
+					if (onHero()) return;
 					if (sliding) return;
 					goTo(currentIndex() + Number(btn.dataset.dir));
 					stopAutoplay();
@@ -662,10 +711,18 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			setVTransform(vslot, "instant");
 
 			// --- Persona easter egg -------------------------------------
-			// The bio is the second real panel, so slot 2 is "on the bio".
-			// Its clones are inert, so only the real panel ever matters.
-			const BIO_SLOT = 2;
+			// Derived, not hardcoded: the hero joins the panel set on mobile,
+			// which shifts the bio from slot 2 to slot 3. A fixed constant
+			// made the apps panel report itself as the bio there, so the
+			// left/right arrows cycled avatars instead of moving the cards.
+			// Slot numbering starts at 1 (slot 0 is the trailing clone).
+			const BIO_SLOT = realVPanels.findIndex((p) => p.querySelector(".about")) + 1;
 			const onBio = () => vslot === BIO_SLOT;
+
+			// -1 on desktop, where the hero was lifted out of the slider and
+			// no slot ever matches.
+			const HERO_SLOT = realVPanels.findIndex((p) => p.classList.contains("hero-panel")) + 1;
+			const onHero = () => HERO_SLOT > 0 && vslot === HERO_SLOT;
 
 			function applyPersona() {
 				const persona = personas[personaIndex];
@@ -683,9 +740,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			// Guards against a second press mid-swap, which would otherwise
 			// leave the avatar stuck off-frame.
 			let swapping = false;
-			const SWAP_OUT_MS = 280;
+			const SWAP_OUT_MS = 190;
 
-			const PERSONA_MS = 4000;
+			const PERSONA_MS = 2000;
 			let personaTimer: ReturnType<typeof setInterval> | null = null;
 
 			// Only runs while the bio is the visible panel — cycling avatars
@@ -754,7 +811,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					setTimeout(() => {
 						avatars.forEach((img) => img.classList.remove("entering"));
 						swapping = false;
-					}, 420);
+					}, 300);
 				}, SWAP_OUT_MS);
 			}
 
@@ -794,9 +851,81 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				if (!settling) settleLoop();
 				sliding = false;
 			});
+			// The panel set differs across the breakpoint (the hero is a panel
+			// only on mobile) and the clones are built once at load, so a
+			// resize across it rebuilds from scratch rather than trying to
+			// re-thread the loop live. Rotating a phone stays on one side of
+			// 900px, so this effectively only fires on a desktop resize.
+			matchMedia(MOBILE).addEventListener("change", () => location.reload());
+
+			// Nudge the down key until the user first travels. Mobile opens on
+			// the hero with no cards in sight, so the keyboard is the only way
+			// forward and needs to advertise itself.
+			const downBtn = document.querySelector<HTMLElement>(".nav-btn[data-scroll='1']");
+			if (downBtn && isMobile()) {
+				downBtn.classList.add("beckon");
+				const stopBeckon = () => downBtn.classList.remove("beckon");
+				downBtn.addEventListener("click", stopBeckon, { once: true });
+				// Any vertical travel counts as "they found it", including a
+				// swipe, so the hint doesn't outstay its purpose.
+				vslider.addEventListener("transitionend", stopBeckon, { once: true });
+			}
+
+			// --- Hero drift (mobile) ------------------------------------
+			// App icons and hearts floating behind the hero copy. Each piece
+			// runs one CSS animation across the panel; the left/right arrows
+			// flip animation-direction, so the whole field reverses without
+			// restarting or a per-frame loop.
+			const drift = document.querySelector<HTMLElement>(".drift");
+			if (drift && isMobile() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				const icons: string[] = JSON.parse(
+					document.getElementById("icon-data")!.textContent!,
+				);
+				const HEART =
+					'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9Z"/></svg>';
+
+				// Spread across the panel height in even bands, so pieces don't
+				// clump into one lane. 12 is enough to feel populated without
+				// crowding the text.
+				const COUNT = 12;
+				for (let i = 0; i < COUNT; i++) {
+					const piece = document.createElement("span");
+					piece.className = "drift-piece";
+					const isHeart = i % 3 === 2;
+					if (isHeart) {
+						piece.innerHTML = HEART;
+						piece.classList.add("is-heart");
+					} else {
+						const img = document.createElement("img");
+						img.src = icons[i % icons.length];
+						img.alt = "";
+						piece.appendChild(img);
+					}
+					const band = (i / COUNT) * 100;
+					piece.style.top = `${band + Math.random() * (100 / COUNT)}%`;
+					piece.style.setProperty("--size", `${28 + Math.random() * 26}px`);
+					piece.style.setProperty("--dur", `${16 + Math.random() * 14}s`);
+					// Negative delay starts each piece mid-flight, so the field
+					// is already populated on the first frame instead of
+					// streaming in from the right edge.
+					piece.style.animationDelay = `${-Math.random() * 30}s`;
+					drift.appendChild(piece);
+				}
+
+				// reverse = travelling left-to-right. The arrows set it; the
+				// default (normal) drifts right-to-left.
+				dirButtons.forEach((btn) => {
+					btn.addEventListener("click", () => {
+						if (!onHero()) return;
+						drift.classList.toggle("rtl", Number(btn.dataset.dir) < 0);
+					});
+				});
+			}
+
 			updateDots();
 			startAutoplay();
 			startPersonaAuto();
+
 		</script>
 	</body>
 </html>
@@ -819,8 +948,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		height: 100dvh;
 		width: 100vw;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		gap: 0.7rem;
 		padding: clamp(0.75rem, 2vw, 1.75rem);
 	}
 
@@ -906,17 +1037,39 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		flex: 1 1 auto;
 		display: grid;
 		grid-template-columns: minmax(260px, 1fr) 2fr;
+		grid-template-areas: "hero slider";
 		gap: clamp(1rem, 1.6vw, 1.5rem);
 		margin-top: clamp(1.5rem, 3vh, 2.5rem);
 		min-height: 0;
 	}
 
+	/* The deck rides inside the hero column on desktop: text centred, the
+	   keyboard directly under it — one stack, no row of its own. */
 	.hero {
+		grid-area: hero;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		gap: 1.25rem;
 		padding-right: 1rem;
+		min-height: 0;
+		/* Contains the absolutely-positioned drift layer on mobile. */
+		position: relative;
+	}
+
+	/* The h1/lede pair is wrapped so the hero can be lifted between the
+	   grid column (desktop) and a slider panel (mobile) as one unit. */
+	.hero-text {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		/* Above the drift layer behind it. */
+		position: relative;
+		z-index: 1;
+	}
+
+	.vslider-wrap {
+		grid-area: slider;
 	}
 
 	.nav {
@@ -1019,6 +1172,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	.vpanel {
 		flex: 0 0 100%;
 		min-height: 0;
+		/* The panel is a fixed-height slot in the slider; its content must
+		   fit inside rather than stretch it, or every panel below shifts. */
+		height: 100%;
+		min-width: 0;
 		display: flex;
 	}
 
@@ -1269,6 +1426,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		margin-right: var(--pad);
 		display: flex;
 		flex-direction: column;
+		/* Anchors the mobile IG icon to this card's top-right corner. */
+		position: relative;
 		background: #f0f0ee;
 		border-radius: 22px;
 		padding: clamp(1.5rem, 3vw, 3rem);
@@ -1317,7 +1476,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		/* Percentage transforms on SVG children resolve against the viewBox
 		   origin by default; fill-box makes 30% mean 30% of the avatar. */
 		transform-box: fill-box;
-		transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease;
+		transition: transform 0.19s cubic-bezier(0.4, 0, 1, 1), opacity 0.14s ease;
 	}
 
 	.avatar.swapping {
@@ -1327,7 +1486,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	/* Easing flips on the way in so it decelerates into place. */
 	.avatar.entering {
-		transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+		transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -1348,10 +1507,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transition: transform 0.46s cubic-bezier(0.34, 1.35, 0.5, 1);
 	}
 
-	/* Delays stay well under the 280ms drop, or a shape would be recalled
+	/* Delays stay well under the 190ms drop, or a shape would be recalled
 	   before it had visibly moved and read as a twitch. */
 	.about-figure.reacting .blob {
-		transition-duration: 0.26s;
+		transition-duration: 0.18s;
 		transition-timing-function: cubic-bezier(0.22, 0.7, 0.3, 1);
 	}
 
@@ -1501,13 +1660,17 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		transform: translateX(4px);
 	}
 
+	/* On the dark page background, outside the card — grey so it reads as
+	   fine print rather than competing with the frame. */
 	.foot {
 		flex: 0 0 auto;
-		margin-top: clamp(1rem, 2vh, 1.5rem);
+		width: 100%;
+		max-width: 1400px;
+		padding: 0 clamp(0.5rem, 1vw, 1rem);
 		display: flex;
 		justify-content: space-between;
 		font-size: 0.75rem;
-		color: #a8a8a4;
+		color: #6e6e73;
 	}
 
 	@keyframes rise {
@@ -1531,50 +1694,332 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 	}
 
+	/* --- Hero drift (mobile only, built in JS) ------------------------
+	   Ambient layer behind the hero copy. Pointer-events off and aria-hidden
+	   on the container, so it's decoration only. */
+	.drift {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		/* Behind .hero-text, which gets its own stacking context below. */
+		z-index: 0;
+		/* Makes cqw in the keyframes resolve against this layer's width. */
+		container-type: inline-size;
+	}
+
+	/* :global — these nodes are created in JS, so they never get Astro's
+	   scoping attribute and a scoped selector would miss them entirely. */
+	.drift :global(.drift-piece) {
+		position: absolute;
+		/* Starts just off the right edge; the animation carries it left
+		   past the opposite edge. */
+		left: 100%;
+		width: var(--size);
+		height: var(--size);
+		opacity: 0.16;
+		animation: drift var(--dur) linear infinite;
+	}
+
+	/* Flipped by the left arrow: same keyframes, played backwards. */
+	.drift.rtl :global(.drift-piece) {
+		animation-direction: reverse;
+	}
+
+	.drift :global(.drift-piece img),
+	.drift :global(.drift-piece svg) {
+		width: 100%;
+		height: 100%;
+		display: block;
+		border-radius: 24%;
+	}
+
+	/* A flat red fill reads heavier than the icons at the same opacity, so
+	   the hearts get their own, lower one. */
+	.drift :global(.drift-piece.is-heart) {
+		opacity: 0.1;
+	}
+
+	.drift :global(.drift-piece.is-heart svg) {
+		fill: #d94f4f;
+		border-radius: 0;
+	}
+
+	/* Travels the panel's full width plus its own size, so it clears both
+	   edges completely and never pops mid-screen. The piece starts at
+	   left:100%, so -100% of the *container* lands it on the left edge —
+	   cqw needs the container-type below to resolve. */
+	@keyframes drift {
+		to {
+			transform: translateX(calc(-100cqw - var(--size)));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.drift {
+			display: none;
+		}
+	}
+
+	/* Beckoning down key: a slow, soft bounce that stops on first use.
+	   Only the shadow and offset move, so the keycap keeps its resting
+	   look between pulses. */
+	@keyframes beckon {
+		0%, 62%, 100% {
+			transform: translateY(0);
+			box-shadow: 0 2px 0 #d7d7d3, 0 3px 5px rgba(12, 12, 13, 0.12);
+		}
+		72% {
+			transform: translateY(3px);
+			box-shadow: 0 0 0 #d7d7d3, 0 1px 2px rgba(12, 12, 13, 0.14);
+		}
+		84% {
+			transform: translateY(0);
+			box-shadow: 0 2px 0 #d7d7d3, 0 3px 5px rgba(12, 12, 13, 0.12);
+		}
+	}
+
+	.nav-btn.beckon {
+		animation: beckon 2.6s ease-in-out infinite;
+		border-color: #c9c9c4;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-btn.beckon {
+			animation: none;
+		}
+	}
+
+	/* ---- Mobile: same full-screen app, stacked ----------------------
+	   Header pinned at the top, keyboard + footer pinned at the bottom,
+	   and the panel cycle (hero -> apps -> bio) taking the space left in
+	   between. Nothing scrolls the page itself — the panels slide, just
+	   like desktop. */
 	@media (max-width: 900px) {
+		/* Same inset card as desktop: the dark page shows through around a
+		   rounded frame, safe-area aware so it clears the notch and the home
+		   indicator. */
 		main {
-			overflow-y: auto;
-			align-items: flex-start;
-			padding: 0;
+			padding: max(0.6rem, env(safe-area-inset-top)) 0.6rem
+				max(0.6rem, env(safe-area-inset-bottom));
 		}
 
-		:global(html, body) {
-			overflow-y: auto;
-			height: auto;
-		}
-
+		/* The slider needs no side bleed here — the frame is the card, and a
+		   card reaching past its padding would break the rounded corner. */
 		.frame {
-			height: auto;
-			min-height: 100dvh;
-			border-radius: 0;
-			border: none;
+			--pad: 1.1rem;
+			--edge-bleed: 0px;
+			border-radius: 24px;
+			padding-bottom: 0.9rem;
+			overflow: hidden;
 		}
 
+		/* Taller header with a bigger logo. The mark keeps a small upward
+		   bleed so its own internal padding doesn't read as a gap. */
+		.top {
+			height: auto;
+			min-height: 4rem;
+		}
+
+		.mark {
+			--mark-h: 4.6rem;
+			margin-top: -0.7rem;
+			margin-bottom: -0.7rem;
+		}
+
+		.lang {
+			padding: 0.3rem 0.5rem;
+			font-size: 0.63rem;
+		}
+
+		/* One column, one row: the panel cycle owns everything between the
+		   header and the deck. The deck leaves the grid and pins itself. */
 		.grid {
 			grid-template-columns: 1fr;
+			grid-template-areas: "slider";
+			grid-template-rows: 1fr;
+			margin-top: 0.75rem;
+			gap: 0;
 		}
 
-		.card {
-			min-height: 360px;
-			flex-basis: 84%;
+		.vslider-wrap {
+			margin-right: 0;
 		}
 
+		/* The hero is a panel here, so it fills its panel and centres. */
 		.hero {
 			padding-right: 0;
+			width: 100%;
+			min-width: 0;
+			justify-content: center;
+			text-align: left;
 		}
 
-		.about {
+		.hero-panel {
+			min-width: 0;
+		}
+
+
+		.hero h1 {
+			font-size: clamp(2.1rem, 9vw, 3rem);
+		}
+
+		.lede {
+			max-width: none;
+			font-size: 1rem;
+		}
+
+		/* Deck: keyboard over the fine print, both pinned under the panels.
+		   The deck only exists on mobile — desktop unpacks it in JS. */
+		.deck {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1.1rem;
+			flex: 0 0 auto;
+			padding-top: 1.6rem;
+		}
+
+		.nav {
+			margin-top: 0;
+		}
+
+		/* Bigger tap targets, and the cluster centred on the thumb. */
+		.nav-btn {
+			width: 58px;
+			height: 58px;
+			font-size: 1.2rem;
+		}
+
+		.nav-cluster,
+		.nav-row {
+			gap: 0.45rem;
+		}
+
+		.foot {
+			font-size: 0.62rem;
+		}
+
+		/* One card per screen, with the next one just peeking. */
+		.card {
+			flex-basis: 88%;
+			min-height: 0;
+		}
+
+		.slider {
 			gap: 0.75rem;
 		}
 
-		.about-figure {
-			height: clamp(150px, 22vh, 220px);
-			max-width: 50%;
+		.card-body {
+			padding: 1rem 1.1rem 1.2rem;
 		}
 
+		.card-body p {
+			-webkit-line-clamp: 2;
+			font-size: 0.8rem;
+		}
+
+		.app-icon {
+			top: 0.85rem;
+			left: 0.85rem;
+			width: 48px;
+		}
+
+		/* No bleed to fill on mobile. Bottom padding stays 0 — the photo is
+		   a transparent cut-out that runs to the card's edge. */
+		.about {
+			margin-right: 0;
+			padding: 1.5rem 1.25rem 0;
+		}
+
+		.about-text h2 {
+			font-size: 1.5rem;
+		}
+
+		.about-text p {
+			font-size: 0.92rem;
+			line-height: 1.6;
+		}
+
+		/* The photo owns the bottom of the card; the IG link becomes a plain
+		   icon pinned to the top-right corner. */
+		.about-bottom {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			flex: 1 1 auto;
+			min-height: 0;
+			justify-content: flex-end;
+		}
+
+		/* The copy keeps its natural height; the figure below is what flexes. */
+		.about-text {
+			flex: 0 0 auto;
+		}
+
+		/* Fills whatever the text leaves and sits flush on the card's bottom
+		   edge. aspect-ratio is dropped so height follows the free space
+		   rather than the square viewBox. */
+		.about-figure {
+			flex: 1 1 auto;
+			height: auto;
+			min-height: 170px;
+			max-height: none;
+			aspect-ratio: auto;
+			max-width: 100%;
+			width: 100%;
+			align-self: stretch;
+			margin-bottom: 0;
+			pointer-events: none;
+			/* Explicitly below the floating IG icon: without a z-index the
+			   figure paints after it in document order and covers it. */
+			position: relative;
+			z-index: 0;
+		}
+
+		/* Icon only, floated over the card's top-right corner — same anchor
+		   as .app-icon on the app cards, so the two read as one pattern. */
 		.about-link {
-			margin-bottom: clamp(1rem, 4vh, 2rem);
-			padding: 0.55rem 0.7rem;
+			position: absolute;
+			top: 0.9rem;
+			right: 0.9rem;
+			z-index: 2;
+			margin: 0;
+			padding: 0.5rem;
+			gap: 0;
+			border-radius: 999px;
+			background: #fff;
+			border-color: #e4e4e0;
+		}
+
+		/* Label, handle and arrow are desktop affordances — the icon carries
+		   the whole link here. */
+		.about-link > span:not(.ig-icon),
+		.about-link .arrow {
+			display: none;
+		}
+
+		.ig-icon {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	/* Short phones: the bio is the tallest panel, so give it the most
+	   help before anything clips. */
+	@media (max-width: 900px) and (max-height: 700px) {
+		.about-figure {
+			min-height: 130px;
+		}
+
+		.about-text p {
+			font-size: 0.85rem;
+			line-height: 1.5;
+		}
+
+		.nav-btn {
+			width: 52px;
+			height: 52px;
 		}
 	}
 </style>

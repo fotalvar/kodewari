@@ -40,7 +40,23 @@
       "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' https://api.cloudflare.com/client/v4/accounts/__TRACKED_VAR__/workers/scripts/kodewari/versions/__TRACKED_VAR__)",
       "Bash(perl -0pi -e 's/setPlaying\\\\\\(false\\\\\\)/stopAutoplay\\(\\)/g; s/setPlaying\\\\\\(true\\\\\\)/startAutoplay\\(\\)/g' src/pages/index.astro)",
       "Bash(grep -o 'fill=\"[^\"]*\"\\\\|stroke=\"[^\"]*\"\\\\|#[0-9a-fA-F]\\\\{3,8\\\\}' /Users/fede/Desktop/kodewari_home/public/kodewari.svg)",
-      "Bash(perl -0pi -e 's{<br />Espero que las disfrutes}{<br class=\"gap\" />Espero que las disfrutes}; s{<br />Espero que les gaudeixis}{<br class=\"gap\" />Espero que les gaudeixis}; s{<br />I hope you enjoy them}{<br class=\"gap\" />I hope you enjoy them};' src/pages/index.astro)"
+      "Bash(perl -0pi -e 's{<br />Espero que las disfrutes}{<br class=\"gap\" />Espero que las disfrutes}; s{<br />Espero que les gaudeixis}{<br class=\"gap\" />Espero que les gaudeixis}; s{<br />I hope you enjoy them}{<br class=\"gap\" />I hope you enjoy them};' src/pages/index.astro)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=before-mobile.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=4000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=before-full.png --window-size=390,2400 --hide-scrollbars --virtual-time-budget=4000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=m1.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=4000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=m2.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=4000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --window-size=390,844 --virtual-time-budget=6000 --dump-dom http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=hero.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=6000 http://localhost:4321/_probe.html)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/6b8eea59-e8ce-48e0-87d9-e395787f0046/scratchpad/desktop.png --window-size=1440,900 --hide-scrollbars --virtual-time-budget=5000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --window-size=1500,950 --virtual-time-budget=6000 --dump-dom \"http://localhost:4321/_probe.html\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/6b8eea59-e8ce-48e0-87d9-e395787f0046/scratchpad/d2.png --window-size=1440,900 --hide-scrollbars --virtual-time-budget=5000 http://localhost:4321/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/6b8eea59-e8ce-48e0-87d9-e395787f0046/scratchpad/m-final.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=6000 http://localhost:4321/_probe.html)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --window-size=900,900 --virtual-time-budget=14000 --dump-dom \"http://localhost:4321/_probe.html\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --window-size=900,900 --virtual-time-budget=8000 --dump-dom \"http://localhost:4321/_probe.html\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/6b8eea59-e8ce-48e0-87d9-e395787f0046/scratchpad/bio3.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=14000 \"http://localhost:4321/_probe.html?down=2\")",
+      "Bash(awk -F: '$1>1650')",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-fede-Desktop-kodewari-home/6b8eea59-e8ce-48e0-87d9-e395787f0046/scratchpad/bio5.png --window-size=390,844 --hide-scrollbars --virtual-time-budget=13000 \"http://localhost:4321/_probe.html?down=2\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --window-size=900,900 --virtual-time-budget=16000 --dump-dom \"http://localhost:4321/_probe.html\")"
     ]
   }
 }
