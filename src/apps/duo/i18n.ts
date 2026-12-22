@@ -3,14 +3,14 @@ export type Locale = "es" | "en" | "ca";
 
 const messages: Record<string, Record<Locale, string>> = {
   "wl.meta.title": {
-    es: "Wüllet — Tus finanzas, por tu cuenta o en pareja",
+    es: "Wüllet — Lleva tus cuentas, solo o en pareja",
     en: "Wüllet — Your finances, on your own or as a couple",
-    ca: "Wüllet — Les teves finances, pel teu compte o en parella",
+    ca: "Wüllet — Porta els teus comptes, sol o en parella",
   },
   "wl.meta.description": {
-    es: "App gratuita para llevar tus finanzas, por tu cuenta o en pareja: gastos, ingresos, metas de ahorro e informes. Si sois dos, reparte los gastos comunes según el sueldo o 50/50. Sin conectar bancos.",
+    es: "App gratuita para llevar tus cuentas, solo o en pareja: gastos, ingresos, metas de ahorro e informes. Si sois dos, reparte los gastos comunes según el sueldo o 50/50. Sin conectar bancos.",
     en: "Free app to manage your finances, on your own or as a couple: expenses, income, savings goals and reports. If there are two of you, it splits shared costs by salary or 50/50. No bank connection.",
-    ca: "App gratuïta per portar les teves finances, pel teu compte o en parella: despeses, ingressos, objectius d'estalvi i informes. Si sou dos, reparteix les despeses comunes segons el sou o 50/50. Sense connectar bancs.",
+    ca: "App gratuïta per portar els teus comptes, sol o en parella: despeses, ingressos, objectius d'estalvi i informes. Si sou dos, reparteix les despeses comunes segons el sou o 50/50. Sense connectar bancs.",
   },
   "wl.nav.funciones": { es: "Funciones", en: "Features", ca: "Funcions" },
   "wl.nav.premium": {
@@ -20,9 +20,9 @@ const messages: Record<string, Record<Locale, string>> = {
   },
   "wl.nav.secciones": { es: "Secciones", en: "Sections", ca: "Seccions" },
   "wl.hero.eyebrow": {
-    es: "Por tu cuenta o en pareja",
+    es: "Solo o en pareja",
     en: "On your own or as a couple",
-    ca: "Pel teu compte o en parella",
+    ca: "Sol o en parella",
   },
   "wl.hero.title1": {
     es: "Tus cuentas claras,",
@@ -35,9 +35,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "així de fàcil",
   },
   "wl.hero.sub": {
-    es: "Wüllet lleva tus gastos, ingresos y ahorros. Úsala por tu cuenta o con tu pareja: si sois dos, reparte los gastos comunes según lo que gana cada uno, o a medias. Sin conectar bancos: tus datos viven en tu móvil.",
+    es: "Wüllet lleva tus gastos, ingresos y ahorros. Úsala solo o con tu pareja: si sois dos, reparte los gastos comunes según lo que gana cada uno, o a medias. Sin conectar bancos: tus datos viven en tu móvil.",
     en: "Wüllet tracks your expenses, income and savings. Use it on your own or with your partner: if there are two of you, it splits shared costs by what each earns, or 50/50. No bank connection: your data stays on your phone.",
-    ca: "Wüllet porta les teves despeses, ingressos i estalvis. Fes-la servir pel teu compte o amb la teva parella: si sou dos, reparteix les despeses comunes segons el que guanya cadascú, o a mitges. Sense connectar bancs: les teves dades viuen al teu mòbil.",
+    ca: "Wüllet porta les teves despeses, ingressos i estalvis. Fes-la servir sol o amb la teva parella: si sou dos, reparteix les despeses comunes segons el que guanya cadascú, o a mitges. Sense connectar bancs: les teves dades viuen al teu mòbil.",
   },
   "wl.hero.download": {
     es: "Descargar App",
@@ -113,9 +113,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "en un sol lloc",
   },
   "wl.features.sub": {
-    es: "Para tu día a día, por tu cuenta o en pareja: rápida de rellenar, clara de leer.",
+    es: "Para tu día a día, solo o en pareja: rápida de rellenar, clara de leer.",
     en: "For your day to day, on your own or as a couple: quick to fill in, clear to read.",
-    ca: "Per al teu dia a dia, pel teu compte o en parella: ràpida d'omplir, clara de llegir.",
+    ca: "Per al teu dia a dia, sol o en parella: ràpida d'omplir, clara de llegir.",
   },
   "wl.feat.resumen.title": {
     es: "Resumen mensual",
