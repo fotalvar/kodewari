@@ -55,6 +55,21 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "Orion genera cartes astrals astronòmiques reals, compara la compatibilitat entre dues persones i llegeix les dinàmiques de tot un grup d'amics. Sense registre i calculat al mateix dispositiu.",
 		en: "Orion generates real astronomical birth charts, compares compatibility between two people, and reads the dynamics of an entire friend group. No signup, calculated on-device.",
 	},
+	"linx.eyebrow": {
+		es: "RUTINA MENTAL",
+		ca: "RUTINA MENTAL",
+		en: "DAILY BRAIN ROUTINE",
+	},
+	"linx.title": {
+		es: "Mente de lince",
+		ca: "Ment de linx",
+		en: "Sharp as a lynx",
+	},
+	"linx.description": {
+		es: "Linx es tu rutina mental de 5 minutos al día: palabras, memoria y rapidez, guiados por un lince ibérico. Cada reto te enseña la historia de una palabra, que se guarda en tu cuaderno. Sin registro: todo se queda en tu dispositivo.",
+		ca: "Linx és la teva rutina mental de 5 minuts al dia: paraules, memòria i rapidesa, guiats per un linx ibèric. Cada repte t'ensenya la història d'una paraula, que es guarda al teu quadern. Sense registre: tot es queda al teu dispositiu.",
+		en: "Linx is your 5-minute daily brain routine: words, memory and speed, guided by an Iberian lynx. Every challenge teaches you the story behind a word and saves it to your notebook. No signup — everything stays on your device.",
+	},
 	"soon.eyebrow": {
 		es: "EN CURSO",
 		ca: "EN CURS",
@@ -64,11 +79,6 @@ const t: Record<string, Record<Locale, string>> = {
 		es: "Algo nuevo.",
 		ca: "Alguna cosa nova.",
 		en: "Something new.",
-	},
-	"nova.description": {
-		es: "Una tercera app de Kodewari va tomando forma. Pronto más detalles.",
-		ca: "Una tercera app de Kodewari va prenent forma. Aviat més detalls.",
-		en: "A third Kodewari app is taking shape. Details soon.",
 	},
 	"vega.description": {
 		es: "Una cuarta app de Kodewari va tomando forma. Pronto más detalles.",
@@ -181,14 +191,14 @@ const apps = [
 		platforms: ["android"],
 	},
 	{
-		name: "Nova",
-		key: "nova",
-		href: null,
-		icon: null,
-		preview: null,
-		accent: "#8fb3ff",
-		theme: "soon",
-		platforms: [],
+		name: "Linx",
+		key: "linx",
+		href: "https://linx.kodewari.com",
+		icon: "/linx-icon.webp",
+		preview: "/linx-preview.webp",
+		accent: "#ff7a2f",
+		theme: "light",
+		platforms: ["android"],
 	},
 	{
 		name: "Vega",
