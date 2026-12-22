@@ -1,0 +1,177 @@
+/* Orion — Estilos de las páginas públicas de marketing (fuera de la SPA). */
+
+.m-shell { max-width: 1180px; margin: 0 auto; padding: 0 var(--sp-5); }
+
+/* --- Header --- */
+.m-header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: rgba(18, 10, 24, 0.72);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border-bottom: 1px solid var(--c-glass-line);
+}
+@media (min-width: 640px) { .m-header { padding: var(--sp-4) var(--sp-5); } }
+.m-header__inner { max-width: 1180px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.m-brand { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tr-title); text-decoration: none; flex-shrink: 0; }
+.m-brand__logo { border-radius: var(--radius-sm); }
+.m-nav { display: none; align-items: center; gap: var(--sp-6); }
+.m-nav a { text-decoration: none; color: var(--c-text-muted); font-size: var(--fs-sm); transition: color 0.2s ease; }
+.m-nav a:hover { color: var(--c-text); }
+@media (min-width: 860px) { .m-nav { display: flex; } }
+.m-header__actions { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
+/* Móvil: el CTA de texto no cabe junto a la marca y los botones de store
+   (270px de botones en un viewport de 390 desbordaban la página). Los iconos de
+   descarga se quedan, que son la acción principal en móvil. */
+.m-header__actions .m-btn-primary { display: none; }
+@media (min-width: 640px) { .m-header__actions .m-btn-primary { display: inline-flex; } }
+.m-header__actions .m-btn { padding-left: var(--sp-4); padding-right: var(--sp-4); white-space: nowrap; }
+.m-header__android { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+/* Móvil: solo icono, no cabe el label en la navbar */
+.m-header__android.m-btn--store .m-btn__label { display: none; }
+@media (min-width: 640px) {
+  .m-header__android { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .m-header__android.m-btn--store .m-btn__label { display: inline-flex; }
+}
+
+/* --- Botones (mismo lenguaje visual que la app) --- */
+.m-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6); border-radius: var(--radius-pill);
+  font-size: var(--fs-base); font-weight: 600; text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-base) ease;
+}
+.m-btn:active { transform: scale(0.97); }
+.m-btn__icon { display: inline-flex; width: 20px; height: 20px; }
+.m-btn__icon svg { width: 100%; height: 100%; }
+/* Botón de store: label en dos líneas con subtítulo pequeño */
+.m-btn--store { padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
+.m-btn--store .m-btn__label { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.m-btn__sub { font-size: var(--fs-xs); font-weight: 500; opacity: 0.7; }
+.m-btn-primary { background: var(--c-accent); color: #fff; box-shadow: var(--shadow-md); }
+.m-btn-primary:hover { background: #DB4A7E; }
+.m-btn-ghost {
+  background: var(--c-glass); color: var(--c-text); border: 1px solid var(--c-glass-line);
+  backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass));
+}
+/* Pill: variante de store, borde completo y fondo sutil */
+.m-btn-pill {
+  border-radius: 999px; padding-left: var(--sp-5); padding-right: var(--sp-5);
+  background: transparent; color: var(--c-text); border: 1px solid var(--c-glass-line);
+}
+.m-btn-pill:hover { background: var(--c-glass); border-color: var(--c-text-faint); }
+
+/* --- Hero --- */
+.m-hero { position: relative; overflow: hidden; padding: var(--sp-8) var(--sp-5) 0; text-align: center; }
+.m-hero__inner { position: relative; max-width: 860px; margin: 0 auto; }
+/* Etiqueta mono en butter, como "HOY" en la app. */
+.m-eyebrow, .m-kicker {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-butter);
+}
+.m-eyebrow { margin-bottom: var(--sp-5); }
+.m-kicker { margin-bottom: var(--sp-3); }
+/* Display suizo: mayúsculas, muy apretado. */
+.m-hero h1, .m-section__head h2, .m-cta h2, .m-card h3, .m-prose h2 {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: var(--tr-display); line-height: 0.95;
+}
+.m-hero h1 { font-size: clamp(2.75rem, 7vw + 1rem, 6rem); margin: 0 0 var(--sp-5); }
+/* Astros de fondo: el degradado amanecer con grano. */
+.m-hero__orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #F7D37B 0%, #F2A56E 25%, #CF386D 55%, #3D1C4F 100%);
+  filter: blur(1px); opacity: 0.85;
+}
+.m-hero__orb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grain); mix-blend-mode: overlay; opacity: 0.5; }
+.m-hero__orb--a { width: 140px; height: 140px; top: 60px; left: max(4%, calc(50% - 620px)); background: radial-gradient(circle at 35% 30%, #E9A3C4 0%, #CF386D 60%, #3D1C4F 100%); opacity: 0.6; }
+.m-hero__orb--b { width: 220px; height: 220px; top: 38%; right: max(-60px, calc(50% - 700px)); opacity: 0.5; filter: blur(6px); }
+.m-hero__shot {
+  position: relative; width: min(100%, 880px); height: auto; margin: var(--sp-5) auto 0;
+  /* La captura trae su propio fondo: se funde con la noche en vez de verse como un recuadro. */
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(60% 60% at 50% 50%, #000 62%, transparent 100%);
+}
+.m-hero .m-hero__note { font-size: var(--fs-sm); color: var(--c-text-faint); }
+@media (max-width: 720px) {
+  .m-hero__orb--a { width: 72px; height: 72px; top: 12px; left: -24px; }
+  .m-hero__orb--b { width: 120px; height: 120px; top: auto; bottom: 30%; right: -50px; }
+}
+.m-hero p { max-width: 620px; margin: 0 auto var(--sp-6); font-size: clamp(1rem, 0.5vw + 0.9rem, 1.25rem); color: var(--c-text-muted); }
+.m-hero__actions { display: flex; gap: var(--sp-4); justify-content: center; flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.m-hero__stores { display: flex; gap: var(--sp-3); justify-content: center; flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.m-hero__note { font-size: var(--fs-sm); color: var(--c-text-faint); }
+
+/* --- Sección genérica --- */
+.m-section { padding: var(--sp-8) var(--sp-5); }
+.m-section__head { max-width: 640px; margin: 0 auto var(--sp-7); text-align: center; }
+.m-section__head h2 { font-size: clamp(2rem, 3vw + 1rem, 3.25rem); margin: 0 0 var(--sp-3); }
+.m-section__head p { color: var(--c-text-muted); margin: 0; font-size: var(--fs-lg); }
+
+/* --- Grid de features --- */
+.m-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-5); max-width: 1180px; margin: 0 auto; }
+@media (min-width: 640px) { .m-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .m-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.m-card {
+  position: relative; overflow: hidden;
+  background: var(--c-bg-elevated); border: 1px solid var(--c-surface-line); border-radius: var(--radius-lg);
+  padding: var(--sp-6);
+  text-decoration: none; color: inherit; display: block;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+a.m-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card), var(--glow-soft); }
+.m-card__icon {
+  width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #F7D37B 0%, #F2A56E 30%, #CF386D 75%, #9E2A63 100%);
+  box-shadow: var(--shadow-sm); margin-bottom: var(--sp-5);
+}
+.m-card__icon svg { width: 24px; height: 24px; stroke: #fff; }
+.m-card h3 { font-size: var(--fs-xl); margin: 0 0 var(--sp-2); }
+.m-card .m-kicker { display: flex; margin-bottom: var(--sp-2); }
+.m-card p { color: var(--c-text-muted); margin: 0; font-size: var(--fs-base); }
+.m-card__link { display: inline-flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-4); color: var(--c-accent-strong); font-size: var(--fs-sm); font-weight: 600; }
+
+/* --- Steps (cómo funciona) --- */
+.m-steps { display: grid; grid-template-columns: 1fr; gap: var(--sp-6); max-width: 900px; margin: 0 auto; counter-reset: step; }
+@media (min-width: 720px) { .m-steps { grid-template-columns: repeat(3, 1fr); } }
+.m-step { text-align: center; }
+.m-step__num {
+  counter-increment: step; width: 40px; height: 40px; margin: 0 auto var(--sp-4);
+  border-radius: 50%; border: 1px dashed var(--c-butter); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 500; color: var(--c-butter);
+}
+.m-step__num::before { content: "0" counter(step); }
+.m-step h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tr-title); }
+.m-step h3 { font-size: var(--fs-lg); margin: 0 0 var(--sp-2); }
+.m-step p { color: var(--c-text-muted); margin: 0; font-size: var(--fs-sm); }
+
+/* --- CTA final --- */
+.m-cta {
+  max-width: 900px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); text-align: center;
+  border-radius: var(--radius-xl); border: 1px solid var(--c-surface-line); background: var(--grad-iris), var(--c-bg-elevated);
+}
+.m-cta h2 { font-size: clamp(2.25rem, 4vw + 1rem, 4rem); margin: 0 0 var(--sp-4); }
+.m-cta p { max-width: 560px; color: var(--c-text-muted); margin: 0 auto var(--sp-6); }
+.m-disclaimer { max-width: 640px; margin: var(--sp-6) auto 0; text-align: center; font-size: var(--fs-xs); color: var(--c-text-faint); }
+.m-cta__actions { display: flex; gap: var(--sp-4); justify-content: center; flex-wrap: wrap; }
+
+/* --- Footer --- */
+.m-footer { border-top: 1px solid var(--c-glass-line); padding: var(--sp-7) var(--sp-5); color: var(--c-text-faint); font-size: var(--fs-sm); }
+.m-footer__inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: var(--sp-5); justify-content: space-between; align-items: center; }
+.m-footer nav { display: flex; gap: var(--sp-5); flex-wrap: wrap; }
+.m-footer a { color: var(--c-text-muted); text-decoration: none; }
+.m-footer a:hover { color: var(--c-text); }
+
+/* --- Breadcrumb / sub-página --- */
+.m-back { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-text-muted); text-decoration: none; font-size: var(--fs-sm); margin-bottom: var(--sp-5); }
+.m-back:hover { color: var(--c-text); }
+
+/* --- Prosa (sub-páginas de feature) --- */
+.m-prose { max-width: 720px; margin: 0 auto; }
+.m-prose h2 { font-size: var(--fs-2xl); margin: var(--sp-7) 0 var(--sp-3); }
+.m-prose p { color: var(--c-text-muted); font-size: var(--fs-lg); margin: 0 0 var(--sp-4); }
+.m-prose ul { color: var(--c-text-muted); font-size: var(--fs-base); padding-left: var(--sp-5); }
+.m-prose li { margin-bottom: var(--sp-2); }

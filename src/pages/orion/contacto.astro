@@ -1,0 +1,66 @@
+---
+import Marketing from '../../apps/orion/Marketing.astro';
+import MHeader from '../../apps/orion/MHeader.astro';
+import MFooter from '../../apps/orion/MFooter.astro';
+import '../../apps/orion/marketing.css';
+import '../../apps/orion/web-tools.css';
+---
+<Marketing
+  title="Contacto y sobre Orion | Orion"
+  description="Quién está detrás de Orion y cómo ponerse en contacto: dudas, errores de cálculo, sugerencias o cuestiones de privacidad."
+  path="/contacto"
+>
+  <MHeader />
+  <main class="m-shell">
+    <a href="/orion/" class="m-back">← Volver a Orion</a>
+
+    <section class="w-hero">
+      <span class="m-eyebrow">✦ Contacto</span>
+      <h1>Sobre Orion y cómo escribirnos</h1>
+    </section>
+
+    <div class="m-prose">
+      <h2>Qué es Orion</h2>
+      <p>
+        Orion es una herramienta de astrología pensada para usarse en compañía:
+        cartas natales, sinastría y juegos entre amigos. Nació de una idea simple
+        —la astrología se comenta en grupo, pero casi todas las apps la tratan como
+        algo individual— y se construyó alrededor de eso.
+      </p>
+      <p>
+        Los cálculos son astronómicos reales, no tablas aproximadas: posiciones
+        planetarias por efemérides, casas Placidus y zonas horarias con datos
+        históricos, de modo que los cambios de horario de verano del pasado se
+        aplican correctamente.
+      </p>
+
+      <h2>Quién está detrás</h2>
+      <p>
+        Orion lo desarrolla <strong>Kodewari</strong>, un proyecto independiente
+        con sede en Barcelona, España. No hay equipo comercial ni inversores
+        detrás: es software mantenido por su autor.
+      </p>
+
+      <h2>Escríbenos</h2>
+      <p>
+        Para cualquier cosa —una duda, un error de cálculo, una sugerencia, un
+        asunto de privacidad o una propuesta— el correo es
+        <a href="mailto:fnotalvares@gmail.com">fnotalvares@gmail.com</a>.
+        Se responde en unos días.
+      </p>
+      <p>
+        Si escribes por un resultado que crees incorrecto, ayuda mucho que
+        incluyas la fecha, la hora y el lugar de nacimiento usados, y qué valor
+        esperabas. Con eso se puede reproducir el cálculo y comprobarlo.
+      </p>
+
+      <h2>Cómo se sostiene el proyecto</h2>
+      <p>
+        La app es gratuita y se financia con publicidad: Google AdMob. No se
+        venden datos de usuarios; de hecho, los datos de nacimiento no salen de tu
+        dispositivo. Puedes leer el detalle en la <a href="/orion/privacidad">política de privacidad</a>.
+      </p>
+    </div>
+  </main>
+  <MFooter />
+</Marketing>

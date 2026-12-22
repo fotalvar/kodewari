@@ -1,0 +1,12 @@
+---
+import AndroidButton from './AndroidButton.astro';
+---
+<header class="m-header">
+  <div class="m-header__inner">
+    <a href="/orion/" class="m-brand"><img src="/orion/favicon.svg" alt="" width="36" height="36" class="m-brand__logo" /> Orion</a>
+    <div class="m-header__actions">
+      <AndroidButton class="m-btn-ghost m-header__android" />
+      <AndroidButton store="ios" class="m-btn-ghost m-header__android" />
+    </div>
+  </div>
+</header>

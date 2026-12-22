@@ -1,0 +1,193 @@
+---
+// Landing de Linx. Textos según linx/docs/concepto.md: solo mensajes
+// permitidos, nada de promesas de salud ("previene", "mejora tu memoria"...).
+// ponytail: solo castellano; añadir /linx/ca/ cuando haga falta.
+const site = "https://www.kodewari.com/linx/";
+const title = "Linx · Mente de lince — Tu rutina mental de 5 minutos al día";
+const description =
+	"Palabras, memoria y rapidez en 5 minutos al día, guiados por un lince ibérico. Cada reto te enseña la historia de una palabra. Sin registro: todo se queda en tu móvil.";
+
+const features = [
+	{ tag: "Palabras", title: "Puzle de palabras", body: "Agrupa 16 palabras en 4 grupos. Hay un puzle nuevo cada día.", bg: "var(--c-words)" },
+	{ tag: "Memoria", title: "Reto de memoria", body: "Un ejercicio corto para practicar. Solo con toques y sin prisas.", bg: "var(--c-memory)" },
+	{ tag: "Rapidez", title: "Reto de rapidez", body: "Un reto ágil para despertar la cabeza, solo con toques.", bg: "var(--c-speed)" },
+	{ tag: "Repaso", title: "Tu cuaderno", body: "Cada reto acaba con la historia de una palabra. Vuelve como pregunta a los 1, 3, 7 y 21 días.", bg: "var(--c-review)" },
+];
+
+const reasons = [
+	{ title: "Recordar es mejor que releer", body: "Por eso cada día empieza con una pregunta de repaso." },
+	{ title: "Poco y cada día", body: "Cinco minutos al día cuentan más que una hora de golpe." },
+	{ title: "66 días para que sea un hábito", body: "Tu rastro de huellas suma días en total, no seguidos. Si un día no puedes, no pierdes nada." },
+];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#FFF8F1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={site} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Linx" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={site} />
+		<meta property="og:image" content="https://www.kodewari.com/linx-preview.webp" />
+		<meta property="og:locale" content="es_ES" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="/linx-icon.webp" type="image/webp" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap"
+		/>
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				"@context": "https://schema.org",
+				"@type": "MobileApplication",
+				name: "Linx",
+				applicationCategory: "GameApplication",
+				operatingSystem: "Android",
+				inLanguage: ["es", "ca"],
+				description,
+				url: site,
+				offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+				publisher: { "@type": "Organization", name: "Kodewari", url: "https://www.kodewari.com" },
+			})}
+		/>
+	</head>
+	<body>
+		<header class="nav">
+			<a class="brand" href="/linx/"><img src="/linx-icon.webp" alt="" width="40" height="40" /> Linx</a>
+			<a class="nav-link" href="/">Kodewari</a>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="hero-copy">
+					<span class="eyebrow">Mente de lince</span>
+					<h1>Tu rutina mental de <mark>5 minutos</mark> al día</h1>
+					<p>
+						Palabras, memoria y rapidez, guiados por Linx, un lince ibérico. Cada reto te
+						enseña la historia de una palabra y la guarda en tu cuaderno.
+					</p>
+					<span class="soon">Próximamente en Google Play</span>
+					<p class="note">Gratis · Sin registro · En castellano y en catalán</p>
+				</div>
+				<img
+					class="hero-shot"
+					src="/linx-preview.webp"
+					alt="Tres pantallas de Linx: los juegos, la rutina de hoy con el puzle de palabras y la bienvenida con el lince"
+					width="2048"
+					height="2048"
+					fetchpriority="high"
+				/>
+			</section>
+
+			<section class="section">
+				<h2>Qué hay en la rutina</h2>
+				<div class="grid">
+					{features.map((f) => (
+						<article class="card">
+							<span class="card-tag" style={`background:${f.bg}`}>{f.tag}</span>
+							<h3>{f.title}</h3>
+							<p>{f.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="section">
+				<h2>Por qué funciona así</h2>
+				<div class="grid">
+					{reasons.map((r) => (
+						<article class="card">
+							<h3>{r.title}</h3>
+							<p>{r.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="cta">
+					<h2>Sin cuentas y sin prisas</h2>
+					<p>
+						Todo se queda en tu móvil. Letra grande, botones grandes y solo toques, sin
+						arrastrar. Los anuncios solo salen si tú pulsas «Ver un anuncio».
+					</p>
+					<span class="soon">Próximamente en Google Play</span>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<span>© {new Date().getFullYear()} Kodewari · Linx</span>
+			<a href="/">Kodewari</a>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #fff8f1;
+		--surface: #fff;
+		--line: #f0e4d4;
+		--text: #1b1916;
+		--muted: #6a5f53;
+		--primary: #1d7a57;
+		--primary-soft: #ddf3e8;
+		--accent: #ff7a2f;
+		--accent-soft: #ffe6d4;
+		--c-words: linear-gradient(155deg, #ffdd7a, #ffb23f);
+		--c-memory: linear-gradient(155deg, #ffc0a6, #ff8a66);
+		--c-speed: linear-gradient(155deg, #a8ebc6, #56c691);
+		--c-review: linear-gradient(155deg, #beddff, #78b6f7);
+		--shadow: 0 1px 0 rgba(120, 80, 30, 0.06), 0 10px 28px -16px rgba(120, 70, 20, 0.35);
+		--display: "Bricolage Grotesque", system-ui, sans-serif;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: radial-gradient(80vw 50vh at 50% 0, var(--accent-soft), transparent 70%) no-repeat, var(--bg);
+		color: var(--text);
+		font: 1.125rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+	}
+	img { max-width: 100%; height: auto; display: block; }
+	a { color: inherit; }
+	h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0 0 0.5em; }
+
+	.nav { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+	.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-decoration: none; }
+	.brand img { border-radius: 12px; }
+	.nav-link { color: var(--muted); text-decoration: none; }
+	.nav-link:hover { color: var(--text); }
+
+	.hero { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; display: grid; gap: 24px; align-items: center; }
+	@media (min-width: 880px) { .hero { grid-template-columns: 1fr 1.1fr; } }
+	.eyebrow { display: inline-block; background: var(--primary-soft); color: var(--primary); font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+	.hero h1 { font-size: clamp(2.4rem, 5vw + 1rem, 4rem); }
+	.hero h1 mark { background: linear-gradient(transparent 62%, #ffc9a3 62%); color: inherit; }
+	.hero-copy > p { color: var(--muted); font-size: 1.25rem; max-width: 34ch; }
+	.soon { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 700; margin-top: 8px; }
+	.note { font-size: 1rem; color: var(--muted); }
+
+	.section { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+	.section > h2 { font-size: clamp(1.8rem, 2vw + 1rem, 2.6rem); text-align: center; margin-bottom: 32px; }
+	.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+	.card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+	.card h3 { font-size: 1.35rem; }
+	.card p { margin: 0; color: var(--muted); }
+	.card-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; color: var(--text); }
+
+	.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 32px; padding: 48px 24px; text-align: center; box-shadow: var(--shadow); }
+	.cta h2 { font-size: clamp(1.8rem, 2vw + 1rem, 2.6rem); }
+	.cta p { color: var(--muted); max-width: 52ch; margin: 0 auto 16px; }
+
+	.footer { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 1rem; }
+</style>

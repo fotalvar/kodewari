@@ -1,0 +1,31 @@
+---
+// Botón de descarga de la app. Placeholder hasta que existan las fichas en
+// las stores: cambiar STORE_URL cuando estén listas.
+interface Props {
+  class?: string;
+  store?: 'android' | 'ios';
+}
+const { class: className = 'm-btn-ghost', store = 'android' } = Astro.props;
+const STORE_URL = '#'; // TODO: enlace real de descarga (Play Store / App Store)
+---
+<a href={STORE_URL} class={`m-btn m-btn--store ${className}`}>
+  <span class="m-btn__icon">
+    {store === 'ios' ? (
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M17.05 12.54c-.02-2.3 1.88-3.4 1.96-3.45-1.07-1.56-2.73-1.78-3.32-1.8-1.51-.16-2.95.88-3.72.88-.78 0-1.96-.86-3.23-.83-1.66.02-3.19.97-4.05 2.45-1.72 3-.44 7.43 1.24 9.86.82 1.19 1.8 2.52 3.09 2.47 1.24-.05 1.71-.8 3.22-.8 1.49 0 1.92.8 3.23.78 1.33-.03 2.25-1.21 3.08-2.4.97-1.39 1.37-2.72 1.39-2.79-.03-.01-2.66-1.02-2.69-4.05Z"/>
+        <path d="M14.63 5.9c.67-.81 1.12-1.94.99-3.06-.97.04-2.14.65-2.83 1.45-.62.71-1.15 1.86-1.01 2.96 1.08.08 2.18-.55 2.85-1.35Z"/>
+      </svg>
+    ) : (
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M3.6 1.84a1.5 1.5 0 0 0-.6 1.2v17.92c0 .49.23.92.6 1.2l9.34-10.16L3.6 1.84Z"/>
+        <path d="M16.1 8.6 12.94 12l3.16 3.4 3.63-2.05c.98-.55.98-1.95 0-2.5L16.1 8.6Z"/>
+        <path d="M4.36 22.44c.44.24.98.23 1.47-.05l9.4-5.3-2.86-3.09-8.01 8.44Z"/>
+        <path d="M15.23 6.91 5.83 1.61c-.49-.28-1.03-.29-1.47-.05l8.01 8.44 2.86-3.09Z"/>
+      </svg>
+    )}
+  </span>
+  <span class="m-btn__label">
+    Instalar
+    <small class="m-btn__sub">Próximamente</small>
+  </span>
+</a>

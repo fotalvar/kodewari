@@ -1,0 +1,99 @@
+---
+// Orion — Layout SEO para las páginas públicas de marketing (fuera de la SPA).
+// Server/build-time HTML real: cada página tiene su propio <title>, meta
+// description y contenido indexable, a diferencia del shell de #app.
+interface Props {
+  title: string;
+  description: string;
+  path: string; // p.ej. '/' o '/sinastria-en-grupo'
+  ogImage?: string;
+}
+const { title, description, path, ogImage = '/og-cover.png' } = Astro.props;
+const site = 'https://www.kodewari.com/orion';
+const canonical = site + path;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#120A18" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Orion" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site + ogImage} />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={site + ogImage} />
+
+    <link rel="icon" href="/orion/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: 'Orion',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Android',
+      description: 'Cartas astrales, sinastría, tarot y horóscopo para descubrir la química de tu grupo de amigos.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      url: site,
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import './tokens.css';
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image: var(--grad-nebula);
+    background-attachment: fixed;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(28vmax 28vmax at 18% 28%, rgba(61, 28, 79, 0.55), transparent 60%),
+      radial-gradient(26vmax 26vmax at 82% 20%, rgba(207, 56, 109, 0.16), transparent 62%),
+      radial-gradient(24vmax 24vmax at 70% 85%, rgba(247, 211, 123, 0.06), transparent 60%);
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  a { color: inherit; }
+</style>

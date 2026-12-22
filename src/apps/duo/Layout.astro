@@ -1,0 +1,87 @@
+---
+import { t, localeTag, type Locale } from "./i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const SITE = "https://www.kodewari.com/duo";
+
+const PATHS: Record<Locale, string> = { es: "/", en: "/en/", ca: "/ca/" };
+const canonical = SITE + PATHS[locale];
+const title = t("wl.meta.title", locale);
+const description = t("wl.meta.description", locale);
+const ogImage = `${SITE}/og-image.png`;
+
+// Una app móvil con precio: SoftwareApplication es el tipo que Google entiende
+// para rich results de apps.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Wüllet",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Android",
+  description,
+  url: canonical,
+  inLanguage: localeTag(locale),
+  installUrl:
+    "https://play.google.com/store/apps/details?id=com.duo.finanzas",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "EUR",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Kodewari",
+    url: "https://www.kodewari.com",
+  },
+};
+---
+
+<!DOCTYPE html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="alternate" hreflang="es" href={SITE + "/"} />
+    <link rel="alternate" hreflang="en" href={SITE + "/en/"} />
+    <link rel="alternate" hreflang="ca" href={SITE + "/ca/"} />
+    <link rel="alternate" hreflang="x-default" href={SITE + "/"} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wüllet" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={localeTag(locale).replace("-", "_")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/duo/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/duo/logo.png" />
+    <link rel="apple-touch-icon" href="/duo/app_icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

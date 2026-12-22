@@ -1,0 +1,147 @@
+---
+import Marketing from '../../apps/orion/Marketing.astro';
+import MHeader from '../../apps/orion/MHeader.astro';
+import MFooter from '../../apps/orion/MFooter.astro';
+import AndroidButton from '../../apps/orion/AndroidButton.astro';
+import '../../apps/orion/marketing.css';
+
+import usersIcon from '../../apps/orion/icons/users.svg?raw';
+import heartIcon from '../../apps/orion/icons/heart.svg?raw';
+import sparklesIcon from '../../apps/orion/icons/sparkles.svg?raw';
+import orbitIcon from '../../apps/orion/icons/orbit.svg?raw';
+import shareIcon from '../../apps/orion/icons/share-2.svg?raw';
+import shieldIcon from '../../apps/orion/icons/shield.svg?raw';
+
+const features = [
+  {
+    icon: usersIcon,
+    tag: 'La estrella',
+    title: 'Análisis de grupo',
+    body: 'Hasta 10 personas en un mismo mapa: quién fluye con quién, quién choca y el ranking de compatibilidad de cada pareja.',
+  },
+  {
+    icon: heartIcon,
+    tag: 'Entre dos',
+    title: 'Sinastría',
+    body: 'Compara dos cartas y descubre si es conexión fluida o chispa con fricción, como pareja, amistad o en el trabajo.',
+  },
+  {
+    icon: orbitIcon,
+    tag: 'Tu cielo',
+    title: 'Carta natal',
+    body: 'Sol, Luna, Ascendente, planetas, casas y aspectos con cálculos astronómicos reales. Sin hora de nacimiento, carta solar.',
+  },
+  {
+    icon: sparklesIcon,
+    tag: 'Para jugar',
+    title: 'Oráculo',
+    body: 'Carta del día, preguntas al tarot, horóscopo por tránsitos, chisme cósmico y «¿Quién es más probable que…?».',
+  },
+  {
+    icon: shareIcon,
+    tag: 'Guárdalo',
+    title: 'Historial y stories',
+    body: 'Cada lectura queda en tu historial por días. Compártela como story y a ver quién se pica.',
+  },
+  {
+    icon: shieldIcon,
+    tag: 'Sin registro',
+    title: 'Tus datos, en tu móvil',
+    body: 'Sin cuentas. Las cartas se calculan en el dispositivo y los datos de nacimiento no salen de él.',
+  },
+];
+
+const steps = [
+  { title: 'Añade a tu gente', body: 'Fecha, hora y lugar de nacimiento. Empieza por tu propia carta.' },
+  { title: 'Junta un grupo', body: 'Amigos, pareja, familia o el equipo de la ofi.' },
+  { title: 'Consulta los astros', body: 'Mapa, sinastrías y oráculo con lecturas escritas para vosotros.' },
+];
+---
+<Marketing
+  title="Orion — Oráculo en grupo: cartas astrales, sinastría y tarot entre amigos"
+  description="Guarda las cartas astrales de tu gente y descubre la química de tu grupo: sinastría, mapa de compatibilidad, tarot y horóscopo. Gratis, sin registro y calculado en tu móvil."
+  path="/"
+>
+  <MHeader />
+
+  <main>
+    <section class="m-hero">
+      <div class="m-hero__orb m-hero__orb--a" aria-hidden="true"></div>
+      <div class="m-hero__orb m-hero__orb--b" aria-hidden="true"></div>
+      <div class="m-hero__inner">
+        <span class="m-eyebrow">✦ Oráculo en grupo</span>
+        <h1>La astrología se vive en grupo</h1>
+        <p>
+          Guarda las cartas astrales de tu gente y descubre cómo encajáis, quién choca
+          con quién y qué dicen las estrellas de tu grupo.
+        </p>
+        <div class="m-hero__stores">
+          <AndroidButton class="m-btn-primary" />
+          <AndroidButton store="ios" class="m-btn-pill" />
+        </div>
+        <p class="m-hero__note">Android · iOS próximamente · Gratis · Sin registro</p>
+      </div>
+      <img
+        class="m-hero__shot"
+        src="/orion-preview.webp"
+        alt="Tres pantallas de Orion: la carta natal de Lucía, el Oráculo con la carta del día y la sinastría entre Lucía y Hugo"
+        width="2048" height="2048"
+        fetchpriority="high"
+      />
+    </section>
+
+    <section class="m-section" id="features">
+      <div class="m-section__head">
+        <span class="m-kicker">Qué hay dentro</span>
+        <h2>Todo tu grupo bajo las mismas estrellas</h2>
+      </div>
+      <div class="m-grid">
+        {features.map((f) => (
+          <div class="m-card">
+            <div class="m-card__icon" set:html={f.icon} />
+            <span class="m-kicker">{f.tag}</span>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="m-section">
+      <div class="m-section__head">
+        <span class="m-kicker">Cómo funciona</span>
+        <h2>Tres pasos</h2>
+      </div>
+      <div class="m-steps">
+        {steps.map((s) => (
+          <div class="m-step">
+            <div class="m-step__num" />
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="m-section">
+      <div class="m-cta">
+        <span class="m-kicker">✦ Gratis con Estrellas</span>
+        <h2>Reúne a tu grupo</h2>
+        <p>
+          Cartas y mapas no cuestan nada. Las lecturas usan Estrellas: tienes de regalo al
+          empezar, más cada día que entras y extra por racha.
+        </p>
+        <div class="m-cta__actions">
+          <AndroidButton class="m-btn-primary" />
+          <AndroidButton store="ios" class="m-btn-pill" />
+        </div>
+      </div>
+      <p class="m-disclaimer">
+        Orion es entretenimiento. La astrología y el tarot no tienen base científica ni son
+        asesoramiento médico, psicológico, legal o financiero.
+      </p>
+    </section>
+  </main>
+
+  <MFooter />
+</Marketing>

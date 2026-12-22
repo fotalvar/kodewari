@@ -1,0 +1,114 @@
+---
+import Marketing from '../../apps/orion/Marketing.astro';
+import MHeader from '../../apps/orion/MHeader.astro';
+import MFooter from '../../apps/orion/MFooter.astro';
+import '../../apps/orion/marketing.css';
+import '../../apps/orion/web-tools.css';
+
+const lastUpdated = '30 de julio de 2026';
+---
+<Marketing
+  title="Términos de uso y aviso legal | Orion"
+  description="Condiciones de uso de Orion: naturaleza recreativa del servicio, límites de responsabilidad, propiedad intelectual y datos del titular."
+  path="/terminos"
+>
+  <MHeader />
+  <main class="m-shell">
+    <a href="/orion/" class="m-back">← Volver a Orion</a>
+
+    <section class="w-hero">
+      <span class="m-eyebrow">✦ Legal</span>
+      <h1>Términos de uso y aviso legal</h1>
+      <p>Última actualización: {lastUpdated}</p>
+    </section>
+
+    <div class="m-prose">
+      <h2>Titular del sitio</h2>
+      <p>
+        Este sitio y la aplicación Orion son operados por <strong>Kodewari</strong>,
+        con sede en Barcelona, España. Correo de contacto:
+        <a href="mailto:fnotalvares@gmail.com">fnotalvares@gmail.com</a>.
+      </p>
+
+      <h2>Naturaleza del servicio: entretenimiento</h2>
+      <p>
+        Orion ofrece contenido astrológico con finalidad <strong>recreativa y de
+        entretenimiento</strong>. La astrología no es una disciplina científica y
+        sus interpretaciones no constituyen asesoramiento de ningún tipo.
+      </p>
+      <p>
+        En particular, nada de lo que ofrece Orion debe usarse como sustituto de
+        asesoramiento <strong>médico, psicológico, jurídico o financiero</strong>
+        profesional. Si atraviesas una situación que requiere ayuda, acude a un
+        profesional cualificado. Las secciones de juego —como "¿quién es más
+        probable que…?"— son humor y no describen a personas reales.
+      </p>
+
+      <h2>Uso permitido</h2>
+      <p>
+        Puedes usar Orion libremente para fines personales. No está permitido
+        intentar interferir en el funcionamiento del servicio, automatizar
+        peticiones masivas contra sus sistemas, ni utilizar sus contenidos para
+        crear un servicio equivalente que los explote comercialmente.
+      </p>
+
+      <h2>Datos que introduces</h2>
+      <p>
+        Los datos de nacimiento que introduces se guardan en tu propio dispositivo
+        y no se envían a servidores propios. Si añades información de otras
+        personas, eres responsable de tratarla con respeto y de tener su
+        consentimiento cuando corresponda. El detalle está en la
+        <a href="/orion/privacidad">política de privacidad</a>.
+      </p>
+
+      <h2>Interpretaciones generadas con IA</h2>
+      <p>
+        Los textos interpretativos se generan mediante modelos de lenguaje
+        automáticos. Pueden contener imprecisiones, repeticiones o afirmaciones
+        inexactas, y no han sido revisados por una persona antes de mostrarse. Se
+        ofrecen tal cual, como parte del contenido recreativo del servicio.
+      </p>
+      <p>
+        En la web hay un límite diario de interpretaciones para mantener el
+        servicio sostenible. Ese límite puede cambiar sin aviso previo.
+      </p>
+
+      <h2>Disponibilidad</h2>
+      <p>
+        El servicio se ofrece "tal cual" y sin garantía de disponibilidad
+        continuada. Puede interrumpirse, cambiar o dejar de estar accesible en
+        cualquier momento, y algunas funciones dependen de servicios de terceros
+        que también pueden fallar.
+      </p>
+
+      <h2>Publicidad</h2>
+      <p>
+        El sitio web no muestra publicidad; la app Android muestra publicidad de
+        Google AdMob. Los anuncios los selecciona y sirve Google; sus contenidos no
+        están bajo control de Orion, y su aparición no implica recomendación alguna
+        de los productos anunciados.
+      </p>
+
+      <h2>Propiedad intelectual</h2>
+      <p>
+        El código, el diseño y los textos de Orion pertenecen a su titular. Las
+        posiciones astronómicas son datos de cálculo y no son objeto de propiedad
+        intelectual.
+      </p>
+
+      <h2>Legislación aplicable</h2>
+      <p>
+        Estas condiciones se rigen por la legislación española. Si eres consumidor
+        residente en la Unión Europea, conservas los derechos que te reconozca la
+        normativa de tu país de residencia.
+      </p>
+
+      <h2>Cambios en estos términos</h2>
+      <p>
+        Si estas condiciones cambian de forma relevante, se actualizará la fecha
+        del encabezado.
+      </p>
+    </div>
+  </main>
+  <MFooter />
+</Marketing>

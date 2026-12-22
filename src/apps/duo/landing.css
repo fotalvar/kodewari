@@ -1,0 +1,1037 @@
+/* Tokens y fuente que la landing tomaba de duo/src/styles/global.css. */
+@font-face {
+  font-family: "Coco Gothic";
+  src: url("/duo/fonts/CocoGothic-Heavy.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Coco Gothic Digits";
+  src: local("Helvetica Neue"), local("Arial");
+  unicode-range: U+0030-0039, U+0040;
+}
+:root {
+  color-scheme: light;
+  --white: #ffffff;
+  --bg-light: #f5f5f5;
+  --black: #000000;
+  --neon: #d4f34a;
+  --muted: rgba(0, 0, 0, 0.45);
+  --border: rgba(0, 0, 0, 0.06);
+  --bg-page: #f7f7fa;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 8px 30px rgba(24, 20, 60, 0.06);
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --surface: var(--white);
+  --surface-2: var(--bg-light);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-interaction: 180ms;
+  --dur-enter: 260ms;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--black);
+}
+.duo-wordmark {
+  font-family: "Coco Gothic Digits", "Coco Gothic", ui-sans-serif, system-ui, sans-serif;
+}
+.duo-wordmark-img {
+  display: block;
+  height: 1.05em;
+  width: auto;
+  margin-top: -0.08em;
+}
+
+/* Landing web de Wüllet. Solo se renderiza en navegador (WebGate). Reusa los
+   tokens de global.css (:root) y el wordmark de la app. El body global lleva
+   overflow:hidden, así que la landing scrollea en su propio contenedor. */
+
+.wl {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg-page);
+  color: var(--black);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wl ::selection {
+  background: var(--neon);
+  color: #000;
+}
+
+/* ─── Nav ─────────────────────────────────────────────────────────────── */
+
+.wl-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 247, 250, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.wl-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.wl-brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.wl-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 20px;
+  padding: 0.3em 0.55em 0.42em;
+  background: var(--neon);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 18px rgba(212, 243, 74, 0.5);
+  transition: transform var(--dur-interaction) var(--ease-spring);
+}
+
+.wl-brand:hover .wl-brand-pill {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.wl-nav-links {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.wl-nav-links a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity var(--dur-interaction) var(--ease-in-out-smooth);
+}
+
+.wl-nav-links a:hover {
+  opacity: 1;
+}
+
+/* ─── Selector de idioma ──────────────────────────────────────────────── */
+
+.wl-langs {
+  position: relative;
+}
+
+.wl-langs-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  /* La nav es casi del mismo tono que --surface-2: sin borde el círculo no se
+     lee como botón. */
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    background var(--dur-interaction) var(--ease-in-out-smooth),
+    transform var(--dur-interaction) var(--ease-spring);
+}
+
+/* El triángulo por defecto de <summary>, en ambos motores. */
+.wl-langs-btn::-webkit-details-marker {
+  display: none;
+}
+.wl-langs-btn::marker {
+  content: "";
+}
+
+.wl-langs-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.wl-langs-btn:hover {
+  background: var(--surface-2);
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.wl-langs[open] .wl-langs-btn {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.wl-langs-btn:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.wl-langs-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  min-width: 168px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation: wl-langs-in var(--dur-interaction) var(--ease-spring);
+}
+
+@keyframes wl-langs-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.wl-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--black);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  transition: background var(--dur-interaction) var(--ease-in-out-smooth);
+}
+
+.wl-lang:hover {
+  background: var(--surface-2);
+}
+
+.wl-lang--on {
+  font-weight: 700;
+  background: var(--surface-2);
+}
+
+/* Marca el idioma activo sin depender de un icono extra. */
+.wl-lang--on::after {
+  content: "✓";
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-langs-menu {
+    animation: none;
+  }
+}
+
+/* ─── Botones ─────────────────────────────────────────────────────────── */
+
+.wl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 22px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform var(--dur-interaction) var(--ease-spring),
+    box-shadow var(--dur-interaction) var(--ease-in-out-smooth);
+}
+
+.wl-btn:active {
+  transform: scale(0.97);
+}
+
+.wl-btn--primary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.wl-btn--primary:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.wl-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.wl-btn--ghost {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.wl-btn--ghost:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.wl-btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ─── Hero ────────────────────────────────────────────────────────────── */
+
+.wl-hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.wl-hero-copy {
+  animation: wl-rise 0.6s var(--ease-out-expo) both;
+}
+
+.wl-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 22px;
+}
+
+.wl-hero h1 {
+  font-family:
+    "Coco Gothic Digits",
+    "Coco Gothic",
+    "Plus Jakarta Sans",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+
+.wl-hero-line1 {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wl-hl {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: var(--neon);
+  border-radius: 0.35em;
+  padding: 0.02em 0.18em 0.1em;
+  box-shadow: 0 6px 30px rgba(212, 243, 74, 0.55);
+}
+
+.wl-hero-face {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: middle;
+  margin-left: 0.15em;
+}
+
+.wl-hl-soft {
+  background: linear-gradient(transparent 62%, var(--neon) 62%, var(--neon) 94%, transparent 94%);
+}
+
+.wl-hero-sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(0, 0, 0, 0.6);
+  max-width: 48ch;
+  margin: 0 0 28px;
+}
+
+.wl-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wl-hero-note {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 0;
+}
+
+/* ─── Mock de teléfono ────────────────────────────────────────────────── */
+
+.wl-hero-phone {
+  display: flex;
+  justify-content: center;
+  animation: wl-rise 0.7s 0.1s var(--ease-out-expo) both;
+}
+
+.wl-phone {
+  width: 300px;
+  border-radius: 44px;
+  background: var(--black);
+  padding: 10px;
+  box-shadow:
+    0 40px 80px rgba(24, 20, 60, 0.28),
+    0 12px 28px rgba(24, 20, 60, 0.16);
+  transform: rotate(2.5deg);
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.wl-phone:hover {
+  transform: rotate(0.5deg) translateY(-6px);
+}
+
+.wl-phone-screen {
+  background: var(--bg-page);
+  border-radius: 36px;
+  padding: 22px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.wl-mock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.wl-mock-hello {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.wl-mock-month {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.wl-mock-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.wl-mock-card--dark {
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px;
+}
+
+.wl-mock-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.wl-mock-amount {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wl-mock-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  gap: 3px;
+}
+
+.wl-mock-bar-a {
+  flex: 58;
+  background: #ff8a65;
+  border-radius: var(--radius-pill);
+}
+
+.wl-mock-bar-b {
+  flex: 42;
+  background: #f7b267;
+  border-radius: var(--radius-pill);
+}
+
+.wl-mock-members {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.wl-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.wl-dot--a {
+  background: #ff8a65;
+}
+
+.wl-dot--b {
+  background: #f7b267;
+}
+
+.wl-mock-goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.wl-mock-goal-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wl-mock-goal-pct {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wl-mock-progress {
+  height: 8px;
+  background: var(--bg-light);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.wl-mock-progress span {
+  display: block;
+  width: 64%;
+  height: 100%;
+  background: var(--neon);
+  border-radius: var(--radius-pill);
+}
+
+.wl-mock-goal-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.wl-mock-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wl-mock-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.wl-mock-row-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wl-mock-row-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.wl-mock-row-name {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.wl-mock-row-amount {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wl-mock-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--white);
+  border-radius: var(--radius-pill);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-card);
+  margin-top: 2px;
+}
+
+.wl-mock-dock-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.35;
+}
+
+.wl-mock-dock-icon--active {
+  opacity: 1;
+}
+
+.wl-mock-dock-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--neon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(212, 243, 74, 0.6);
+}
+
+/* ─── Marquee ─────────────────────────────────────────────────────────── */
+
+.wl-marquee {
+  background: var(--neon);
+  transform: rotate(-1.2deg) scale(1.02);
+  overflow: hidden;
+  padding: 12px 0;
+  margin: 24px 0 8px;
+}
+
+.wl-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wl-marquee 28s linear infinite;
+}
+
+.wl-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  white-space: nowrap;
+}
+
+.wl-marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0.35;
+}
+
+@keyframes wl-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ─── Secciones ───────────────────────────────────────────────────────── */
+
+.wl-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 24px 8px;
+}
+
+.wl-section-title {
+  font-family:
+    "Coco Gothic Digits",
+    "Coco Gothic",
+    "Plus Jakarta Sans",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.wl-section-sub {
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.55);
+  margin: 0 0 36px;
+  max-width: 60ch;
+}
+
+/* ─── Features ────────────────────────────────────────────────────────── */
+
+.wl-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wl-feature {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px 22px;
+  transition:
+    transform var(--dur-enter) var(--ease-out-smooth),
+    box-shadow var(--dur-enter) var(--ease-out-smooth);
+}
+
+.wl-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.wl-feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--neon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.wl-feature-icon svg {
+  width: 20px;
+  height: 20px;
+  color: #000;
+}
+
+.wl-feature h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.wl-feature p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.55);
+  margin: 0;
+}
+
+/* ─── Tarjeta "uno paga, los dos disfrutan" ───────────────────────────── */
+
+.wl-duo-card {
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  box-shadow: var(--shadow);
+}
+
+.wl-duo-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  color: var(--black);
+  background: var(--neon);
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+}
+
+.wl-duo-copy h2 {
+  font-family:
+    "Coco Gothic Digits",
+    "Coco Gothic",
+    "Plus Jakarta Sans",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin: 0 0 10px;
+}
+
+.wl-duo-copy h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--neon);
+  margin-top: 14px;
+}
+
+.wl-duo-copy p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 58ch;
+  margin: 0 0 36px;
+}
+
+.wl-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.wl-duo-item svg {
+  width: 24px;
+  height: 24px;
+  color: var(--neon);
+  margin-bottom: 12px;
+}
+
+.wl-duo-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.wl-duo-item p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* ─── Tabla comparativa ───────────────────────────────────────────────── */
+
+.wl-compare {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.wl-compare-row {
+  display: grid;
+  grid-template-columns: 1fr 88px 88px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.wl-compare-row:last-child {
+  border-bottom: none;
+}
+
+.wl-compare-row--header {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--bg-light);
+}
+
+.wl-compare-free,
+.wl-compare-premium,
+.wl-compare-crown {
+  text-align: center;
+}
+
+.wl-compare-free {
+  color: var(--muted);
+}
+
+.wl-compare-premium {
+  font-weight: 700;
+}
+
+.wl-compare-crown {
+  color: #f5a623;
+  display: flex;
+  justify-content: center;
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────── */
+
+.wl-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.wl-footer-mark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22px;
+  padding: 0.3em 0.55em 0.42em;
+  background: var(--neon);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 18px rgba(212, 243, 74, 0.5);
+}
+
+.wl-footer p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.wl-footer-links {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.wl-footer-links a {
+  color: var(--black);
+  font-weight: 600;
+}
+
+.wl-footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ─── Toast de error ──────────────────────────────────────────────────── */
+
+.wl-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
+  background: #c62828;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 32px rgba(198, 40, 40, 0.35);
+  z-index: 9999;
+  max-width: min(92vw, 520px);
+  text-align: center;
+  animation: wl-rise 0.3s var(--ease-out-smooth) both;
+}
+
+/* ─── Animaciones / responsive ────────────────────────────────────────── */
+
+@keyframes wl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .wl-hero {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+    gap: 40px;
+  }
+
+  .wl-hero-phone {
+    order: 2;
+  }
+
+  .wl-features,
+  .wl-duo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-nav-links {
+    display: none;
+  }
+
+  /* Sin los enlaces de sección, el hueco flexible lo toma el idioma. */
+  .wl-langs {
+    margin-left: auto;
+  }
+
+  .wl-nav-inner {
+    justify-content: space-between;
+    gap: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wl-duo-card {
+    padding: 36px 24px;
+  }
+
+  /* nowrap fuerza el ancho del título por encima del viewport en pantallas
+     estrechas: desborda y el overflow-x:hidden del .wl recorta el margen
+     derecho en vez de dejar que la línea rompa. */
+  .wl-hero-line1 {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-marquee-track {
+    animation: none;
+  }
+
+  .wl-hero-copy,
+  .wl-hero-phone {
+    animation: none;
+  }
+}

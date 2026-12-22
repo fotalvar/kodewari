@@ -173,17 +173,17 @@ const apps = [
 	{
 		name: "Duo",
 		key: "duo",
-		href: "https://duo.kodewari.com",
+		href: "/duo/",
 		icon: "/duo-icon.webp",
 		preview: "/duo-preview.webp",
 		accent: "#d4f562",
 		theme: "light",
-		platforms: ["android", "web"],
+		platforms: ["android"],
 	},
 	{
 		name: "Orion",
 		key: "orion",
-		href: "https://orion.kodewari.com",
+		href: "/orion/",
 		icon: "/orion-icon.webp",
 		preview: "/orion-preview.webp",
 		accent: "#c98bf0",
@@ -193,7 +193,7 @@ const apps = [
 	{
 		name: "Linx",
 		key: "linx",
-		href: "https://linx.kodewari.com",
+		href: "/linx/",
 		icon: "/linx-icon.webp",
 		preview: "/linx-preview.webp",
 		accent: "#ff7a2f",
@@ -298,8 +298,6 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 												<a
 													class:list={["card", app.theme]}
 													href={app.href}
-													target="_blank"
-													rel="noopener noreferrer"
 													style={`--accent: ${app.accent}`}
 												>
 													<img class="preview" src={app.preview} alt={`${app.name} preview`} loading="lazy" decoding="async" />
