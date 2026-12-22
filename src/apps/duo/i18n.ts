@@ -3,14 +3,14 @@ export type Locale = "es" | "en" | "ca";
 
 const messages: Record<string, Record<Locale, string>> = {
   "wl.meta.title": {
-    es: "Wüllet — Tus finanzas, en pareja o compartiendo piso",
-    en: "Wüllet — Your finances, as a couple or sharing a flat",
-    ca: "Wüllet — Les teves finances, en parella o compartint pis",
+    es: "Wüllet — Tus finanzas, por tu cuenta o en pareja",
+    en: "Wüllet — Your finances, on your own or as a couple",
+    ca: "Wüllet — Les teves finances, pel teu compte o en parella",
   },
   "wl.meta.description": {
-    es: "App gratuita para llevar tus cuentas: tus gastos e ingresos, los gastos comunes en pareja (proporcionales al sueldo o 50/50) y los del piso compartido, con quién debe a quién. Metas de ahorro e informes. Sin conectar bancos.",
-    en: "Free app to keep your books: your own expenses and income, shared couple expenses (by salary or 50/50) and shared-flat costs with who owes whom. Savings goals and reports. No bank connection.",
-    ca: "App gratuïta per portar els teus comptes: les teves despeses i ingressos, les despeses comunes en parella (proporcionals al sou o 50/50) i les del pis compartit, amb qui deu a qui. Objectius d'estalvi i informes. Sense connectar bancs.",
+    es: "App gratuita para llevar tus finanzas, por tu cuenta o en pareja: gastos, ingresos, metas de ahorro e informes. Si sois dos, reparte los gastos comunes según el sueldo o 50/50. Sin conectar bancos.",
+    en: "Free app to manage your finances, on your own or as a couple: expenses, income, savings goals and reports. If there are two of you, it splits shared costs by salary or 50/50. No bank connection.",
+    ca: "App gratuïta per portar les teves finances, pel teu compte o en parella: despeses, ingressos, objectius d'estalvi i informes. Si sou dos, reparteix les despeses comunes segons el sou o 50/50. Sense connectar bancs.",
   },
   "wl.nav.funciones": { es: "Funciones", en: "Features", ca: "Funcions" },
   "wl.nav.premium": {
@@ -20,14 +20,14 @@ const messages: Record<string, Record<Locale, string>> = {
   },
   "wl.nav.secciones": { es: "Secciones", en: "Sections", ca: "Seccions" },
   "wl.hero.eyebrow": {
-    es: "Tú, en pareja o en piso",
-    en: "Solo, as a couple or flatmates",
-    ca: "Tu, en parella o en pis",
+    es: "Por tu cuenta o en pareja",
+    en: "On your own or as a couple",
+    ca: "Pel teu compte o en parella",
   },
   "wl.hero.title1": {
     es: "Tus cuentas claras,",
     en: "Your money, sorted,",
-    ca: "Els teus comptes clars,",
+    ca: "Comptes clars,",
   },
   "wl.hero.title2": {
     es: "así de fácil",
@@ -35,9 +35,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "així de fàcil",
   },
   "wl.hero.sub": {
-    es: "Wüllet lleva tus gastos, ingresos y ahorros. Si vives en pareja, reparte los gastos comunes según lo que gana cada uno —o a medias—. Si compartes piso, apunta quién paga qué y te dice quién debe a quién. Sin conectar bancos: tus datos viven en tu móvil.",
-    en: "Wüllet tracks your expenses, income and savings. Living as a couple? It splits shared costs by what each earns —or half and half—. Sharing a flat? Log who pays what and it tells you who owes whom. No bank connection: your data stays on your phone.",
-    ca: "Wüllet porta les teves despeses, ingressos i estalvis. Si vius en parella, reparteix les despeses comunes segons el que guanya cadascú —o a mitges—. Si comparteixes pis, apunta qui paga què i et diu qui deu a qui. Sense connectar bancs: les teves dades viuen al teu mòbil.",
+    es: "Wüllet lleva tus gastos, ingresos y ahorros. Úsala por tu cuenta o con tu pareja: si sois dos, reparte los gastos comunes según lo que gana cada uno, o a medias. Sin conectar bancos: tus datos viven en tu móvil.",
+    en: "Wüllet tracks your expenses, income and savings. Use it on your own or with your partner: if there are two of you, it splits shared costs by what each earns, or 50/50. No bank connection: your data stays on your phone.",
+    ca: "Wüllet porta les teves despeses, ingressos i estalvis. Fes-la servir pel teu compte o amb la teva parella: si sou dos, reparteix les despeses comunes segons el que guanya cadascú, o a mitges. Sense connectar bancs: les teves dades viuen al teu mòbil.",
   },
   "wl.hero.download": {
     es: "Descargar App",
@@ -93,9 +93,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Informes en PDF i Excel",
   },
   "wl.marquee.7": {
-    es: "Metas de ahorro compartidas",
-    en: "Shared savings goals",
-    ca: "Objectius d'estalvi compartits",
+    es: "Metas de ahorro",
+    en: "Savings goals",
+    ca: "Objectius d'estalvi",
   },
   "wl.marquee.8": {
     es: "PIN y biometría",
@@ -108,14 +108,14 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Despeses, ingressos i estalvis,",
   },
   "wl.features.title2": {
-    es: "en un sitio",
+    es: "en un solo sitio",
     en: "in one place",
     ca: "en un sol lloc",
   },
   "wl.features.sub": {
-    es: "Para tu día a día, solo, en pareja o compartiendo piso: rápida de rellenar, clara de leer.",
-    en: "For your day to day, solo, as a couple or sharing a flat: quick to fill in, clear to read.",
-    ca: "Per al teu dia a dia, sol, en parella o compartint pis: ràpida d'omplir, clara de llegir.",
+    es: "Para tu día a día, por tu cuenta o en pareja: rápida de rellenar, clara de leer.",
+    en: "For your day to day, on your own or as a couple: quick to fill in, clear to read.",
+    ca: "Per al teu dia a dia, pel teu compte o en parella: ràpida d'omplir, clara de llegir.",
   },
   "wl.feat.resumen.title": {
     es: "Resumen mensual",
@@ -123,9 +123,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Resum mensual",
   },
   "wl.feat.resumen.body": {
-    es: "Cuánto pone cada uno este mes, de un vistazo. Aportaciones calculadas al céntimo, mes a mes.",
-    en: "How much each of you puts in this month, at a glance. Contributions worked out to the cent, month by month.",
-    ca: "Quant posa cadascú aquest mes, d'un cop d'ull. Aportacions calculades al cèntim, mes a mes.",
+    es: "Lo que te queda este mes, de un vistazo. Y si sois dos, cuánto pone cada uno, calculado al céntimo.",
+    en: "What you have left this month, at a glance. And if there are two of you, how much each puts in, worked out to the cent.",
+    ca: "El que et queda aquest mes, d'un cop d'ull. I si sou dos, quant posa cadascú, calculat al cèntim.",
   },
   "wl.feat.reparto.title": {
     es: "Reparto justo",
@@ -153,9 +153,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Objectius d'estalvi",
   },
   "wl.feat.ahorros.body": {
-    es: "Vacaciones, la entrada del piso o un colchón: metas compartidas con aportaciones y progreso.",
-    en: "A holiday, a deposit on a flat or a safety net: shared goals with contributions and progress.",
-    ca: "Vacances, l'entrada del pis o un coixí: objectius compartits amb aportacions i progrés.",
+    es: "Vacaciones, la entrada del piso o un colchón: metas tuyas o compartidas, con aportaciones y progreso.",
+    en: "A holiday, a deposit on a flat or a safety net: your own goals or shared ones, with contributions and progress.",
+    ca: "Vacances, l'entrada del pis o un coixí: objectius teus o compartits, amb aportacions i progrés.",
   },
   "wl.feat.informe.title": {
     es: "Informe mensual",
@@ -168,24 +168,14 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Un informe clar de cada mes. Exportable a PDF i Excel desbloquejant-ho amb monedes.",
   },
   "wl.feat.equilibrio.title": {
-    es: "Equilibrio",
-    en: "Balance",
-    ca: "Equilibri",
+    es: "Equilibrio de pareja",
+    en: "Couple balance",
+    ca: "Equilibri de parella",
   },
   "wl.feat.equilibrio.body": {
-    es: "¿Quién ha adelantado más dinero? El balance entre los dos, siempre a la vista y sin discusiones.",
-    en: "Who has fronted more money? The balance between you, always visible and never a row.",
-    ca: "Qui ha avançat més diners? El balanç entre tots dos, sempre a la vista i sense discussions.",
-  },
-  "wl.feat.grupos.title": {
-    es: "Piso compartido",
-    en: "Shared flat",
-    ca: "Pis compartit",
-  },
-  "wl.feat.grupos.body": {
-    es: "Apunta quién paga qué, repártelo a partes iguales, por importes o por porcentajes, y salda cuentas en un toque.",
-    en: "Log who pays what, split it equally, by amounts or by percentages, and settle up in one tap.",
-    ca: "Apunta qui paga què, reparteix-ho a parts iguals, per imports o per percentatges, i salda comptes en un toc.",
+    es: "¿Quién ha adelantado más dinero? El balance entre los dos, claro y sin discusiones. Se desbloquea con monedas.",
+    en: "Who has fronted more money? The balance between you, clear and with no arguments. Unlocks with coins.",
+    ca: "Qui ha avançat més diners? El balanç entre tots dos, clar i sense discussions. Es desbloqueja amb monedes.",
   },
   "wl.duo.pill": {
     es: "GRATIS",
@@ -199,7 +189,7 @@ const messages: Record<string, Record<Locale, string>> = {
   },
   "wl.duo.body": {
     es: "Vinculad vuestros móviles con un código y Wüllet mantiene las cuentas al día en los dos. Lo que es solo tuyo puede quedarse solo en tu móvil.",
-    en: "Link your phones with a code and Wüllet keeps the books up to date on both. What's only yours can stay on your phone only.",
+    en: "Link your phones with a code and Wüllet keeps your finances up to date on both. What's only yours can stay on your phone only.",
     ca: "Vinculeu els vostres mòbils amb un codi i Wüllet manté els comptes al dia en tots dos. El que és només teu es pot quedar només al teu mòbil.",
   },
   "wl.duo.sync.title": {
@@ -230,7 +220,7 @@ const messages: Record<string, Record<Locale, string>> = {
   "wl.duo.pin.body": {
     es: "La app se abre con tu huella o tu PIN. Lo vuestro queda entre vosotros.",
     en: "The app opens with your fingerprint or PIN. What's yours stays between you.",
-    ca: "L'app s'obre amb la teva empremta o el teu PIN. El vostre queda entre vosaltres.",
+    ca: "L'app s'obre amb la teva empremta o el teu PIN. El que és vostre queda entre vosaltres.",
   },
   "wl.premium.title1": {
     es: "Gratis de verdad,",
@@ -296,11 +286,6 @@ const messages: Record<string, Record<Locale, string>> = {
     es: "Recordatorios",
     en: "Reminders",
     ca: "Recordatoris",
-  },
-  "wl.cmp.grupos": {
-    es: "Pisos y grupos",
-    en: "Flats and groups",
-    ca: "Pisos i grups",
   },
   "wl.footer.tagline": {
     es: "Tus finanzas, sin líos.",

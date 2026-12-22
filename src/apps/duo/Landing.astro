@@ -21,7 +21,6 @@ const MARQUEE = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => tr(`wl.marquee.${n}`));
 // Free vs. unlocked with coins (lib/puntos.ts). The core is free for everyone.
 const COMPARE = [
   { label: tr("wl.cmp.sync"), free: "✓", premium: "✓" },
-  { label: tr("wl.cmp.grupos"), free: "✓", premium: "✓" },
   { label: tr("wl.cmp.drive"), free: "✓", premium: "✓" },
   { label: tr("wl.cmp.recordatorios"), free: "✓", premium: "✓" },
   { label: tr("wl.cmp.historial"), free: "3", premium: "∞" },
@@ -42,7 +41,6 @@ const icons = {
   equilibrio: `<path d="M12 3v18"/><path d="M7 7h10"/><path d="m5 7-3 6a3.5 3.5 0 0 0 7 0L6 7"/><path d="m19 7-3 6a3.5 3.5 0 0 0 7 0l-3-6"/>`,
   sync: `<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/>`,
   drive: `<path d="M12 2v13"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>`,
-  grupos: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
   candado: `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
 };
 
@@ -55,7 +53,7 @@ const FEATURES = [
   "movimientos",
   "ahorros",
   "informe",
-  "grupos",
+  "equilibrio",
 ] as const;
 
 // Cada idioma en su propia lengua: quien busca "English" no lee castellano.
