@@ -279,12 +279,17 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 	const sheets = Array.from(document.querySelectorAll<HTMLDialogElement>(".sheet"));
 	const wanted = () => sheets.find((sheet) => `#${sheet.id}` === location.hash);
 
+	let last: HTMLDialogElement | undefined;
+
 	function sync() {
 		const next = wanted();
-		sheets.forEach((sheet) => sheet !== next && sheet.close());
+		sheets.forEach((sheet) => {
+			if (sheet !== next) sheet.close();
+		});
 		if (!next || next.open) return;
 		// Detrás queda su app, también si se llega con un enlace directo.
 		document.getElementById(next.dataset.app!)!.scrollIntoView({ behavior: "instant" });
+		last = next;
 		next.showModal();
 		next.scrollTop = 0;
 	}
@@ -304,11 +309,22 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 		sheet.addEventListener("close", () => {
 			if (wanted() !== sheet) return;
 			if (history.state?.sheet) history.back();
-			else history.replaceState(null, "", `#${sheet.dataset.app}`);
+			else {
+				history.replaceState(null, "", `#${sheet.dataset.app}`);
+				refocus();
+			}
 		});
 	});
 
-	addEventListener("popstate", sync);
+	// «Atrás» le quita el foco al botón que abrió la hoja: se lo devolvemos.
+	function refocus() {
+		if (last && !wanted()) document.querySelector<HTMLElement>(`a[href="#${last.id}"]`)?.focus({ preventScroll: true });
+	}
+
+	addEventListener("popstate", () => {
+		sync();
+		requestAnimationFrame(refocus); // tras el salto de la URL, que es cuando lo quita
+	});
 	addEventListener("hashchange", sync);
 	sync();
 
@@ -498,6 +514,22 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 	.copy h2 + p { margin-top: 1.4rem; }
 	.art { width: 100%; }
 
+	/* La balda de Büks y la loma de Linx siguen hasta el otro lado. Van medidas
+	   sobre la ilustración, que ocupa 52cqi y se apoya abajo. */
+	@container (min-width: 820.1px) {
+		.art { align-self: end; }
+
+		.sheet-buks .top {
+			background: linear-gradient(#0000 77%, #2b2b2d 77% 80.75%, #b2b2b4 80.75%, #dddce3 86.5%) 0 100% / 49cqi 52cqi no-repeat var(--field);
+		}
+
+		.sheet-buks .copy { padding-bottom: 14cqi; }
+
+		.sheet-linx .top {
+			background: linear-gradient(to bottom right, #0000 50%, #fd9b48 50.2%) 0 100% / 48.1cqi 19.5cqi no-repeat var(--field);
+		}
+	}
+
 	/* --- Bloques ---------------------------------------------------------- */
 	section { padding: var(--pad) var(--gut); }
 
@@ -671,7 +703,7 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 	/* --- Estrecho: una columna -------------------------------------------- */
 	@container (max-width: 820px) {
 		.top, .split, .three, .sky, .ride { grid-template-columns: minmax(0, 1fr); }
-		.copy { padding: 4.75rem var(--gut) 1rem; }
+		.copy { padding: 5.25rem var(--gut) 1rem; }
 		.stay { position: static; }
 		.wheel { position: static; height: 34cqi; }
 		.wheel svg { width: 110cqi; margin: -76cqi 0 0 calc(-1 * var(--gut) - 5cqi); }
