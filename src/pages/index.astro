@@ -142,6 +142,7 @@ const t: Record<string, Record<Locale, string>> = {
 	"apps.prev": { es: "App anterior", ca: "App anterior", en: "Previous app" },
 	"apps.next": { es: "App siguiente", ca: "App següent", en: "Next app" },
 	"apps.cta": { es: "Ver", ca: "Veure", en: "See" },
+	"apps.soon": { es: "Próximamente en la", ca: "Properament a l'", en: "Coming soon to the" },
 	"a11y.pause": { es: "Pausar los disfraces", ca: "Posar en pausa les disfresses", en: "Pause the outfits" },
 	"a11y.prev": {
 		es: "Disfraz anterior",
@@ -211,8 +212,8 @@ const DEFAULT: Locale = "es";
 const s = (key: string) => t[key][DEFAULT];
 
 const apps = [
+	{ name: "Orion", key: "orion", icon: "/orion-icon.webp", category: "LifestyleApplication", free: true },
 	{ name: "Wüllet", key: "duo", icon: "/duo/app_icon.png", category: "FinanceApplication", free: true },
-	{ name: "Orion", key: "orion", icon: "/orion/favicon.svg", category: "LifestyleApplication", free: true },
 	{ name: "Linx", key: "linx", icon: "/linx-icon.webp", category: "GameApplication", free: true },
 	{ name: "Büks", key: "buks", icon: "/buks-icon.webp", category: "BooksApplication" },
 	{ name: "Goü", key: "gou", icon: "/gou-icon.webp", category: "TravelApplication" },
@@ -341,6 +342,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 									<a class="btn" href={`#ver-${app.key}`} aria-haspopup="dialog">
 										<span data-i18n={`${app.key}.cta`}>{dict[DEFAULT][`${app.key}.cta`]}</span>
 									</a>
+									{/* Aún sin enlace: cuando la app salga, esto pasa a ser un <a> a su ficha. */}
+									<span class="store">
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+										<span><small data-i18n="apps.soon">{s("apps.soon")}</small> App Store</span>
+									</span>
 								</div>
 							</div>
 							<div class="stand">
@@ -971,11 +977,6 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		scale: 0.92;
 	}
 
-	.icon-orion .icon {
-		padding: 5px;
-		background: #120a18;
-	}
-
 	/* La app en pantalla se abre para decir su nombre. */
 	.label {
 		display: grid;
@@ -1140,8 +1141,34 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	.go {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
+		gap: 0.75rem;
 		margin-top: clamp(1.1rem, 3svh, 2rem);
+	}
+
+	.store {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 52px;
+		padding: 0.4rem 1.1rem 0.4rem 0.9rem;
+		border: 2px solid currentColor;
+		border-radius: 16px;
+		font-weight: 700;
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
+	.store svg {
+		flex: none;
+		width: 24px;
+		fill: currentColor;
+	}
+
+	.store small {
+		display: block;
+		font-size: 0.8125rem;
 	}
 
 	/* Toda la pantalla abre la hoja de la app, no solo el botón. Aquí el botón no puede

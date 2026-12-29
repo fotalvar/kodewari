@@ -31,6 +31,18 @@ const dot = (deg: number) => {
 };
 
 const wordGroups = [1, 0, 0, 1, 0, 1, 1, 0]; // 0: árboles, 1: partes de un libro
+// Los sellos de la app (linx/src/icons.jsx): la mancha de color y, encima, el trazo de tinta.
+const paw = '<g transform="translate(2 2) scale(1.12)"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><ellipse cx="7.5" cy="12.5" rx="3" ry="3.8"/><ellipse cx="13" cy="7.5" rx="3" ry="3.8"/><ellipse cx="19" cy="7.5" rx="3" ry="3.8"/><ellipse cx="24.5" cy="12.5" rx="3" ry="3.8"/></g>';
+const bolt = '<path d="M23 5 9 23h9l-2 12 15-19h-9z"/>';
+const stamps: Record<string, { color: string; stain: string; ink: string }> = {
+	f1: { color: "#ffd25e", stain: '<rect x="8" y="8" width="25" height="25" rx="4"/>', ink: '<rect x="7" y="7" width="11" height="11" rx="3"/><rect x="22" y="7" width="11" height="11" rx="3"/><rect x="7" y="22" width="11" height="11" rx="3"/><rect x="22" y="22" width="11" height="11" rx="3"/>' },
+	f2: { color: "#ffa587", stain: '<rect x="7" y="11" width="18" height="24" rx="4"/>', ink: '<rect x="6" y="10" width="17" height="23" rx="3.5"/><path d="M17 6l13 3.5a3 3 0 0 1 2 3.7l-4.5 16"/>' },
+	f3: { color: "#8fddb4", stain: bolt, ink: bolt },
+	f4: { color: "#d3bdf3", stain: '<rect x="7.5" y="5" width="25" height="30" rx="4"/>', ink: '<rect x="7.5" y="5" width="25" height="30" rx="4"/><path d="M14 5v30M20 13.5h6.5M20 20h6.5"/>' },
+	s1: { color: "#a9d2ff", stain: '<circle cx="20" cy="20" r="14"/>', ink: '<path d="M8 20a12 12 0 1 1 4 9M8 30v-8h8"/><path d="M20 14v7l5 3"/>' },
+	s2: { color: "#ffd25e", stain: '<circle cx="20" cy="20" r="14"/>', ink: '<circle cx="20" cy="20" r="14"/><text x="20" y="27" text-anchor="middle">5</text>' },
+	s3: { color: "#f4a03f", stain: paw, ink: paw },
+};
 const books = [
 	{ bg: "#5b2a86", ink: "#fff", h: 96 },
 	{ bg: "#f4b81c", ink: "#101012", h: 88 },
@@ -178,21 +190,36 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 						<h3 {...k("linx.f")}>{s("linx.f")}</h3>
 						<dl class="two">
 							{upTo(4).map((n) => (
-								<div><dt {...k(`linx.f${n}`)}>{s(`linx.f${n}`)}</dt><dd {...k(`linx.f${n}.p`)}>{s(`linx.f${n}.p`)}</dd></div>
+								<div><dt>
+									<svg class="stamp" viewBox="0 0 40 40" aria-hidden="true">
+										<g transform="translate(3 3)" fill={stamps[`f${n}`].color} set:html={stamps[`f${n}`].stain} />
+										<g class="ink" set:html={stamps[`f${n}`].ink} />
+									</svg>
+									<span {...k(`linx.f${n}`)}>{s(`linx.f${n}`)}</span>
+								</dt><dd {...k(`linx.f${n}.p`)}>{s(`linx.f${n}.p`)}</dd></div>
 							))}
 						</dl>
 					</section>
 					<section class="split white">
 						<h3 {...k("linx.s")}>{s("linx.s")}</h3>
-						<dl class="list">
+						<dl class="list why">
 							{upTo(3).map((n) => (
-								<div><dt {...k(`linx.s${n}`)}>{s(`linx.s${n}`)}</dt><dd {...k(`linx.s${n}.p`)}>{s(`linx.s${n}.p`)}</dd></div>
+								<div><dt>
+									<svg class="stamp" viewBox="0 0 40 40" aria-hidden="true">
+										<g transform="translate(3 3)" fill={stamps[`s${n}`].color} set:html={stamps[`s${n}`].stain} />
+										<g class="ink" set:html={stamps[`s${n}`].ink} />
+									</svg>
+									<span {...k(`linx.s${n}`)}>{s(`linx.s${n}`)}</span>
+								</dt><dd {...k(`linx.s${n}.p`)}>{s(`linx.s${n}.p`)}</dd></div>
 							))}
 						</dl>
 					</section>
-					<section class="split orange">
-						<h3 {...k("linx.e")}>{s("linx.e")}</h3>
-						<p {...k("linx.e.p")}>{s("linx.e.p")}</p>
+					<section class="split orange calm">
+						<img src="/linx-sleep.svg" alt="" width="320" height="320" loading="lazy" decoding="async" />
+						<div>
+							<h3 {...k("linx.e")}>{s("linx.e")}</h3>
+							<p {...k("linx.e.p")}>{s("linx.e.p")}</p>
+						</div>
 					</section>
 				</Fragment>
 			)}
@@ -636,6 +663,15 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 	.word[hidden] { display: none; }
 	.say { min-height: 3em; color: #ffd25e; font-weight: 700; }
 
+	.stamp { display: block; box-sizing: border-box; width: 5.5rem; height: 5.5rem; padding: 0.8rem; border-radius: 22px; background: #fffefa; box-shadow: 0 6px 0 #dca52f; }
+	.ink { fill: none; stroke: #22201c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+	.ink :global(text) { fill: #22201c; stroke: none; font: 400 20px "Bagel", "Arial Black", sans-serif; }
+	.routine .stamp { margin-bottom: 1.5rem; }
+	.why > div { position: relative; min-height: 5.75rem; padding-left: 7rem; }
+	.why .stamp { position: absolute; left: 0; top: 0; background: #fbf5ea; box-shadow: 0 6px 0 #ddd1bc; }
+	.calm { grid-template-columns: minmax(0, 20rem) 1fr; align-items: center; }
+	.calm img { box-sizing: border-box; width: 100%; padding: 13%; border-radius: 50%; background: #fff0da; }
+
 	/* --- Büks: los libros en la balda, y el papel del lector -------------- */
 	.shelf { padding-inline: 0; padding-bottom: 0; background: #ffb79c; }
 	.shelf h3 { padding-inline: var(--gut); }
@@ -714,6 +750,7 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 		.top, .split, .three, .sky, .ride { grid-template-columns: minmax(0, 1fr); }
 		.copy { padding: 5.25rem var(--gut) 1rem; }
 		.stay { position: static; }
+		.calm img { width: min(60cqi, 16rem); }
 		.wheel { position: static; height: 34cqi; }
 		.wheel svg { width: 110cqi; margin: -76cqi 0 0 calc(-1 * var(--gut) - 5cqi); }
 		.say { min-height: 1.5em; }
