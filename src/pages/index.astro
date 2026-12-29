@@ -128,7 +128,7 @@ const t: Record<string, Record<Locale, string>> = {
 };
 
 // Titles/CTAs that interpolate the app name are built per card instead.
-const cta = { es: "Abrir", ca: "Obrir", en: "Open" };
+const cta = { es: "Ver", ca: "Veure", en: "See" };
 const soon = { es: "Próximamente", ca: "Properament", en: "Coming soon" };
 
 // Easter egg: on the bio panel the left/right arrows cycle these instead of
@@ -235,7 +235,7 @@ const apps = [
 ];
 
 // Everything the client script needs: the dictionary plus the per-app
-// "Open Wüllet" style strings, which depend on the app name.
+// "See Wüllet" style strings, which depend on the app name.
 const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	LOCALES.map((loc) => [
 		loc,
@@ -269,6 +269,14 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={s("meta.description")} data-i18n="meta.description" data-i18n-attr="content" />
 		<title data-i18n="meta.title">{s("meta.title")}</title>
+		<link rel="canonical" href="https://www.kodewari.com/" />
+		<meta name="theme-color" content="#17181a" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Kodewari" />
+		<meta property="og:title" content={s("meta.title")} />
+		<meta property="og:description" content={s("meta.description")} />
+		<meta property="og:url" content="https://www.kodewari.com/" />
+		<meta property="og:locale" content="es_ES" />
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9863223876053924" crossorigin="anonymous" is:inline></script>
 	</head>
 	<body>
@@ -282,6 +290,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 								class:list={["lang", loc === DEFAULT && "active"]}
 								data-lang={loc}
 								lang={loc}
+								aria-pressed={loc === DEFAULT ? "true" : "false"}
 							>
 								{loc === "ca" ? "CAT" : loc === "en" ? "ENG" : "ES"}
 							</button>
@@ -311,7 +320,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 							<div class="vpanel">
 								<div class="slider-wrap">
 									<div class="slider" id="slider">
-										{apps.map((app) => (
+										{apps.map((app, i) => (
 											app.href ? (
 												<a
 													class:list={["card", app.theme]}
@@ -320,7 +329,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 													data-i18n-attr="href"
 													style={`--accent: ${app.accent}`}
 												>
-													<img class="preview" src={app.preview} alt={`${app.name} preview`} loading="lazy" decoding="async" />
+													<img class="preview" src={app.preview} alt={`${app.name} preview`} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
 													<img class="app-icon" src={app.icon} alt="" loading="lazy" decoding="async" />
 													<div class="card-body">
 														<div class="meta">
@@ -365,7 +374,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 										))}
 									</div>
 									<div class="dots" id="dots">
-										{apps.map((_, i) => <span class="dot" data-index={i}></span>)}
+										{apps.map((app, i) => <button type="button" class="dot" data-index={i} aria-label={app.name}></button>)}
 									</div>
 								</div>
 							</div>
@@ -392,7 +401,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 											<circle class="blob blob-e" cx="52" cy="176" r="13" />
 											<image class="avatar" href={personas[0].img} x="14" y="6" width="232" height="254" preserveAspectRatio="xMidYMax meet" />
 										</svg>
-										<a class="about-link" href="https://instagram.com/kodewari_dev" target="_blank" rel="noopener noreferrer">
+										<a class="about-link" href="https://instagram.com/kodewari_dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @kodewari_dev">
 											<svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
 												<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
 												<circle cx="12" cy="12" r="4.5" />
@@ -468,6 +477,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				});
 				document.querySelectorAll<HTMLElement>(".lang").forEach((btn) => {
 					btn.classList.toggle("active", btn.dataset.lang === loc);
+					btn.setAttribute("aria-pressed", String(btn.dataset.lang === loc));
 				});
 				// about.body is rewritten wholesale above, which restores the
 				// default persona label — put the chosen one back.
@@ -475,12 +485,14 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			}
 
 			// Stored choice wins; otherwise fall back to the browser's
-			// preference, and to the server-rendered default if neither
+			// preference (in the order the user ranked their languages), and to the server-rendered default if neither
 			// matches a locale we actually have.
 			let locale = localStorage.getItem("lang") || "";
 			if (!locales.includes(locale)) {
 				locale =
-					locales.find((l) => navigator.languages.some((n) => n.toLowerCase().startsWith(l))) ||
+					navigator.languages
+						.map((n) => n.toLowerCase().split("-")[0])
+						.find((n) => locales.includes(n)) ||
 					defaultLocale;
 			}
 			if (locale !== defaultLocale) applyLocale(locale);
@@ -522,7 +534,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			const dots = Array.from(document.querySelectorAll<HTMLElement>(".dot"));
 			const dirButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-dir]"));
 			const cardCount = dots.length;
-			const AUTOPLAY_MS = 3500;
+			const AUTOPLAY_MS = 6000;
+			const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 			// Infinite loop: scroll past either end onto a clone, then snap
 			// back to the matching real card. Cards are narrower than the
@@ -532,6 +545,12 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			const realCards = Array.from(slider.querySelectorAll<HTMLElement>(".card"));
 			const headClones = realCards.map((card) => card.cloneNode(true) as HTMLElement);
 			const tailClone = realCards[realCards.length - 1].cloneNode(true) as HTMLElement;
+			// Still clickable, but skipped by Tab and screen readers: each app
+			// should be announced once.
+			[...headClones, tailClone].forEach((clone) => {
+				clone.tabIndex = -1;
+				clone.setAttribute("aria-hidden", "true");
+			});
 			headClones.forEach((clone) => slider.appendChild(clone));
 			slider.insertBefore(tailClone, realCards[0]);
 
@@ -569,7 +588,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 			function updateDots() {
 				const index = currentIndex();
-				dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+				dots.forEach((dot, i) => {
+					dot.classList.toggle("active", i === index);
+					dot.setAttribute("aria-current", String(i === index));
+				});
 			}
 
 			function scrollToSlot(slot: number, behavior: ScrollBehavior) {
@@ -580,7 +602,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 			function goTo(index: number) {
 				sliding = true;
-				scrollToSlot(index + 1, "smooth");
+				scrollToSlot(index + 1, REDUCED ? "instant" : "smooth");
 				// Safari has no scrollend event, so the lock needs a
 				// fallback release or the arrows would stay dead there.
 				if (slideTimer) clearTimeout(slideTimer);
@@ -598,8 +620,18 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				requestAnimationFrame(() => { settling = false; });
 			}
 
+			// Once the visitor drives the carousel it's theirs: autoplay never
+			// comes back. Hover and focus only pause it.
+			let autoplayOver = REDUCED;
+
+			function endAutoplay() {
+				autoplayOver = true;
+				stopAutoplay();
+			}
+
 			function startAutoplay() {
 				stopAutoplay();
+				if (autoplayOver) return;
 				timer = setInterval(() => goTo(currentIndex() + 1), AUTOPLAY_MS);
 			}
 
@@ -625,7 +657,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					if (onHero()) return;
 					if (sliding) return;
 					goTo(currentIndex() + Number(btn.dataset.dir));
-					stopAutoplay();
+					endAutoplay();
 				});
 			});
 
@@ -688,7 +720,16 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 			let vslideTimer: ReturnType<typeof setTimeout> | null = null;
 
+			// Off-screen panels are only clipped, so without this Tab lands on
+			// links nobody can see and the browser scrolls the clip box to them.
+			function syncPanels() {
+				realVPanels.forEach((panel, i) => { panel.inert = i + 1 !== vslot; });
+			}
+
 			function goToVSlot(nextSlot: number) {
+				// ~640KB of avatars: only fetched by those who visit the bio
+				// (slot 0 is its clone, reached by wrapping upwards).
+				if (nextSlot === BIO_SLOT || nextSlot === 0) warmPersonas();
 				// The head clone is about to scroll into view — make it match
 				// the real panel it's standing in for.
 				if (nextSlot === vpanelCount + 1) syncHeadClone();
@@ -718,9 +759,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 					setVTransform(vslot, "instant");
 					vsettling = false;
 				}
+				syncPanels();
 			});
 
 			setVTransform(vslot, "instant");
+			syncPanels();
 
 			// --- Persona easter egg -------------------------------------
 			// Derived, not hardcoded: the hero joins the panel set on mobile,
@@ -756,7 +799,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			let swapping = false;
 			const SWAP_OUT_MS = 190;
 
-			const PERSONA_MS = 2000;
+			const PERSONA_MS = 4000;
 			let personaTimer: ReturnType<typeof setInterval> | null = null;
 
 			// Only runs while the bio is the visible panel — cycling avatars
@@ -764,6 +807,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			// on a random persona instead of the default.
 			function startPersonaAuto() {
 				stopPersonaAuto();
+				if (REDUCED) return;
 				personaTimer = setInterval(() => {
 					if (onBio()) cyclePersona(1);
 				}, PERSONA_MS);
@@ -801,11 +845,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				return ready;
 			}
 
-			// ~800KB of avatars nobody sees until the bio panel. Warming them
-			// during load competes with the first paint, so wait for idle.
 			const warmPersonas = () => personas.forEach((p) => preloadPersona(p.img));
-			if ("requestIdleCallback" in window) requestIdleCallback(warmPersonas);
-			else addEventListener("load", warmPersonas);
 
 			function cyclePersona(dir: number) {
 				if (swapping) return;
@@ -817,8 +857,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				// The label isn't animated, so swap it immediately.
 				applyPersonaLabel();
 
-				const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-				if (reduced || !avatars.length) {
+				if (REDUCED || !avatars.length) {
 					applyPersona();
 					return;
 				}
@@ -869,24 +908,82 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			}
 
 			const scrollButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-scroll]"));
+			function travel(dir: number) {
+				if (vsliding) return;
+				goToVSlot(vslot + dir);
+				endAutoplay();
+			}
+
 			scrollButtons.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					if (vsliding) return;
-					goToVSlot(vslot + Number(btn.dataset.scroll));
-					if (Number(btn.dataset.scroll) > 0) stopAutoplay();
-				});
+				btn.addEventListener("click", () => travel(Number(btn.dataset.scroll)));
 			});
+
+			// The page draws a keyboard, so the real one has to work too — and
+			// so do the wheel and a vertical swipe, which people try first.
+			// All of them stand down while a dialog is open or when the page
+			// itself scrolls (short viewports, see the max-height query).
+			const blocked = () => !!document.querySelector(".win:not([hidden]), dialog[open]");
+			const pageScrolls = () =>
+				document.documentElement.scrollHeight > document.documentElement.clientHeight + 1;
+
+			const KEYS: Record<string, string> = {
+				ArrowUp: "[data-scroll='-1']",
+				ArrowDown: "[data-scroll='1']",
+				ArrowLeft: "[data-dir='-1']",
+				ArrowRight: "[data-dir='1']",
+			};
+			addEventListener("keydown", (event) => {
+				const key = KEYS[event.key];
+				if (!key || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+				if (blocked() || (event.key.match(/Up|Down/) && pageScrolls())) return;
+				event.preventDefault();
+				const btn = nav.querySelector<HTMLButtonElement>(key)!;
+				btn.classList.add("pressed");
+				if (!event.repeat) btn.click();
+			});
+			const releaseKeys = () =>
+				nav.querySelectorAll(".pressed").forEach((btn) => btn.classList.remove("pressed"));
+			addEventListener("keyup", releaseKeys);
+			addEventListener("blur", releaseKeys);
+
+			const vwrap = vslider.parentElement!;
+
+			// One gesture, one panel: trackpads keep sending wheel events for a
+			// while after the fingers lift, so wait for a quiet gap.
+			let lastWheel = 0;
+			vwrap.addEventListener("wheel", (event) => {
+				if (event.ctrlKey || pageScrolls() || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+				const fresh = event.timeStamp - lastWheel > 180;
+				lastWheel = event.timeStamp;
+				if (fresh) travel(Math.sign(event.deltaY));
+			}, { passive: true });
+
+			let touchX = 0;
+			let touchY = 0;
+			vwrap.addEventListener("touchstart", (event) => {
+				touchX = event.touches[0].clientX;
+				touchY = event.touches[0].clientY;
+			}, { passive: true });
+			vwrap.addEventListener("touchend", (event) => {
+				const dx = event.changedTouches[0].clientX - touchX;
+				const dy = event.changedTouches[0].clientY - touchY;
+				if (pageScrolls() || Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+				travel(dy < 0 ? 1 : -1);
+			}, { passive: true });
 
 			dots.forEach((dot, i) => {
 				dot.addEventListener("click", () => {
 					if (sliding) return;
 					goTo(i);
-					stopAutoplay();
+					endAutoplay();
 				});
 			});
 
 			slider.addEventListener("mouseenter", stopAutoplay);
 			slider.addEventListener("mouseleave", startAutoplay);
+			slider.addEventListener("focusin", stopAutoplay);
+			slider.addEventListener("focusout", startAutoplay);
+			slider.addEventListener("pointerdown", endAutoplay);
 
 			slider.addEventListener("scroll", () => {
 				requestAnimationFrame(updateDots);
@@ -1106,6 +1203,16 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 	}
 
+	:is(.lang, .nav-btn, .dot, .card, .about-link):focus-visible {
+		outline: 3px solid #1f7f88;
+		outline-offset: 2px;
+	}
+
+	/* The slider clips anything outside a card, so its ring goes inside. */
+	.card:focus-visible {
+		outline-offset: -3px;
+	}
+
 	.top {
 		display: flex;
 		align-items: center;
@@ -1143,12 +1250,14 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		border: none;
 		background: none;
 		border-radius: 999px;
+		min-width: 44px;
+		min-height: 32px;
 		padding: 0.3rem 0.6rem;
 		font: inherit;
-		font-size: 0.68rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		color: #a8a8a4;
+		color: #6b6b68;
 		cursor: pointer;
 		transition: background 0.25s ease, color 0.25s ease;
 	}
@@ -1255,7 +1364,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 	}
 
-	.nav-btn:active {
+	.nav-btn:active,
+	.nav-btn:global(.pressed) {
 		transform: translateY(2px);
 		box-shadow: 0 0 0 #d7d7d3, 0 1px 2px rgba(12, 12, 13, 0.14);
 	}
@@ -1273,7 +1383,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	   innerHTML on locale switch, so they never get Astro's scoping
 	   attribute — a scoped selector would style them only on first paint. */
 	.hero h1 :global(.dim) {
-		color: #b6b6b2;
+		color: #858581;
 		font-weight: 500;
 	}
 
@@ -1287,7 +1397,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	.lede {
 		margin: 0;
 		max-width: 34ch;
-		font-size: clamp(0.9rem, 1vw, 1.02rem);
+		font-size: 1rem;
 		line-height: 1.55;
 		color: #6b6b68;
 	}
@@ -1296,7 +1406,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		min-height: 0;
 		min-width: 0;
 		margin-right: var(--edge-bleed);
-		overflow: hidden;
+		/* clip, not hidden: focusing something must never scroll this box. */
+		overflow: clip;
+		/* Vertical swipes are ours; horizontal ones stay with the carousel. */
+		touch-action: pan-x pinch-zoom;
 	}
 
 	.vslider {
@@ -1350,20 +1463,34 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		flex: 0 0 auto;
 		display: flex;
 		justify-content: center;
-		gap: 0.5rem;
+		/* The buttons are taller than what they draw; give the row back. */
+		margin-top: -0.6rem;
 		padding-right: var(--pad);
 	}
 
+	/* 24px target around a 6px mark. */
 	.dot {
+		min-width: 24px;
+		height: 24px;
+		padding: 0;
+		border: none;
+		border-radius: 999px;
+		background: none;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+	}
+
+	.dot::before {
+		content: "";
 		width: 6px;
 		height: 6px;
 		border-radius: 999px;
-		background: #dedede;
-		cursor: pointer;
+		background: #8e8e8a;
 		transition: background 0.25s ease, width 0.25s ease;
 	}
 
-	.dot.active {
+	.dot.active::before {
 		background: #0c0c0d;
 		width: 18px;
 	}
@@ -1445,7 +1572,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.cta.muted {
-		color: rgba(242, 242, 240, 0.4);
+		color: rgba(242, 242, 240, 0.7);
 		font-weight: 500;
 	}
 
@@ -1480,7 +1607,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		opacity: 0.45;
+		opacity: 0.65;
 	}
 
 	.plat {
@@ -1491,7 +1618,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	.eyebrow {
 		align-self: flex-start;
-		font-size: 0.68rem;
+		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		color: #0c0c0d;
@@ -1508,19 +1635,19 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.card.dark .card-body p {
-		color: rgba(242, 242, 240, 0.55);
+		color: rgba(242, 242, 240, 0.72);
 	}
 
 	.card.light .card-body p {
-		color: rgba(12, 12, 13, 0.55);
+		color: rgba(12, 12, 13, 0.68);
 	}
 
 	.card-body p {
 		margin: 0;
-		font-size: 0.82rem;
+		font-size: 0.9375rem;
 		line-height: 1.5;
 		display: -webkit-box;
-		-webkit-line-clamp: 3;
+		-webkit-line-clamp: 4;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
@@ -1530,7 +1657,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.82rem;
+		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
@@ -1551,6 +1678,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	.arrow {
 		color: var(--accent);
 		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* Lime or amber on light grey is barely there. */
+	.card.light .arrow {
+		color: inherit;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -1748,7 +1880,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	/* Struck-through "wrong" version, dimmed so the correction reads louder. */
 	.about-text p :global(s) {
-		color: #b6b6b2;
+		color: #666663;
 		text-decoration-color: #d94f4f;
 		text-decoration-thickness: 1.5px;
 	}
@@ -1783,8 +1915,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	.about-link-label {
 		display: block;
-		font-size: 0.72rem;
-		color: #8b8b87;
+		font-size: 0.8rem;
+		color: #6b6b68;
 	}
 
 	.ig-icon {
@@ -1816,8 +1948,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		padding: 0 clamp(0.5rem, 1vw, 1rem);
 		display: flex;
 		justify-content: space-between;
-		font-size: 0.75rem;
-		color: #6e6e73;
+		font-size: 0.8rem;
+		color: #9a9aa0;
 	}
 
 	@keyframes rise {
@@ -2013,8 +2145,20 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.nav-btn.beckon {
+		.nav-btn.beckon,
+		.soon-dot {
 			animation: none;
+		}
+
+		/* Near-zero rather than none: the loop settles on transitionend. */
+		.vslider {
+			transition-duration: 1ms;
+		}
+
+		.card,
+		.app-icon,
+		.arrow {
+			transition: none;
 		}
 	}
 
@@ -2056,8 +2200,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 
 		.lang {
+			min-height: 40px;
 			padding: 0.3rem 0.5rem;
-			font-size: 0.63rem;
 		}
 
 		/* One column, one row: the panel cycle owns everything between the
@@ -2136,7 +2280,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 
 		.foot {
-			font-size: 0.62rem;
+			font-size: 0.75rem;
 		}
 
 		/* One card per screen, with the next one just peeking. */
@@ -2154,8 +2298,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 
 		.card-body p {
-			-webkit-line-clamp: 2;
-			font-size: 0.8rem;
+			-webkit-line-clamp: 3;
+			font-size: 0.9rem;
 		}
 
 		.app-icon {
@@ -2224,7 +2368,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			right: 0.9rem;
 			z-index: 2;
 			margin: 0;
-			padding: 0.5rem;
+			padding: 0.7rem;
 			gap: 0;
 			border-radius: 999px;
 			background: #fff;
@@ -2259,6 +2403,28 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		.nav-btn {
 			width: 52px;
 			height: 52px;
+		}
+
+		.card-body p {
+			-webkit-line-clamp: 2;
+		}
+	}
+
+	/* Landscape phones and 200% zoom: there's no room for a one-screen app,
+	   so keep a workable height and let the page scroll instead of clipping. */
+	@media (max-height: 600px) {
+		:global(html, body) {
+			height: auto;
+			overflow: hidden auto;
+		}
+
+		main {
+			width: 100%;
+			height: 660px;
+		}
+
+		.vslider-wrap {
+			touch-action: auto;
 		}
 	}
 </style>

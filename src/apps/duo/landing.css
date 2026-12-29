@@ -1,7 +1,7 @@
 /* Tokens y fuente que la landing tomaba de duo/src/styles/global.css. */
 @font-face {
   font-family: "Coco Gothic";
-  src: url("/duo/fonts/CocoGothic-Heavy.ttf") format("truetype");
+  src: url("/duo/fonts/CocoGothic-Heavy.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
   --bg-light: #f5f5f5;
   --black: #000000;
   --neon: #d4f34a;
-  --muted: rgba(0, 0, 0, 0.45);
+  --muted: rgba(0, 0, 0, 0.6);
   --border: rgba(0, 0, 0, 0.06);
   --bg-page: #f7f7fa;
   --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
@@ -123,7 +123,8 @@ body {
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  opacity: 0.7;
+  opacity: 0.75;
+  padding: 12px 0;
   transition: opacity var(--dur-interaction) var(--ease-in-out-smooth);
 }
 
@@ -138,8 +139,8 @@ body {
 }
 
 .wl-langs-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   /* La nav es casi del mismo tono que --surface-2: sin borde el círculo no se
      lee como botón. */
@@ -218,7 +219,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  padding: 9px 12px;
+  padding: 12px;
   border-radius: 12px;
   transition: background var(--dur-interaction) var(--ease-in-out-smooth);
 }
@@ -254,8 +255,9 @@ body {
   border: none;
   border-radius: var(--radius-pill);
   font-weight: 700;
-  font-size: 14px;
-  padding: 12px 22px;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 12px 24px;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -373,9 +375,9 @@ body {
 }
 
 .wl-hero-sub {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(0, 0, 0, 0.65);
   max-width: 48ch;
   margin: 0 0 28px;
 }
@@ -388,7 +390,7 @@ body {
 }
 
 .wl-hero-note {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   max-width: 44ch;
   margin: 0;
@@ -706,8 +708,8 @@ body {
 }
 
 .wl-section-sub {
-  font-size: 15px;
-  color: rgba(0, 0, 0, 0.55);
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.65);
   margin: 0 0 36px;
   max-width: 60ch;
 }
@@ -754,15 +756,15 @@ body {
 }
 
 .wl-feature h3 {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   margin: 0 0 8px;
 }
 
 .wl-feature p {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.6;
-  color: rgba(0, 0, 0, 0.55);
+  color: rgba(0, 0, 0, 0.65);
   margin: 0;
 }
 
@@ -779,7 +781,7 @@ body {
 .wl-duo-pill {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 5px 12px;
@@ -813,7 +815,7 @@ body {
 }
 
 .wl-duo-copy p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.7);
   max-width: 58ch;
@@ -834,15 +836,15 @@ body {
 }
 
 .wl-duo-item h3 {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   margin: 0 0 6px;
 }
 
 .wl-duo-item p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
   margin: 0;
 }
 
@@ -865,7 +867,7 @@ body {
   gap: 8px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .wl-compare-row:last-child {
@@ -874,7 +876,7 @@ body {
 
 .wl-compare-row--header {
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -896,9 +898,26 @@ body {
 }
 
 .wl-compare-crown {
-  color: #f5a623;
+  color: #8a5200;
   display: flex;
   justify-content: center;
+}
+
+/* Quien llega al final de la comparativa ya ha decidido: que no tenga que
+   volver arriba para descargar. */
+.wl-end {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.wl :focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+.wl :is(h1, h2, h3) {
+  text-wrap: balance;
 }
 
 /* ─── Footer ──────────────────────────────────────────────────────────── */
@@ -933,16 +952,17 @@ body {
 .wl-footer-links {
   display: flex;
   gap: 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .wl-footer-links a {
   color: var(--black);
   font-weight: 600;
+  padding: 6px 0;
 }
 
 .wl-footer-copy {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1026,6 +1046,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wl {
+    scroll-behavior: auto;
+  }
+
   .wl-marquee-track {
     animation: none;
   }

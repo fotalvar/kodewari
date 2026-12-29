@@ -62,7 +62,11 @@ const canonical = site + path;
 
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  h1, h2, h3 { text-wrap: balance; }
+  a:focus-visible { outline: 3px solid var(--c-butter); outline-offset: 4px; border-radius: 6px; }
 
   html, body {
     margin: 0;

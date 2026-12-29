@@ -286,21 +286,26 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
         <span class="wl-hl-soft">{tr("wl.premium.title2")}</span>
       </h2>
       <p class="wl-section-sub">{tr("wl.premium.sub")}</p>
-      <div class="wl-compare">
-        <div class="wl-compare-row wl-compare-row--header">
-          <span></span>
-          <span>{tr("wl.premium.gratis")}</span>
-          <span class="wl-compare-crown">{tr("wl.premium.monedas")}</span>
+      <div class="wl-compare" role="table" aria-label={tr("wl.nav.premium")}>
+        <div class="wl-compare-row wl-compare-row--header" role="row">
+          <span role="columnheader"></span>
+          <span class="wl-compare-free" role="columnheader">{tr("wl.premium.gratis")}</span>
+          <span class="wl-compare-crown" role="columnheader">{tr("wl.premium.monedas")}</span>
         </div>
         {
           COMPARE.map((row) => (
-            <div class="wl-compare-row">
-              <span class="wl-compare-label">{row.label}</span>
-              <span class="wl-compare-free">{row.free}</span>
-              <span class="wl-compare-premium">{row.premium}</span>
+            <div class="wl-compare-row" role="row">
+              <span class="wl-compare-label" role="rowheader">{row.label}</span>
+              <span class="wl-compare-free" role="cell">{row.free}</span>
+              <span class="wl-compare-premium" role="cell">{row.premium}</span>
             </div>
           ))
         }
+      </div>
+      <div class="wl-end">
+        <a class="wl-btn wl-btn--primary" href={PLAY_URL} target="_blank" rel="noreferrer">
+          {tr("wl.hero.download")}
+        </a>
       </div>
     </section>
 

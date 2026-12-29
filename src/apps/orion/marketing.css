@@ -16,24 +16,9 @@
 .m-header__inner { max-width: 1180px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
 .m-brand { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tr-title); text-decoration: none; flex-shrink: 0; }
 .m-brand__logo { border-radius: var(--radius-sm); }
-.m-nav { display: none; align-items: center; gap: var(--sp-6); }
-.m-nav a { text-decoration: none; color: var(--c-text-muted); font-size: var(--fs-sm); transition: color 0.2s ease; }
+.m-nav { display: flex; align-items: center; gap: var(--sp-5); }
+.m-nav a { padding: var(--sp-3) 0; text-decoration: none; color: var(--c-text-muted); font-size: var(--fs-sm); transition: color 0.2s ease; }
 .m-nav a:hover { color: var(--c-text); }
-@media (min-width: 860px) { .m-nav { display: flex; } }
-.m-header__actions { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
-/* Móvil: el CTA de texto no cabe junto a la marca y los botones de store
-   (270px de botones en un viewport de 390 desbordaban la página). Los iconos de
-   descarga se quedan, que son la acción principal en móvil. */
-.m-header__actions .m-btn-primary { display: none; }
-@media (min-width: 640px) { .m-header__actions .m-btn-primary { display: inline-flex; } }
-.m-header__actions .m-btn { padding-left: var(--sp-4); padding-right: var(--sp-4); white-space: nowrap; }
-.m-header__android { padding-left: var(--sp-3); padding-right: var(--sp-3); }
-/* Móvil: solo icono, no cabe el label en la navbar */
-.m-header__android.m-btn--store .m-btn__label { display: none; }
-@media (min-width: 640px) {
-  .m-header__android { padding-left: var(--sp-4); padding-right: var(--sp-4); }
-  .m-header__android.m-btn--store .m-btn__label { display: inline-flex; }
-}
 
 /* --- Botones (mismo lenguaje visual que la app) --- */
 .m-btn {
@@ -42,13 +27,14 @@
   font-size: var(--fs-base); font-weight: 600; text-decoration: none;
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-base) ease;
 }
-.m-btn:active { transform: scale(0.97); }
+a.m-btn:active { transform: scale(0.97); }
 .m-btn__icon { display: inline-flex; width: 20px; height: 20px; }
 .m-btn__icon svg { width: 100%; height: 100%; }
 /* Botón de store: label en dos líneas con subtítulo pequeño */
 .m-btn--store { padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
 .m-btn--store .m-btn__label { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
 .m-btn__sub { font-size: var(--fs-xs); font-weight: 500; opacity: 0.7; }
+.m-btn--soon { color: var(--c-text-muted); border: 1px dashed var(--c-glass-line); }
 .m-btn-primary { background: var(--c-accent); color: #fff; box-shadow: var(--shadow-md); }
 .m-btn-primary:hover { background: #DB4A7E; }
 .m-btn-ghost {
@@ -162,7 +148,7 @@ a.m-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card), va
 .m-footer { border-top: 1px solid var(--c-glass-line); padding: var(--sp-7) var(--sp-5); color: var(--c-text-faint); font-size: var(--fs-sm); }
 .m-footer__inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: var(--sp-5); justify-content: space-between; align-items: center; }
 .m-footer nav { display: flex; gap: var(--sp-5); flex-wrap: wrap; }
-.m-footer a { color: var(--c-text-muted); text-decoration: none; }
+.m-footer a { padding: var(--sp-2) 0; color: var(--c-text-muted); text-decoration: none; }
 .m-footer a:hover { color: var(--c-text); }
 
 /* --- Breadcrumb / sub-página --- */

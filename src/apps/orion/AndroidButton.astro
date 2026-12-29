@@ -1,14 +1,17 @@
 ---
-// Botón de descarga de la app. Placeholder hasta que existan las fichas en
-// las stores: cambiar STORE_URL cuando estén listas.
+// Descarga de la app. Mientras no haya ficha en la store es un aviso, no un
+// enlace: al rellenar STORE_URLS pasa a ser el botón «Instalar».
 interface Props {
   class?: string;
   store?: 'android' | 'ios';
 }
 const { class: className = 'm-btn-ghost', store = 'android' } = Astro.props;
-const STORE_URL = '#'; // TODO: enlace real de descarga (Play Store / App Store)
+const STORE_URLS = { android: '', ios: '' }; // TODO: enlaces reales de descarga
+const url = STORE_URLS[store];
+const name = store === 'ios' ? 'App Store' : 'Google Play';
+const Tag = url ? 'a' : 'span';
 ---
-<a href={STORE_URL} class={`m-btn m-btn--store ${className}`}>
+<Tag href={url || undefined} class={`m-btn m-btn--store ${url ? className : 'm-btn--soon'}`}>
   <span class="m-btn__icon">
     {store === 'ios' ? (
       <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
@@ -25,7 +28,7 @@ const STORE_URL = '#'; // TODO: enlace real de descarga (Play Store / App Store)
     )}
   </span>
   <span class="m-btn__label">
-    Instalar
-    <small class="m-btn__sub">Próximamente</small>
+    <small class="m-btn__sub">{url ? 'Instalar desde' : 'Próximamente en'}</small>
+    {name}
   </span>
-</a>
+</Tag>
