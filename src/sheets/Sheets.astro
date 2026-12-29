@@ -253,6 +253,14 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 						</div>
 						<img src="/gou-route.webp" alt="" width="780" height="1744" loading="lazy" decoding="async" />
 					</section>
+					<section class="split">
+						<h3 {...k("gou.d")}>{s("gou.d")}</h3>
+						<dl class="list">
+							{upTo(3).map((n) => (
+								<div><dt {...k(`gou.d${n}`)}>{s(`gou.d${n}`)}</dt><dd {...k(`gou.d${n}.p`)}>{s(`gou.d${n}.p`)}</dd></div>
+							))}
+						</dl>
+					</section>
 				</Fragment>
 			)}
 
@@ -545,6 +553,7 @@ const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 	.two { grid-template-columns: repeat(2, 1fr); }
 	.list { display: grid; gap: 2.25rem; }
 	h3 + .list { margin-top: clamp(2rem, 5cqi, 3.5rem); }
+	.split > h3 + .list { margin-top: 0; }
 
 	.white { background: #fff; }
 	.orange { background: #fd9b48; }

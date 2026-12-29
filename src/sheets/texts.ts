@@ -331,6 +331,25 @@ const texts: Record<string, [string, string, string]> = {
 		"Si un lloc t'agrada, guarda'l al mapa amb la seva categoria i les teves notes per a la pròxima vegada.",
 		"If you like a place, save it on the map with a category and your notes for next time.",
 	],
+	"x.gou.d": ["Descubre lo que tienes cerca", "Descobreix el que tens a prop", "Discover what's nearby"],
+	"x.gou.d1": ["Según la hora", "Segons l'hora", "Right for the hour"],
+	"x.gou.d1.p": [
+		"Un desayuno por la mañana, un sitio para comer al mediodía o algo que tomar antes de cenar.",
+		"Un esmorzar al matí, un lloc per dinar al migdia o alguna cosa per prendre abans de sopar.",
+		"Breakfast in the morning, somewhere for lunch at midday or a drink before dinner.",
+	],
+	"x.gou.d2": ["De los tuyos y por descubrir", "Dels teus i per descobrir", "Old favourites and new finds"],
+	"x.gou.d2.p": [
+		"Te recuerda los que guardaste por la zona y te propone otros que aún no tienes en tu mapa.",
+		"Et recorda els que vas guardar per la zona i te'n proposa d'altres que encara no tens al mapa.",
+		"It reminds you of places you saved in the area and suggests others that aren't on your map yet.",
+	],
+	"x.gou.d3": ["A un paseo", "A quatre passes", "A short walk away"],
+	"x.gou.d3.p": [
+		"Los sitios nuevos están a menos de 600 metros de ti, y las sugerencias van cambiando cada día.",
+		"Els llocs nous són a menys de 600 metres de tu, i els suggeriments van canviant cada dia.",
+		"New places are less than 600 metres from you, and the suggestions change from day to day.",
+	],
 	"x.gou.legal": [
 		"Goü es una app independiente, sin relación con TMB, FGC, Renfe, TRAM, Bicing ni Moventis. Mapa y datos:",
 		"Goü és una app independent, sense relació amb TMB, FGC, Renfe, TRAM, Bicing ni Moventis. Mapa i dades:",
