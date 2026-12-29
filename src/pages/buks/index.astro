@@ -1,0 +1,189 @@
+---
+// Landing de Büks. Solo cuenta lo que la app ya hace (ver buks/README.md).
+// Sin precio: los anuncios y el pago único aún no están decididos.
+// ponytail: solo castellano, como la app; añadir /buks/ca/ cuando haga falta.
+const site = "https://www.kodewari.com/buks/";
+const title = "Büks · Tu estantería, en el móvil — Lector de EPUB y PDF";
+const description =
+	"Lee tus EPUB y PDF en Android, ordénalos en una estantería y sigue donde lo dejaste, también en tu Kobo. Sin cuenta: tus libros se quedan en tu móvil.";
+
+const features = [
+	{ tag: "Estantería", title: "Tus libros, a la vista", body: "Añade tus EPUB y PDF y pasa el dedo por los lomos. Agrúpalos en colecciones y busca por título, autor o género.", bg: "#f4b81c" },
+	{ tag: "Lectura", title: "La página, a tu gusto", body: "Papel blanco, sepia o noche. En los EPUB también eliges la letra, el tamaño y los márgenes.", bg: "#ff9ec4" },
+	{ tag: "Subrayados", title: "Lo que quieres recordar", body: "Subraya en cuatro colores, añade notas y encuentra todas tus citas en un mismo sitio.", bg: "#b9e23c" },
+	{ tag: "Voz", title: "Escucha el libro", body: "Büks lo lee en voz alta con las voces de tu móvil, a la velocidad que prefieras.", bg: "#8fd3cf" },
+];
+
+const reasons = [
+	{ title: "Se entiende con tu Kobo", body: "Envía libros por Wi-Fi y sigue en el Kobo donde lo dejaste en el móvil, o al revés. Funciona con lectores con software 4.x, como el Clara HD, instalando en ellos una pequeña app." },
+	{ title: "Tu año en libros", body: "Mira cuánto lees cada semana, tu racha de días y un resumen de lo que has leído en el año." },
+	{ title: "Abre lo que te llega", body: "Usa «Abrir con» o «Compartir» desde otra app y el libro llega directo a Büks." },
+];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#F4F4F6" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={site} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Büks" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={site} />
+		<meta property="og:image" content="https://www.kodewari.com/buks-preview.webp" />
+		<meta property="og:locale" content="es_ES" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="/buks-icon.webp" type="image/webp" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Instrument+Serif&display=swap"
+		/>
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				"@context": "https://schema.org",
+				"@type": "MobileApplication",
+				name: "Büks",
+				applicationCategory: "BooksApplication",
+				operatingSystem: "Android",
+				inLanguage: "es",
+				description,
+				url: site,
+				publisher: { "@type": "Organization", name: "Kodewari", url: "https://www.kodewari.com" },
+			})}
+		/>
+	</head>
+	<body>
+		<header class="nav">
+			<a class="brand" href="/buks/"><img src="/buks-icon.webp" alt="" width="40" height="40" /> Büks</a>
+			<a class="nav-link" href="/">Kodewari</a>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="hero-copy">
+					<span class="eyebrow">Lector de EPUB y PDF</span>
+					<h1>Tu estantería, <mark>en el móvil</mark></h1>
+					<p>
+						Büks ordena tus libros, recuerda por dónde vas y te deja leer, subrayar y
+						escuchar a tu manera.
+					</p>
+					<span class="soon">Próximamente en Google Play</span>
+					<p class="note">Para Android · Sin cuenta · En castellano</p>
+				</div>
+				<img
+					class="hero-shot"
+					src="/buks-preview.webp"
+					alt="Tres pantallas de Büks: la biblioteca con los lomos de los libros, el inicio con el Quijote a medias y una página del lector en papel sepia"
+					width="2048"
+					height="2048"
+					fetchpriority="high"
+				/>
+			</section>
+
+			<section class="section">
+				<h2>Todo para leer a gusto</h2>
+				<div class="grid">
+					{features.map((f) => (
+						<article class="card">
+							<span class="card-tag" style={`background:${f.bg}`}>{f.tag}</span>
+							<h3>{f.title}</h3>
+							<p>{f.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="section">
+				<h2>Y además</h2>
+				<div class="grid">
+					{reasons.map((r) => (
+						<article class="card">
+							<h3>{r.title}</h3>
+							<p>{r.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="cta">
+					<h2>Tus libros son tuyos</h2>
+					<p>
+						Sin cuenta ni servidor: los archivos, los subrayados y tu avance se guardan en tu
+						móvil. Internet solo hace falta para extras como buscar la ficha de un libro o una
+						definición.
+					</p>
+					<span class="soon">Próximamente en Google Play</span>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<span>© {new Date().getFullYear()} Kodewari · Büks</span>
+			<a href="/">Kodewari</a>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #f4f4f6;
+		--surface: #fff;
+		--line: #e3e3e7;
+		--text: #0c0c0d;
+		--muted: #5f5f65;
+		--primary: #2b2b2c;
+		--primary-soft: #e6e6ea;
+		--accent-soft: #ffe3d8;
+		--shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 10px 28px -16px rgba(0, 0, 0, 0.3);
+		--display: "Instrument Serif", "Times New Roman", serif;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: radial-gradient(80vw 50vh at 50% 0, var(--accent-soft), transparent 70%) no-repeat, var(--bg);
+		color: var(--text);
+		font: 1.125rem/1.6 "Geist", system-ui, sans-serif;
+	}
+	img { max-width: 100%; height: auto; display: block; }
+	a { color: inherit; }
+	h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 0.5em; }
+
+	.nav { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+	.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 400; font-size: 1.9rem; text-decoration: none; }
+	.brand img { border-radius: 12px; }
+	.nav-link { color: var(--muted); text-decoration: none; }
+	.nav-link:hover { color: var(--text); }
+
+	.hero { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; display: grid; gap: 24px; align-items: center; }
+	@media (min-width: 880px) { .hero { grid-template-columns: 1fr 1.1fr; } }
+	.eyebrow { display: inline-block; background: var(--primary-soft); color: var(--primary); font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+	.hero h1 { font-size: clamp(3rem, 6vw + 1rem, 5.25rem); }
+	.hero h1 mark { background: linear-gradient(transparent 62%, #ffb79c 62%); color: inherit; white-space: nowrap; }
+	.hero-shot { border-radius: 32px; }
+	.hero-copy > p { color: var(--muted); font-size: 1.25rem; max-width: 34ch; }
+	.soon { display: inline-flex; align-items: center; min-height: 56px; padding: 0 16px; white-space: nowrap; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 600; margin-top: 8px; }
+	.note { font-size: 1rem; color: var(--muted); }
+
+	.section { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+	.section > h2 { font-size: clamp(2.2rem, 2.5vw + 1rem, 3.2rem); text-align: center; margin-bottom: 32px; }
+	.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+	.card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+	.card h3 { font-size: 1.75rem; }
+	.card p { margin: 0; color: var(--muted); }
+	.card-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; color: var(--text); }
+
+	.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 32px; padding: 48px 24px; text-align: center; box-shadow: var(--shadow); }
+	.cta h2 { font-size: clamp(2.2rem, 2.5vw + 1rem, 3.2rem); }
+	.cta p { color: var(--muted); max-width: 52ch; margin: 0 auto 16px; }
+
+	.footer { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 1rem; }
+</style>

@@ -70,6 +70,21 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "Linx és la teva rutina mental de 5 minuts al dia: paraules, memòria i rapidesa, guiats per un linx ibèric. Cada repte t'ensenya la història d'una paraula, que es guarda al teu quadern. Sense registre: tot es queda al teu dispositiu.",
 		en: "Linx is your 5-minute daily brain routine: words, memory and speed, guided by an Iberian lynx. Every challenge teaches you the story behind a word and saves it to your notebook. No signup — everything stays on your device.",
 	},
+	"buks.eyebrow": {
+		es: "LECTOR DE LIBROS",
+		ca: "LECTOR DE LLIBRES",
+		en: "BOOK READER",
+	},
+	"buks.title": {
+		es: "Tu estantería, en el móvil",
+		ca: "La teva prestatgeria, al mòbil",
+		en: "Your bookshelf, on your phone",
+	},
+	"buks.description": {
+		es: "Büks lee tus EPUB y PDF, los ordena en una estantería y recuerda por dónde vas. Subraya, toma notas, escucha el libro en voz alta y sincronízalo con tu Kobo por Wi-Fi. Sin cuenta: tus libros se quedan en tu móvil.",
+		ca: "Büks llegeix els teus EPUB i PDF, els ordena en una prestatgeria i recorda per on vas. Subratlla, pren notes, escolta el llibre en veu alta i sincronitza'l amb el teu Kobo per Wi-Fi. Sense compte: els teus llibres es queden al teu mòbil.",
+		en: "Büks reads your EPUBs and PDFs, arranges them on a shelf and remembers where you left off. Highlight, take notes, listen to the book read aloud and sync it with your Kobo over Wi-Fi. No account: your books stay on your phone.",
+	},
 	"soon.eyebrow": {
 		es: "EN CURSO",
 		ca: "EN CURS",
@@ -79,11 +94,6 @@ const t: Record<string, Record<Locale, string>> = {
 		es: "Algo nuevo.",
 		ca: "Alguna cosa nova.",
 		en: "Something new.",
-	},
-	"vega.description": {
-		es: "Una cuarta app de Kodewari va tomando forma. Pronto más detalles.",
-		ca: "Una quarta app de Kodewari va prenent forma. Aviat més detalls.",
-		en: "A fourth Kodewari app is taking shape. Details soon.",
 	},
 	"lyra.description": {
 		es: "Una quinta app de Kodewari va tomando forma. Pronto más detalles.",
@@ -203,14 +213,14 @@ const apps = [
 		platforms: ["android"],
 	},
 	{
-		name: "Vega",
-		key: "vega",
-		href: null,
-		icon: null,
-		preview: null,
-		accent: "#ff9d7a",
-		theme: "soon",
-		platforms: [],
+		name: "Büks",
+		key: "buks",
+		href: "/buks/",
+		icon: "/buks-icon.webp",
+		preview: "/buks-preview.webp",
+		accent: "#f4b81c",
+		theme: "light",
+		platforms: ["android"],
 	},
 	{
 		name: "Lyra",
