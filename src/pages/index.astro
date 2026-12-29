@@ -139,8 +139,6 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "Els meus projectes, fets amb estima per compartir",
 		en: "My projects, made with love to share",
 	},
-	"apps.prev": { es: "App anterior", ca: "App anterior", en: "Previous app" },
-	"apps.next": { es: "App siguiente", ca: "App següent", en: "Next app" },
 	"apps.cta": { es: "Ver", ca: "Veure", en: "See" },
 	"apps.soon": { es: "Próximamente en la", ca: "Properament a l'", en: "Coming soon to the" },
 	"a11y.pause": { es: "Pausar los disfraces", ca: "Posar en pausa les disfresses", en: "Pause the outfits" },
@@ -350,29 +348,26 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 								</div>
 							</div>
 							<div class="stand">
+								{app.key === "linx" && (
+									<span class="peek"><img src="/linx-peek.svg" alt="" width="260" height="250" fetchpriority="low" decoding="async" draggable="false" /></span>
+								)}
 								<img class="phone" src={`/${app.key}-screen.webp`} alt="" width="720" height="1610" fetchpriority="low" decoding="async" draggable="false" />
 							</div>
 						</li>
 					))}
 				</ul>
-				{/* El único navegador: todas las apps, la que estás viendo y las flechas. */}
-				<nav class="dock" aria-label={s("apps.h2")} data-i18n="apps.h2" data-i18n-attr="aria-label">
-					<button class="step" data-step="-1" aria-disabled="true" aria-label={s("apps.prev")} data-i18n="apps.prev" data-i18n-attr="aria-label">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-					</button>
+				{/* El único navegador: la lista de apps, con una pastilla en la que estás viendo. */}
+				<nav class="names" aria-label={s("apps.h2")} data-i18n="apps.h2" data-i18n-attr="aria-label">
 					<a class="app" href="#todas" aria-current="true">
 						<svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13h8v8h-8zM27 13h8v8h-8zM13 27h8v8h-8zM27 27h8v8h-8z" /></svg>
-						<span class="label"><span data-i18n="apps.all">{s("apps.all")}</span></span>
+						<span data-i18n="apps.all">{s("apps.all")}</span>
 					</a>
 					{apps.map((app) => (
-						<a class:list={["app", `icon-${app.key}`]} href={`#${app.key}`} aria-current="false">
+						<a class="app" href={`#${app.key}`} aria-current="false">
 							<img class="icon" src={app.icon} alt="" width="48" height="48" decoding="async" draggable="false" />
-							<span class="label"><span>{app.name}</span></span>
+							<span>{app.name}</span>
 						</a>
 					))}
-					<button class="step" data-step="1" aria-disabled="false" aria-label={s("apps.next")} data-i18n="apps.next" data-i18n-attr="aria-label">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-					</button>
 				</nav>
 			</section>
 
@@ -598,24 +593,27 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			}, { passive: false });
 
 			// --- Las apps ------------------------------------------------
-			// Los iconos son enlaces normales; aquí se marca el de la app que está
-			// en el centro y se mueven las flechas, las de la barra y las del teclado.
+			// Los nombres son enlaces normales; aquí se marca el de la app que está
+			// en el centro y se atienden las flechas del teclado.
 			const appsSection = document.getElementById("apps")!;
-			const dock = Array.from(appsSection.querySelectorAll<HTMLAnchorElement>(".app"));
-			const steps = Array.from(appsSection.querySelectorAll<HTMLButtonElement>(".step"));
-			const here = () => dock.findIndex((link) => link.hash === `#${appsSection.dataset.app}`);
-			const step = (dir: number) => dock[here() + dir]?.click();
+			const names = Array.from(appsSection.querySelectorAll<HTMLAnchorElement>(".app"));
+			const list = appsSection.querySelector<HTMLElement>(".names")!;
+			const stack = appsSection.querySelector<HTMLElement>(".stack")!;
+			// La pastilla va con el scroll, no detrás: a medio deslizar, a medio camino.
+			const follow = () => list.style.setProperty("--at", String(stack.scrollLeft / stack.clientWidth));
+			stack.addEventListener("scroll", follow, { passive: true });
+			follow();
+			const step = (dir: number) =>
+				names[names.findIndex((link) => link.hash === `#${appsSection.dataset.app}`) + dir]?.click();
 
 			const under = new IntersectionObserver((entries) => {
 				const id = entries.find((entry) => entry.isIntersecting)?.target.id;
 				if (!id) return;
 				appsSection.dataset.app = id;
-				dock.forEach((link) => link.setAttribute("aria-current", String(link.hash === `#${id}`)));
-				steps.forEach((btn) => btn.setAttribute("aria-disabled", String(!dock[here() + Number(btn.dataset.step)])));
-			}, { root: appsSection.querySelector(".stack"), rootMargin: "0px -50%" });
+				names.forEach((link) => link.setAttribute("aria-current", String(link.hash === `#${id}`)));
+			}, { root: stack, rootMargin: "0px -50%" });
 			appsSection.querySelectorAll(".slide").forEach((slide) => under.observe(slide));
 
-			steps.forEach((btn) => btn.addEventListener("click", () => step(Number(btn.dataset.step))));
 			addEventListener("keydown", (e) => {
 				const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
 				if (!dir || covered() || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -668,6 +666,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	:global(body) {
 		--ink: #101012;
+		--names: 8.25rem; /* ancho de la lista de apps */
 		--gut: clamp(1.25rem, 3.4vw, 3.5rem);
 		--foot: calc(4.5rem + env(safe-area-inset-bottom));
 		margin: 0;
@@ -925,34 +924,53 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		height: max(100svh, 540px);
 	}
 
-	/* Barra flotante, como el dock de un móvil: vale sobre cualquier color. */
-	.dock {
-		--icon: 48px;
+	/* Lista flotante a la derecha, sin caja: iconos y nombres sobre el color de
+	   cada app. La pastilla es un botón de los de la web y recorre la lista a la
+	   vez que pasan las apps. */
+	.names {
+		--row: 56px;
+		--icon: 36px;
+		--pill: var(--ink);
+		--on: #fff;
 		position: absolute;
 		z-index: 1;
-		inset-inline: 0;
-		bottom: max(clamp(0.75rem, 3svh, 1.75rem), env(safe-area-inset-bottom));
-		width: max-content;
-		margin-inline: auto;
-		display: flex;
-		align-items: center;
-		gap: 0.375rem;
-		padding: 0.5rem;
-		border-radius: 24px;
-		background: rgb(16 16 18 / 0.82);
-		backdrop-filter: blur(20px) saturate(160%);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 16px 32px -10px rgb(0 0 0 / 0.45);
+		right: var(--gut);
+		top: 50%;
+		translate: 0 -50%;
+		width: var(--names);
+		transition: color 0.25s;
+	}
+
+	.apps:is([data-app="orion"], [data-app="gou"]) .names {
+		--pill: #fff;
+		--on: var(--ink);
+		--dim: 85%;
 		color: #fff;
 	}
 
+	.names::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: var(--row);
+		border-radius: 18px;
+		background: var(--pill);
+		transform: translateY(calc(var(--at, 0) * 100%));
+		transition: background 0.25s;
+	}
+
 	.app {
+		position: relative;
 		display: flex;
 		align-items: center;
-		border-radius: 16px;
-		color: inherit;
+		gap: 0.75rem;
+		height: var(--row);
+		padding-inline: 10px;
+		color: color-mix(in srgb, currentColor var(--dim, 72%), transparent);
 		font-weight: 700;
 		line-height: 1;
 		text-decoration: none;
+		transition: color 0.2s;
 	}
 
 	.app .icon {
@@ -960,9 +978,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		display: block;
 		width: var(--icon);
 		height: var(--icon);
-		border-radius: 13px;
-		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
-		transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+		border-radius: 27%;
+		box-shadow: 0 0 0 1px rgb(128 128 128 / 0.3), 0 4px 10px -3px rgb(0 0 0 / 0.3);
+		scale: 0.86;
+		transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	.app svg.icon {
@@ -973,62 +992,12 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		box-shadow: none;
 	}
 
-	.app:active .icon {
-		scale: 0.92;
-	}
-
-	/* La app en pantalla se abre para decir su nombre. */
-	.label {
-		display: grid;
-		grid-template-columns: 0fr;
-		transition: grid-template-columns 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.label > span {
-		min-width: 0;
-		overflow: hidden;
-		line-height: 1.4;
-		white-space: nowrap;
-	}
-
 	.app[aria-current="true"] {
-		background: rgb(255 255 255 / 0.16);
+		color: var(--on);
 	}
 
-	.app[aria-current="true"] .label {
-		grid-template-columns: 1fr;
-	}
-
-	.app[aria-current="true"] .label > span {
-		padding-inline: 0.7rem 1rem;
-	}
-
-	.step {
-		flex: none;
-		width: 44px;
-		height: var(--icon);
-		padding: 0;
-		border: 0;
-		border-radius: 13px;
-		background: none;
-		color: inherit;
-		cursor: pointer;
-	}
-
-	.step svg {
-		display: block;
-		width: 24px;
-		margin: auto;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 3;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.step[aria-disabled="true"] {
-		opacity: 0.35;
-		cursor: default;
+	.app[aria-current="true"] .icon {
+		scale: 1;
 	}
 
 	.stack {
@@ -1058,7 +1027,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		display: grid;
 		grid-template-columns: 1.35fr 1fr;
 		column-gap: clamp(1rem, 4vw, 4rem);
-		padding: 0 var(--gut);
+		padding: 0 calc(var(--gut) + var(--names) + 1.25rem) 0 var(--gut); /* sitio para la lista */
 		background: var(--field);
 	}
 
@@ -1074,7 +1043,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		grid-template-columns: 100%;
 		grid-template-rows: auto auto minmax(0, 1fr);
 		justify-items: center;
-		padding-top: clamp(1.5rem, 5svh, 3.5rem);
+		padding: clamp(1.5rem, 5svh, 3.5rem) var(--gut) 0;
 		text-align: center;
 	}
 
@@ -1084,8 +1053,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.lineup {
-		--w: min(19vw, 33svh);
-		isolation: isolate; /* que ninguno tape la barra */
+		--w: min(15vw, (100vw - 24.5rem) / 4.9, 33svh);
+		isolation: isolate; /* que ninguno tape la lista */
 		list-style: none;
 		margin: clamp(1.25rem, 5svh, 3rem) 0 0;
 		padding: 0;
@@ -1120,7 +1089,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.say h3 {
-		font-size: min(17vw, 36svh);
+		font-size: min(15.5vw, 36svh);
 		margin-left: -0.03em;
 	}
 
@@ -1204,6 +1173,37 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		/* La esquina de dentro la recorta el propio marco. */
 		overflow: clip;
 		overflow-clip-margin: content-box;
+	}
+
+	/* Linx se asoma por el lado izquierdo, inclinado y por detrás del móvil.
+	   .peek mide lo mismo que el móvil, así suben y bajan juntos. */
+	.linx .stand {
+		--phone: min(100%, 46svh);
+		display: grid;
+		grid-template-columns: 100%;
+		justify-items: center;
+	}
+
+	.linx .stand > * {
+		grid-area: 1 / 1;
+		align-self: start;
+	}
+
+	.linx .phone {
+		position: relative; /* siempre delante de Linx */
+	}
+
+	.peek {
+		width: var(--phone);
+		aspect-ratio: 720 / 1610;
+	}
+
+	.peek img {
+		display: block;
+		width: 54%;
+		height: auto;
+		margin: 14% 0 0 -36%;
+		rotate: -30deg;
 	}
 
 	/* --- Quién soy -------------------------------------------------------- */
@@ -1350,7 +1350,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			}
 
 			/* Sube al llegar a las apps y se agacha al irse. */
-			.phone {
+			.phone,
+			.peek {
 				animation: stand linear backwards, duck linear forwards;
 				animation-timeline: --apps;
 				animation-range: entry 20% entry 100%, exit 0% exit 100%;
@@ -1364,6 +1365,13 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			/* De app en app, el móvil viaja más que el nombre: hay profundidad. */
 			.stand {
 				animation: pass linear both;
+				animation-timeline: --slide;
+				animation-range: cover;
+			}
+
+			/* Linx sale cuando su pantalla ya está casi en el centro. */
+			.peek img {
+				animation: peek linear both;
 				animation-timeline: --slide;
 				animation-range: cover;
 			}
@@ -1404,6 +1412,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		to { translate: -70% 0; }
 	}
 
+	@keyframes peek {
+		0%, 32% { translate: 90% 0; }
+		50%, 100% { translate: 0 0; }
+	}
+
 	@keyframes stand {
 		from { translate: 0 55%; }
 	}
@@ -1421,8 +1434,12 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			scale: 1.04;
 		}
 
+		.app[aria-current="false"]:hover {
+			color: inherit;
+		}
+
 		.app:hover .icon {
-			scale: 1.08;
+			scale: 1;
 		}
 	}
 
@@ -1440,8 +1457,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 
 		.btn,
-		.icon,
-		.label,
+		.names,
+		.names::before,
+		.app,
+		.app .icon,
 		.key,
 		.about {
 			transition: none;
@@ -1451,6 +1470,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	/* --- Móvil: una columna, y la ilustración cierra cada sección -------- */
 	@media (max-width: 900px) {
 		:global(body) {
+			--names: 3.75rem;
 			font-size: 1.0625rem;
 		}
 
@@ -1507,7 +1527,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		.slide {
 			grid-template-columns: 1fr;
 			grid-template-rows: auto minmax(0, 1fr);
-			padding-top: clamp(1.75rem, 6svh, 4rem);
+			padding: clamp(1.75rem, 6svh, 4rem) var(--gut) 0;
 		}
 
 		.index {
@@ -1528,19 +1548,34 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			margin-inline: calc(var(--w) * -0.2);
 		}
 
-		.dock {
-			--icon: clamp(36px, 10.8vw, 44px);
-			gap: 0.25rem;
-			padding: 0.375rem;
+		/* Abajo a la derecha, a mano del pulgar. Solo iconos: el nombre ya sale
+		   enorme en el título. */
+		.names {
+			--row: clamp(34px, 6svh, 48px);
+			--icon: calc(var(--row) - 10px);
+			right: 0.75rem;
+			top: auto;
+			bottom: max(0.75rem, env(safe-area-inset-bottom));
+			translate: none;
+			width: 48px;
 		}
 
-		.app[aria-current="true"] .label > span {
-			padding-inline: 0.4rem 0.6rem;
+		.names::before {
+			inset-inline: calc((48px - var(--row)) / 2);
+			border-radius: 30%;
 		}
 
-		/* Con el dedo se desliza; las flechas no caben. */
-		.step {
-			display: none;
+		.app {
+			justify-content: center;
+			padding: 0;
+		}
+
+		.app span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 
 		.say h3 {
@@ -1548,11 +1583,16 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		}
 
 		.stand {
-			padding-top: clamp(1.5rem, 5svh, 3rem);
+			padding: clamp(1.5rem, 5svh, 3rem) var(--names) 0 0;
 		}
 
 		.phone {
-			width: min(72%, 44svh);
+			width: min(100%, 44svh);
+		}
+
+		.linx .stand {
+			--phone: min(100%, 44svh);
+			padding-left: 4.5rem; /* sitio para que asome */
 		}
 
 		.about {
