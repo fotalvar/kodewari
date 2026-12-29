@@ -1,4 +1,6 @@
 ---
+import AppWindows from "../components/AppWindows.astro";
+
 // Every user-facing string, per locale. The default locale (es) is what
 // renders server-side; the switcher swaps the rest in the browser.
 const LOCALES = ["es", "ca", "en"] as const;
@@ -120,6 +122,78 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "Fet amb ♥ des de Barcelona",
 		en: "Made with ♥ from Barcelona",
 	},
+	// Fichas que se abren en ventana. Los textos salen de lo que ya cuenta la
+	// landing de cada app: si cambia allí, cambia aquí.
+	"duo.f1": {
+		es: "<b>Reparto justo</b> Los gastos comunes, según lo que gana cada uno o a medias.",
+		ca: "<b>Repartiment just</b> Les despeses comunes, segons el que guanya cadascú o a mitges.",
+		en: "<b>Fair split</b> Shared costs by what each of you earns, or 50/50.",
+	},
+	"duo.f2": {
+		es: "<b>Todo el mes de un vistazo</b> Gastos, ingresos y ahorros en una sola pantalla.",
+		ca: "<b>Tot el mes d'un cop d'ull</b> Despeses, ingressos i estalvis en una sola pantalla.",
+		en: "<b>Your month at a glance</b> Expenses, income and savings on one screen.",
+	},
+	"duo.f3": {
+		es: "<b>Sin conectar bancos</b> Tus datos se quedan en tu móvil.",
+		ca: "<b>Sense connectar bancs</b> Les teves dades es queden al teu mòbil.",
+		en: "<b>No bank connection</b> Your data stays on your phone.",
+	},
+	"orion.f1": {
+		es: "<b>Análisis de grupo</b> Hasta 10 personas en un mismo mapa: quién fluye y quién choca.",
+		ca: "<b>Anàlisi de grup</b> Fins a 10 persones en un mateix mapa: qui flueix i qui xoca.",
+		en: "<b>Group analysis</b> Up to 10 people on one map: who flows and who clashes.",
+	},
+	"orion.f2": {
+		es: "<b>Carta natal y sinastría</b> Con cálculos astronómicos reales, en tu móvil.",
+		ca: "<b>Carta natal i sinastria</b> Amb càlculs astronòmics reals, al teu mòbil.",
+		en: "<b>Birth chart and synastry</b> Real astronomical calculations, on your phone.",
+	},
+	"orion.f3": {
+		es: "<b>Oráculo</b> Carta del día, preguntas al tarot y horóscopo por tránsitos.",
+		ca: "<b>Oracle</b> Carta del dia, preguntes al tarot i horòscop per trànsits.",
+		en: "<b>Oracle</b> Card of the day, tarot questions and transit horoscopes.",
+	},
+	"linx.f1": {
+		es: "<b>Palabras</b> Agrupa 16 palabras en 4 grupos. Hay un puzle nuevo cada día.",
+		ca: "<b>Paraules</b> Agrupa 16 paraules en 4 grups. Hi ha un puzle nou cada dia.",
+		en: "<b>Words</b> Sort 16 words into 4 groups. There's a new puzzle every day.",
+	},
+	"linx.f2": {
+		es: "<b>Memoria y rapidez</b> Retos cortos, solo con toques.",
+		ca: "<b>Memòria i rapidesa</b> Reptes curts, només amb tocs.",
+		en: "<b>Memory and speed</b> Short challenges, taps only.",
+	},
+	"linx.f3": {
+		es: "<b>Tu cuaderno</b> Guarda la historia de cada palabra y te la vuelve a preguntar.",
+		ca: "<b>El teu quadern</b> Guarda la història de cada paraula i te la torna a preguntar.",
+		en: "<b>Your notebook</b> Keeps the story of each word and quizzes you on it later.",
+	},
+	"buks.f1": {
+		es: "<b>Lectura a tu gusto</b> Papel blanco, sepia o noche, con la letra y los márgenes que quieras.",
+		ca: "<b>Lectura al teu gust</b> Paper blanc, sèpia o nit, amb la lletra i els marges que vulguis.",
+		en: "<b>Reading your way</b> White, sepia or night paper, with the font and margins you like.",
+	},
+	"buks.f2": {
+		es: "<b>Subrayados y voz</b> Cuatro colores, notas y lectura en voz alta.",
+		ca: "<b>Subratllats i veu</b> Quatre colors, notes i lectura en veu alta.",
+		en: "<b>Highlights and voice</b> Four colours, notes and read-aloud.",
+	},
+	"buks.f3": {
+		es: "<b>Se entiende con tu Kobo</b> Sigue en uno donde lo dejaste en el otro.",
+		ca: "<b>S'entén amb el teu Kobo</b> Continua en un on ho vas deixar a l'altre.",
+		en: "<b>Works with your Kobo</b> Pick up on one where you left off on the other.",
+	},
+	"win.soon": {
+		es: "Próximamente en Google Play",
+		ca: "Properament a Google Play",
+		en: "Coming soon to Google Play",
+	},
+	"win.site": { es: "Ver la web completa", ca: "Veure el web complet", en: "Visit the full site" },
+	"win.close": { es: "Cerrar", ca: "Tancar", en: "Close" },
+	"win.min": { es: "Minimizar", ca: "Minimitzar", en: "Minimize" },
+	"win.max": { es: "Maximizar", ca: "Maximitzar", en: "Maximize" },
+	"win.dock": { es: "Ventanas minimizadas", ca: "Finestres minimitzades", en: "Minimized windows" },
 	"a11y.up": { es: "Subir", ca: "Pujar", en: "Scroll up" },
 	"a11y.down": { es: "Bajar", ca: "Baixar", en: "Scroll down" },
 	"a11y.prev": { es: "Anterior", ca: "Anterior", en: "Previous slide" },
@@ -186,8 +260,9 @@ const apps = [
 		key: "duo",
 		href: "/duo/",
 		localized: true, // has /ca/ and /en/ versions
+		play: "https://play.google.com/store/apps/details?id=com.duo.finanzas",
 		icon: "/duo-icon.webp",
-		preview: "/duo-preview.webp",
+		preview: "/duo-mockup.webp",
 		accent: "#d4f562",
 		theme: "light",
 		platforms: ["android"],
@@ -197,7 +272,7 @@ const apps = [
 		key: "orion",
 		href: "/orion/",
 		icon: "/orion-icon.webp",
-		preview: "/orion-preview.webp",
+		preview: "/orion-mockup.webp",
 		accent: "#c98bf0",
 		theme: "dark",
 		platforms: ["android"],
@@ -207,7 +282,7 @@ const apps = [
 		key: "linx",
 		href: "/linx/",
 		icon: "/linx-icon.webp",
-		preview: "/linx-preview.webp",
+		preview: "/linx-mockup.webp",
 		accent: "#ff7a2f",
 		theme: "light",
 		platforms: ["android"],
@@ -217,7 +292,7 @@ const apps = [
 		key: "buks",
 		href: "/buks/",
 		icon: "/buks-icon.webp",
-		preview: "/buks-preview.webp",
+		preview: "/buks-mockup.webp",
 		accent: "#f4b81c",
 		theme: "light",
 		platforms: ["android"],
@@ -325,6 +400,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 												<a
 													class:list={["card", app.theme]}
 													href={app.href}
+													data-app={app.key}
+													aria-haspopup="dialog"
 													data-i18n={`${app.key}.href`}
 													data-i18n-attr="href"
 													style={`--accent: ${app.accent}`}
@@ -441,6 +518,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				<span data-i18n="foot.made">{s("foot.made")}</span>
 			</footer>
 		</main>
+
+		{/* Outside main: .frame's entrance animation leaves a transform/filter
+		    behind, which would trap position: fixed children. */}
+		<AppWindows apps={apps.filter((app) => app.href)} s={s} />
 
 		<script id="i18n-data" is:inline type="application/json" set:html={JSON.stringify(dict)}></script>
 		<script id="persona-data" is:inline type="application/json" set:html={JSON.stringify(personas)}></script>
@@ -632,7 +713,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			function startAutoplay() {
 				stopAutoplay();
 				if (autoplayOver) return;
-				timer = setInterval(() => goTo(currentIndex() + 1), AUTOPLAY_MS);
+				timer = setInterval(() => {
+					// Nothing should move behind a window someone is reading.
+					if (document.querySelector(".win:not([hidden])")) return;
+					goTo(currentIndex() + 1);
+				}, AUTOPLAY_MS);
 			}
 
 			function stopAutoplay() {
@@ -1581,11 +1666,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		width: 100%;
 		min-height: 0;
 		object-fit: cover;
-		object-position: top center;
-	}
-
-	.card.dark .preview {
-		object-position: center 15%;
+		object-position: center 42%;
 	}
 
 	.card-body {
