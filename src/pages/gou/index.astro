@@ -20,8 +20,8 @@ const networks = [
 const stops = [
 	{ title: "Antes de salir", body: "Guarda tu casa, tu trabajo y tu horario. Goü te avisa tres minutos antes de la hora de salir." },
 	{ title: "Al elegir la ruta", body: "Compara la más rápida, la de menos cambios y la que menos te hace andar. Si hay Bicing cerca, también te dice cuánto tardarías." },
-	{ title: "Por el camino", body: "Goü sigue el trayecto con la app cerrada y el móvil vibra cuando toca bajar." },
-	{ title: "Al llegar", body: "Guarda los sitios que te gustan por categorías, con tus notas, y tenlos en el mapa para la próxima vez." },
+	{ title: "Por el camino", body: "Goü sigue el trayecto aunque cierres la app, y el móvil vibra cuando te toca bajar." },
+	{ title: "Al llegar", body: "Si un sitio te gusta, guárdalo en el mapa con su categoría y tus notas para la próxima vez." },
 ];
 ---
 
@@ -53,7 +53,7 @@ const stops = [
 				"@type": "MobileApplication",
 				name: "Goü BCN",
 				applicationCategory: "TravelApplication",
-				operatingSystem: "Android",
+				operatingSystem: "iOS",
 				inLanguage: "es",
 				description,
 				url: site,
@@ -74,7 +74,7 @@ const stops = [
 						Goü junta en un mapa el transporte de Barcelona: cuánto falta para el próximo, qué ruta
 						te conviene y dónde tienes que bajar.
 					</p>
-					<p><strong>Próximamente en Google Play.</strong> Para Android, en castellano.</p>
+					<p><strong>Próximamente en la App Store.</strong> Para iPhone, en castellano.</p>
 				</div>
 				<img
 					class="hero-art"
@@ -97,7 +97,7 @@ const stops = [
 
 			<section class="ride">
 				<div>
-					<h2>Contigo todo el trayecto</h2>
+					<h2>Un trayecto con Goü</h2>
 					<ol>
 						{stops.map((s) => (
 							<li><h3>{s.title}</h3><p>{s.body}</p></li>
@@ -120,7 +120,7 @@ const stops = [
 				Mapa: <a href="https://openfreemap.org">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>,
 				datos de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
 			</p>
-			<span>© {new Date().getFullYear()} <a href="/">Kodewari</a></span>
+			<span>© {new Date().getFullYear()} <a href="/">Kodewari</a> · <a href="/privacidad/#gou">Privacidad</a></span>
 		</footer>
 	</body>
 </html>

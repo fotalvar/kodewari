@@ -1,4 +1,4 @@
-// Textos de la landing de Duo (copiados de duo/src/lib/i18n.ts, claves wl.*).
+// Textos de la landing de Wüllet. Se editan aquí: la app ya no tiene las claves wl.*.
 export type Locale = "es" | "en" | "ca";
 
 const messages: Record<string, Record<Locale, string>> = {
@@ -25,24 +25,24 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Comptes clars,",
   },
   "wl.hero.title2": {
-    es: "así de fácil",
-    en: "made easy",
-    ca: "així de fàcil",
+    es: "solo o en pareja",
+    en: "solo or as a couple",
+    ca: "sol o en parella",
   },
   "wl.hero.sub": {
-    es: "Wüllet lleva tus gastos, ingresos y ahorros. Úsala solo o con tu pareja: si sois dos, reparte los gastos comunes según lo que gana cada uno, o a medias. Sin conectar bancos: tus datos viven en tu móvil.",
-    en: "Wüllet tracks your expenses, income and savings. Use it on your own or with your partner: if there are two of you, it splits shared costs by what each earns, or 50/50. No bank connection: your data stays on your phone.",
-    ca: "Wüllet porta les teves despeses, ingressos i estalvis. Fes-la servir sol o amb la teva parella: si sou dos, reparteix les despeses comunes segons el que guanya cadascú, o a mitges. Sense connectar bancs: les teves dades viuen al teu mòbil.",
+    es: "Apunta tus gastos, ingresos y ahorros. Si sois dos, Wüllet reparte los gastos comunes según lo que gana cada uno, o a medias. No se conecta a tu banco y tus datos se guardan en tu móvil.",
+    en: "Keep track of your expenses, income and savings. If there are two of you, Wüllet splits shared costs by what each earns, or 50/50. It doesn't connect to your bank, and your data is stored on your phone.",
+    ca: "Apunta les teves despeses, ingressos i estalvis. Si sou dos, Wüllet reparteix les despeses comunes segons el que guanya cadascú, o a mitges. No es connecta al teu banc i les teves dades es guarden al teu mòbil.",
   },
-  "wl.hero.download": {
-    es: "Descargar App",
-    en: "Download App",
-    ca: "Descarregar App",
+  "wl.soon": {
+    es: "Próximamente en la App Store.",
+    en: "Coming soon to the App Store.",
+    ca: "Properament a l'App Store.",
   },
   "wl.hero.note": {
-    es: "Gratis en Android. Sin cuentas ni registros.",
-    en: "Free on Android. No accounts, no sign-up.",
-    ca: "Gratis a Android. Sense comptes ni registres.",
+    es: "Para iPhone, gratis, sin cuentas ni registros.",
+    en: "For iPhone, free, no accounts, no sign-up.",
+    ca: "Per a iPhone, gratis, sense comptes ni registres.",
   },
   "wl.features.title1": {
     es: "Gastos, ingresos y ahorros,",
@@ -55,9 +55,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "en un sol lloc",
   },
   "wl.features.sub": {
-    es: "Para tu día a día, solo o en pareja: rápida de rellenar, clara de leer.",
-    en: "For your day to day, on your own or as a couple: quick to fill in, clear to read.",
-    ca: "Per al teu dia a dia, sol o en parella: ràpida d'omplir, clara de llegir.",
+    es: "Apuntar un gasto es rápido y las cuentas se entienden a la primera, tanto si las llevas solo como en pareja.",
+    en: "Adding an expense is quick and the numbers are easy to follow, whether you're on your own or a couple.",
+    ca: "Apuntar una despesa és ràpid i els comptes s'entenen a la primera, tant si els portes sol com en parella.",
   },
   "wl.feat.resumen.title": {
     es: "Resumen mensual",
@@ -65,9 +65,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Resum mensual",
   },
   "wl.feat.resumen.body": {
-    es: "Lo que te queda este mes, de un vistazo. Y si sois dos, cuánto pone cada uno, calculado al céntimo.",
-    en: "What you have left this month, at a glance. And if there are two of you, how much each puts in, worked out to the cent.",
-    ca: "El que et queda aquest mes, d'un cop d'ull. I si sou dos, quant posa cadascú, calculat al cèntim.",
+    es: "Mira cuánto te queda este mes. Si sois dos, también cuánto pone cada uno, calculado al céntimo.",
+    en: "See what you have left this month. If there are two of you, you'll also see how much each puts in, to the cent.",
+    ca: "Mira quant et queda aquest mes. Si sou dos, també quant posa cadascú, calculat al cèntim.",
   },
   "wl.feat.reparto.title": {
     es: "Reparto justo",
@@ -75,9 +75,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Repartiment just",
   },
   "wl.feat.reparto.body": {
-    es: "Proporcional a lo que gana cada uno, o mitad y mitad. Tú eliges el modo; Wüllet hace los números.",
-    en: "Proportional to what each of you earns, or half and half. You pick the mode; Wüllet does the maths.",
-    ca: "Proporcional al que guanya cadascú, o meitat i meitat. Tu tries el mode; Wüllet fa els números.",
+    es: "Proporcional a lo que gana cada uno, o mitad y mitad. Tú eliges y Wüllet hace los números.",
+    en: "Proportional to what each of you earns, or half and half. You choose and Wüllet does the maths.",
+    ca: "Proporcional al que guanya cadascú, o meitat i meitat. Tu tries i Wüllet fa els números.",
   },
   "wl.feat.movimientos.title": {
     es: "Gastos e ingresos",
@@ -85,9 +85,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Despeses i ingressos",
   },
   "wl.feat.movimientos.body": {
-    es: "Recurrentes y puntuales, con categorías propias, extras y quién pagó qué. Comunes o individuales.",
-    en: "Recurring and one-off, with your own categories, extras and who paid what. Shared or individual.",
-    ca: "Recurrents i puntuals, amb categories pròpies, extres i qui va pagar què. Comunes o individuals.",
+    es: "Apunta los recurrentes y los puntuales, comunes o individuales. Puedes crear tus categorías, añadir extras y marcar quién pagó qué.",
+    en: "Add recurring and one-off ones, shared or individual. You can create your own categories, add extras and note who paid for what.",
+    ca: "Apunta els recurrents i els puntuals, comuns o individuals. Pots crear les teves categories, afegir extres i marcar qui va pagar què.",
   },
   "wl.feat.ahorros.title": {
     es: "Metas de ahorro",
@@ -95,9 +95,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Objectius d'estalvi",
   },
   "wl.feat.ahorros.body": {
-    es: "Vacaciones, la entrada del piso o un colchón: metas tuyas o compartidas, con aportaciones y progreso.",
-    en: "A holiday, a deposit on a flat or a safety net: your own goals or shared ones, with contributions and progress.",
-    ca: "Vacances, l'entrada del pis o un coixí: objectius teus o compartits, amb aportacions i progrés.",
+    es: "Ahorra para las vacaciones, la entrada del piso o un colchón. Las metas pueden ser tuyas o compartidas, y vas viendo las aportaciones y el progreso.",
+    en: "Save for a holiday, a deposit on a flat or a safety net. Goals can be yours or shared, and you can follow the contributions and progress.",
+    ca: "Estalvia per a les vacances, l'entrada del pis o un coixí. Els objectius poden ser teus o compartits, i vas veient les aportacions i el progrés.",
   },
   "wl.feat.informe.title": {
     es: "Informe mensual",
@@ -105,9 +105,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Informe mensual",
   },
   "wl.feat.informe.body": {
-    es: "Un informe claro de cada mes. Exportable a PDF y Excel desbloqueándolo con monedas.",
-    en: "A clear report for every month. Export to PDF and Excel by unlocking it with coins.",
-    ca: "Un informe clar de cada mes. Exportable a PDF i Excel desbloquejant-ho amb monedes.",
+    es: "Un informe de cada mes, fácil de leer. Con monedas también puedes exportarlo a PDF y Excel.",
+    en: "An easy-to-read report for every month. With coins you can also export it to PDF and Excel.",
+    ca: "Un informe de cada mes, fàcil de llegir. Amb monedes també el pots exportar a PDF i Excel.",
   },
   "wl.feat.equilibrio.title": {
     es: "Equilibrio de pareja",
@@ -115,9 +115,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Equilibri de parella",
   },
   "wl.feat.equilibrio.body": {
-    es: "¿Quién ha adelantado más dinero? El balance entre los dos, claro y sin discusiones. Se desbloquea con monedas.",
-    en: "Who has fronted more money? The balance between you, clear and with no arguments. Unlocks with coins.",
-    ca: "Qui ha avançat més diners? El balanç entre tots dos, clar i sense discussions. Es desbloqueja amb monedes.",
+    es: "Mira quién ha adelantado más dinero y cómo queda el balance entre los dos. Se desbloquea con monedas.",
+    en: "See who has fronted more money and where the balance between you stands. Unlocks with coins.",
+    ca: "Mira qui ha avançat més diners i com queda el balanç entre tots dos. Es desbloqueja amb monedes.",
   },
   "wl.duo.title": {
     es: "En pareja, al día en los dos móviles",
@@ -145,9 +145,9 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Còpia al teu Drive",
   },
   "wl.duo.drive.body": {
-    es: "El respaldo vive en la carpeta privada de tu Google Drive, no en nuestros servidores.",
-    en: "The backup lives in your Google Drive's private folder, not on our servers.",
-    ca: "La còpia viu a la carpeta privada del teu Google Drive, no als nostres servidors.",
+    es: "La copia se guarda en la carpeta privada de tu Google Drive, no en nuestros servidores.",
+    en: "The backup is saved in your Google Drive's private folder, not on our servers.",
+    ca: "La còpia es guarda a la carpeta privada del teu Google Drive, no als nostres servidors.",
   },
   "wl.duo.pin.title": {
     es: "PIN y biometría",
@@ -155,24 +155,24 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "PIN i biometria",
   },
   "wl.duo.pin.body": {
-    es: "La app se abre con tu huella o tu PIN. Lo vuestro queda entre vosotros.",
-    en: "The app opens with your fingerprint or PIN. What's yours stays between you.",
-    ca: "L'app s'obre amb la teva empremta o el teu PIN. El que és vostre queda entre vosaltres.",
+    es: "La app se abre con Face ID, tu huella o tu PIN.",
+    en: "The app opens with Face ID, your fingerprint or your PIN.",
+    ca: "L'app s'obre amb Face ID, la teva empremta o el teu PIN.",
   },
   "wl.premium.title1": {
-    es: "Gratis de verdad,",
-    en: "Truly free,",
-    ca: "Gratis de veritat,",
+    es: "Gratis,",
+    en: "Free,",
+    ca: "Gratis,",
   },
   "wl.premium.title2": {
-    es: "y con monedas para el resto",
+    es: "y los extras con monedas",
     en: "with coins for the extras",
-    ca: "i amb monedes per a la resta",
+    ca: "i els extres amb monedes",
   },
   "wl.premium.sub": {
-    es: "Lo esencial es gratis y sin anuncios que te interrumpan. Los extras se desbloquean con monedas: gánalas viendo un vídeo cuando tú quieras o con buenos hábitos.",
-    en: "The essentials are free, with no ads getting in your way. Extras unlock with coins: earn them by watching a video whenever you like, or with good habits.",
-    ca: "L'essencial és gratis i sense anuncis que t'interrompin. Els extres es desbloquegen amb monedes: guanya-les mirant un vídeo quan vulguis o amb bons hàbits.",
+    es: "Lo esencial es gratis y sin anuncios que te interrumpan. Los extras se desbloquean con monedas, que ganas con buenos hábitos o viendo un vídeo cuando tú quieras.",
+    en: "The essentials are free, with no ads getting in your way. Extras unlock with coins, which you earn through good habits or by watching a video whenever you like.",
+    ca: "L'essencial és gratis i sense anuncis que t'interrompin. Els extres es desbloquegen amb monedes, que guanyes amb bons hàbits o mirant un vídeo quan vulguis.",
   },
   "wl.premium.gratis": {
     es: "Gratis",

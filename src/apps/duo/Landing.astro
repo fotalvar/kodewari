@@ -10,9 +10,6 @@ interface Props {
 const { locale } = Astro.props;
 const tr = (key: string) => t(key, locale);
 
-const PLAY_URL =
-  "https://play.google.com/store/apps/details?id=com.duo.finanzas";
-
 // Prefijo de ruta por idioma: el castellano vive en la raíz.
 const home = locale === "es" ? "/duo/" : `/duo/${locale}/`;
 
@@ -120,8 +117,7 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
       <div class="wl-hero-copy">
         <h1>{tr("wl.hero.title1")} {tr("wl.hero.title2")}</h1>
         <p class="wl-hero-sub">{tr("wl.hero.sub")}</p>
-        <a class="wl-btn" href={PLAY_URL} target="_blank" rel="noreferrer">{tr("wl.hero.download")}</a>
-        <p class="wl-hero-note">{tr("wl.hero.note")}</p>
+        <p class="wl-hero-note"><strong>{tr("wl.soon")}</strong> {tr("wl.hero.note")}</p>
       </div>
       <img class="wl-hero-art" src="/duo-mockup.webp" alt="" width="1600" height="1600" fetchpriority="high" />
     </section>
@@ -162,7 +158,7 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
       <div class="wl-free-copy">
         <h2>{tr("wl.premium.title1")} {tr("wl.premium.title2")}</h2>
         <p>{tr("wl.premium.sub")}</p>
-        <a class="wl-btn" href={PLAY_URL} target="_blank" rel="noreferrer">{tr("wl.hero.download")}</a>
+        <p><strong>{tr("wl.soon")}</strong></p>
       </div>
       <div class="wl-compare" role="table" aria-label={tr("wl.nav.premium")}>
         <div class="wl-compare-row wl-compare-row--header" role="row">
@@ -190,8 +186,7 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
     </span>
     <p>{tr("wl.footer.tagline")}</p>
     <div class="wl-footer-links">
-      <a href={PLAY_URL} target="_blank" rel="noreferrer">Google Play</a>
-      <a href="/duo/privacy-policy.html">{tr("wl.footer.privacidad")}</a>
+      <a href="/privacidad/#wullet">{tr("wl.footer.privacidad")}</a>
       <a href="/">Kodewari</a>
     </div>
     <span class="wl-footer-copy">

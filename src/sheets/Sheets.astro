@@ -1,0 +1,719 @@
+---
+// La ficha completa de cada app: una hoja que sube sobre «Las apps».
+// La URL manda: #ver-duo abre la de Wüllet, y «atrás» la cierra. Los enlaces de
+// las landings antiguas (/duo/, /orion/…) llegan aquí desde public/_redirects.
+import texts from "./texts";
+
+const s = (key: string) => texts[`x.${key}`][0];
+const k = (key: string) => ({ "data-i18n": `x.${key}` });
+
+const YES = "duo.yes";
+const NO = "duo.no";
+// Lo que empieza por "duo." es una clave; lo demás se escribe tal cual.
+const coins = [
+	["duo.c1", YES, YES],
+	["duo.c2", YES, YES],
+	["duo.c3", YES, YES],
+	["duo.c4", "3", "∞"],
+	["duo.c5", "duo.c5.free", "∞"],
+	["duo.c6", NO, YES],
+	["duo.c7", NO, YES],
+	["duo.c8", "1", "∞"],
+	["duo.c9", "10", "∞"],
+];
+
+// La rueda de Orion es un mapa de grupo: seis personas en el zodiaco y sus aspectos.
+const people = [12, 71, 128, 190, 251, 312];
+const wheel = [[12, 128], [128, 251], [12, 251], [71, 190], [190, 312], [71, 251], [12, 190]];
+const dot = (deg: number) => {
+	const a = ((deg - 90) * Math.PI) / 180;
+	return [400 + Math.cos(a) * 300, 400 + Math.sin(a) * 300].map((n) => n.toFixed(1));
+};
+
+const wordGroups = [1, 0, 0, 1, 0, 1, 1, 0]; // 0: árboles, 1: partes de un libro
+const books = [
+	{ bg: "#5b2a86", ink: "#fff", h: 96 },
+	{ bg: "#f4b81c", ink: "#101012", h: 88 },
+	{ bg: "#0d7c78", ink: "#fff", h: 100 },
+	{ bg: "#f0531c", ink: "#101012", h: 91 },
+];
+const marks = ["#ffd84d", "#ff9ec4", "#b9e23c"];
+const lines = [
+	{ name: "Metro", bg: "#c9151c", ink: "#fff" },
+	{ name: "Bus", bg: "#0a5fb8", ink: "#fff" },
+	{ name: "FGC", bg: "#3f7524", ink: "#fff" },
+	{ name: "Rodalies", bg: "#70237f", ink: "#fff" },
+	{ name: "TRAM", bg: "#00a78e", ink: "#101012" },
+	{ name: "Bicing", bg: "#ff7a45", ink: "#101012" },
+	{ name: "Moventis Sarfa", bg: "#9c4413", ink: "#fff" },
+];
+
+const apps = [
+	{ key: "duo", name: "Wüllet", privacy: "wullet" },
+	{ key: "orion", name: "Orion", privacy: "orion" },
+	{ key: "linx", name: "Linx", privacy: "linx" },
+	{ key: "buks", name: "Büks", privacy: "buks" },
+	{ key: "gou", name: "Goü", privacy: "gou" },
+];
+const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+---
+
+{apps.map(({ key, name, privacy }) => (
+	<dialog class:list={["sheet", `sheet-${key}`]} id={`ver-${key}`} data-app={key} aria-label={name}>
+		<div class="panel">
+			<form class="bar" method="dialog">
+				<button class="close" aria-label={s("close")} data-i18n="x.close" data-i18n-attr="aria-label">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+				</button>
+			</form>
+
+			<header class="top">
+				<div class="copy">
+					<h2 {...k(`${key}.h`)}>{s(`${key}.h`)}</h2>
+					<p {...k(`${key}.p`)}>{s(`${key}.p`)}</p>
+					<p><strong {...k("soon")}>{s("soon")}</strong> <span {...k(`${key}.note`)}>{s(`${key}.note`)}</span></p>
+				</div>
+				<img class="art" src={`/${key}-mockup.webp`} alt="" width="1600" height="1600" loading="lazy" decoding="async" />
+			</header>
+
+			{key === "duo" && (
+				<Fragment>
+					<section class="split white">
+						<div class="stay">
+							<h3 {...k("duo.f")}>{s("duo.f")}</h3>
+							<p {...k("duo.f.p")}>{s("duo.f.p")}</p>
+						</div>
+						<dl class="ledger">
+							{upTo(6).map((n) => (
+								<div><dt {...k(`duo.f${n}`)}>{s(`duo.f${n}`)}</dt><dd {...k(`duo.f${n}.p`)}>{s(`duo.f${n}.p`)}</dd></div>
+							))}
+						</dl>
+					</section>
+					<section class="pair">
+						<h3 {...k("duo.s")}>{s("duo.s")}</h3>
+						<p {...k("duo.s.p")}>{s("duo.s.p")}</p>
+						<dl class="three">
+							{upTo(3).map((n) => (
+								<div><dt {...k(`duo.s${n}`)}>{s(`duo.s${n}`)}</dt><dd {...k(`duo.s${n}.p`)}>{s(`duo.s${n}.p`)}</dd></div>
+							))}
+						</dl>
+					</section>
+					<section class="split coins">
+						<div>
+							<h3 {...k("duo.c")}>{s("duo.c")}</h3>
+							<p {...k("duo.c.p")}>{s("duo.c.p")}</p>
+						</div>
+						<table class="ticket">
+							<thead>
+								<tr><td></td><th scope="col" {...k("duo.free")}>{s("duo.free")}</th><th scope="col" {...k("duo.coins")}>{s("duo.coins")}</th></tr>
+							</thead>
+							<tbody>
+								{coins.map(([label, ...cells]) => (
+									<tr>
+										<th scope="row" {...k(label)}>{s(label)}</th>
+										{cells.map((cell) => cell.startsWith("duo.") ? <td {...k(cell)}>{s(cell)}</td> : <td>{cell}</td>)}
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</section>
+				</Fragment>
+			)}
+
+			{key === "orion" && (
+				<Fragment>
+					<section class="sky">
+						<div class="wheel" aria-hidden="true">
+							<svg viewBox="0 0 800 800" fill="none" stroke="currentColor">
+								<circle cx="400" cy="400" r="392" />
+								<circle cx="400" cy="400" r="300" />
+								{Array.from({ length: 72 }, (_, i) => <path d={`M400 8V${i % 6 ? 26 : 100}`} transform={`rotate(${i * 5} 400 400)`} />)}
+								{wheel.map(([a, b]) => <path d={`M${dot(a)}L${dot(b)}`} stroke-width="2" />)}
+								{people.map((deg) => <circle cx={dot(deg)[0]} cy={dot(deg)[1]} r="15" fill="currentColor" stroke="none" />)}
+							</svg>
+						</div>
+						<div>
+							<h3 {...k("orion.f")}>{s("orion.f")}</h3>
+							<dl class="list">
+								{upTo(6).map((n) => (
+									<div><dt {...k(`orion.f${n}`)}>{s(`orion.f${n}`)}</dt><dd {...k(`orion.f${n}.p`)}>{s(`orion.f${n}.p`)}</dd></div>
+								))}
+							</dl>
+						</div>
+					</section>
+					<section>
+						<h3 {...k("orion.s")}>{s("orion.s")}</h3>
+						<ol class="three">
+							{upTo(3).map((n) => (
+								<li><h4 {...k(`orion.s${n}`)}>{s(`orion.s${n}`)}</h4><p {...k(`orion.s${n}.p`)}>{s(`orion.s${n}.p`)}</p></li>
+							))}
+						</ol>
+					</section>
+					<section class="split berry">
+						<h3 {...k("orion.e")}>{s("orion.e")}</h3>
+						<div>
+							<p {...k("orion.e.p")}>{s("orion.e.p")}</p>
+							<p {...k("orion.help")}>{s("orion.help")}</p>
+						</div>
+					</section>
+				</Fragment>
+			)}
+
+			{key === "linx" && (
+				<Fragment>
+					<section class="split play">
+						<div>
+							<h3 {...k("linx.g")}>{s("linx.g")}</h3>
+							<p {...k("linx.g.p")}>{s("linx.g.p")}</p>
+							<p class="say" role="status"></p>
+							<button class="word again" type="button" hidden {...k("linx.again")}>{s("linx.again")}</button>
+						</div>
+						<div class="board">
+							{wordGroups.map((group, i) => (
+								<button class="word" type="button" aria-pressed="false" data-group={group} {...k(`linx.w${i + 1}`)}>{s(`linx.w${i + 1}`)}</button>
+							))}
+						</div>
+					</section>
+					<section class="routine">
+						<h3 {...k("linx.f")}>{s("linx.f")}</h3>
+						<dl class="two">
+							{upTo(4).map((n) => (
+								<div><dt {...k(`linx.f${n}`)}>{s(`linx.f${n}`)}</dt><dd {...k(`linx.f${n}.p`)}>{s(`linx.f${n}.p`)}</dd></div>
+							))}
+						</dl>
+					</section>
+					<section class="split white">
+						<h3 {...k("linx.s")}>{s("linx.s")}</h3>
+						<dl class="list">
+							{upTo(3).map((n) => (
+								<div><dt {...k(`linx.s${n}`)}>{s(`linx.s${n}`)}</dt><dd {...k(`linx.s${n}.p`)}>{s(`linx.s${n}.p`)}</dd></div>
+							))}
+						</dl>
+					</section>
+					<section class="split orange">
+						<h3 {...k("linx.e")}>{s("linx.e")}</h3>
+						<p {...k("linx.e.p")}>{s("linx.e.p")}</p>
+					</section>
+				</Fragment>
+			)}
+
+			{key === "buks" && (
+				<Fragment>
+					<section class="shelf">
+						<h3 {...k("buks.f")}>{s("buks.f")}</h3>
+						<div class="books">
+							{books.map((b, i) => (
+								<article style={`background-color:${b.bg};color:${b.ink};--h:${b.h}%`}>
+									<h4 {...k(`buks.f${i + 1}`)}>{s(`buks.f${i + 1}`)}</h4>
+									<p {...k(`buks.f${i + 1}.p`)}>{s(`buks.f${i + 1}.p`)}</p>
+								</article>
+							))}
+						</div>
+					</section>
+					{/* La página cambia de papel como el lector de la app. Solo CSS. */}
+					<section class="reader">
+						<fieldset>
+							<legend {...k("buks.paper")}>{s("buks.paper")}</legend>
+							{["white", "sepia", "night"].map((paper) => (
+								<label><input type="radio" name="paper" value={paper} checked={paper === "sepia"} /><span {...k(`buks.${paper}`)}>{s(`buks.${paper}`)}</span></label>
+							))}
+						</fieldset>
+						<div class="page">
+							<h3 {...k("buks.s")}>{s("buks.s")}</h3>
+							{marks.map((m, i) => (
+								<p><mark style={`--m:${m}`} {...k(`buks.s${i + 1}`)}>{s(`buks.s${i + 1}`)}</mark> <span {...k(`buks.s${i + 1}.p`)}>{s(`buks.s${i + 1}.p`)}</span></p>
+							))}
+						</div>
+					</section>
+					<section class="split teal">
+						<h3 {...k("buks.e")}>{s("buks.e")}</h3>
+						<p {...k("buks.e.p")}>{s("buks.e.p")}</p>
+					</section>
+				</Fragment>
+			)}
+
+			{key === "gou" && (
+				<Fragment>
+					<section class="nets">
+						<h3 {...k("gou.f")}>{s("gou.f")}</h3>
+						<ul>
+							{lines.map((l, i) => (
+								<li style={`background:${l.bg};color:${l.ink}`}><b>{l.name}</b><span {...k(`gou.f${i + 1}.p`)}>{s(`gou.f${i + 1}.p`)}</span></li>
+							))}
+						</ul>
+					</section>
+					<section class="ride">
+						<div>
+							<h3 {...k("gou.s")}>{s("gou.s")}</h3>
+							<ol>
+								{upTo(4).map((n) => (
+									<li><h4 {...k(`gou.s${n}`)}>{s(`gou.s${n}`)}</h4><p {...k(`gou.s${n}.p`)}>{s(`gou.s${n}.p`)}</p></li>
+								))}
+							</ol>
+						</div>
+						<img src="/gou-route.webp" alt="" width="780" height="1744" loading="lazy" decoding="async" />
+					</section>
+				</Fragment>
+			)}
+
+			<footer class="end">
+				{key === "orion" && <p {...k("orion.legal")}>{s("orion.legal")}</p>}
+				{key === "gou" && (
+					<p>
+						<span {...k("gou.legal")}>{s("gou.legal")}</span>
+						<a href="https://openfreemap.org">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+					</p>
+				)}
+				<nav aria-label={name}>
+					<a href={`/privacidad/#${privacy}`} {...k("privacy")}>{s("privacy")}</a>
+					{key === "orion" && <a href="/terminos/" {...k("terms")}>{s("terms")}</a>}
+					<a href="mailto:info@kodewari.com" {...k("mail")}>{s("mail")}</a>
+				</nav>
+			</footer>
+		</div>
+	</dialog>
+))}
+
+<script>
+	// --- Abrir y cerrar ------------------------------------------------
+	const sheets = Array.from(document.querySelectorAll<HTMLDialogElement>(".sheet"));
+	const wanted = () => sheets.find((sheet) => `#${sheet.id}` === location.hash);
+
+	function sync() {
+		const next = wanted();
+		sheets.forEach((sheet) => sheet !== next && sheet.close());
+		if (!next || next.open) return;
+		// Detrás queda su app, también si se llega con un enlace directo.
+		document.getElementById(next.dataset.app!)!.scrollIntoView({ behavior: "instant" });
+		next.showModal();
+		next.scrollTop = 0;
+	}
+
+	document.addEventListener("click", (e) => {
+		const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#ver-"]');
+		if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+		e.preventDefault();
+		history.pushState({ sheet: true }, "", link.hash);
+		sync();
+	});
+
+	sheets.forEach((sheet) => {
+		// Tocar fuera del panel es tocar el propio dialog.
+		sheet.addEventListener("click", (e) => e.target === sheet && sheet.close());
+		// Con la X, Esc o fuera: la URL vuelve a donde estaba.
+		sheet.addEventListener("close", () => {
+			if (wanted() !== sheet) return;
+			if (history.state?.sheet) history.back();
+			else history.replaceState(null, "", `#${sheet.dataset.app}`);
+		});
+	});
+
+	addEventListener("popstate", sync);
+	addEventListener("hashchange", sync);
+	sync();
+
+	// --- El puzle de Linx ----------------------------------------------
+	const dict = JSON.parse(document.getElementById("i18n-data")!.textContent!);
+	const play = document.querySelector<HTMLElement>(".play")!;
+	const say = play.querySelector<HTMLElement>(".say")!;
+	const again = play.querySelector<HTMLButtonElement>(".again")!;
+	const words = Array.from(play.querySelectorAll<HTMLButtonElement>(".board .word"));
+
+	// Con data-i18n, el cambio de idioma también traduce el último mensaje.
+	function tell(key?: string) {
+		if (key) say.dataset.i18n = `x.linx.${key}`;
+		else delete say.dataset.i18n;
+		say.textContent = key ? dict[document.documentElement.lang][`x.linx.${key}`] : "";
+	}
+
+	words.forEach((word) => word.addEventListener("click", () => {
+		if (word.classList.contains("done")) return;
+		word.setAttribute("aria-pressed", String(word.getAttribute("aria-pressed") !== "true"));
+		const picked = words.filter((w) => w.getAttribute("aria-pressed") === "true");
+		tell();
+		if (picked.length < 4) return;
+
+		words.forEach((w) => w.setAttribute("aria-pressed", "false"));
+		const group = picked[0].dataset.group!;
+		const same = picked.filter((w) => w.dataset.group === group).length;
+		// Con 3 + 1 da igual cuál sea la primera: falla una.
+		if (same < 4) return tell(same === 2 ? "two" : "near");
+		picked.forEach((w) => {
+			w.classList.add("done");
+			w.setAttribute("aria-disabled", "true");
+		});
+		const won = words.every((w) => w.classList.contains("done"));
+		tell(won ? "won" : `done${group}`);
+		again.hidden = !won;
+	}));
+
+	again.addEventListener("click", () => {
+		words.forEach((w) => {
+			w.classList.remove("done");
+			w.removeAttribute("aria-disabled");
+		});
+		tell();
+		again.hidden = true;
+		words[0].focus();
+	});
+</script>
+
+<style>
+	/* --- La hoja ---------------------------------------------------------
+	   El dialog es la ventana entera y hace el scroll; el panel va dentro. Así
+	   el scroll no se escapa a la página y al cerrar baja todo junto. */
+	.sheet {
+		--ease: cubic-bezier(0.16, 1, 0.3, 1);
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: clamp(0.75rem, 5svh, 3rem) 0 0;
+		border: 0;
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+		background: none;
+		color: var(--type, var(--ink));
+		translate: 0 100%;
+		transition: translate 0.5s var(--ease), display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+	}
+
+	.sheet::backdrop {
+		background: rgb(16 16 18 / 0.6);
+		opacity: 0;
+		transition: opacity 0.5s var(--ease), display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+	}
+
+	.sheet[open] { translate: 0 0; }
+	.sheet[open]::backdrop { opacity: 1; }
+
+	@starting-style {
+		.sheet[open] { translate: 0 100%; }
+		.sheet[open]::backdrop { opacity: 0; }
+	}
+
+	.panel {
+		--gut: clamp(1.25rem, 5cqi, 4rem);
+		--pad: clamp(3.5rem, 8cqi, 6.5rem);
+		container-type: inline-size;
+		position: relative;
+		width: min(100%, 80rem);
+		min-height: 100%;
+		margin-inline: auto;
+		border-radius: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px) 0 0;
+		overflow: clip;
+		background: var(--field);
+	}
+
+	@media (min-width: 900px) {
+		.panel { width: min(100% - 4rem, 80rem); }
+	}
+
+	.sheet-duo { --field: #d5f24d; }
+	.sheet-orion { --field: #120a18; --type: #fff; }
+	.sheet-linx { --field: #fed45e; }
+	.sheet-buks { --field: #ececf0; }
+	.sheet-gou { --field: #1b4fd0; --type: #fff; }
+
+	/* La X acompaña al scroll sin ocupar sitio. */
+	.bar {
+		position: sticky;
+		top: 1rem;
+		z-index: 2;
+		display: flex;
+		justify-content: flex-end;
+		height: 0;
+		padding-right: 1rem;
+		pointer-events: none;
+	}
+
+	.close {
+		flex: none;
+		width: 48px;
+		height: 48px;
+		margin-top: 1rem;
+		padding: 0;
+		border: 0;
+		border-radius: 16px;
+		background: rgb(16 16 18 / 0.86);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+		color: #fff;
+		cursor: pointer;
+		pointer-events: auto;
+		transition: scale 0.25s var(--ease);
+	}
+
+	.close:active { scale: 0.92; }
+
+	.close svg {
+		display: block;
+		width: 24px;
+		margin: auto;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+
+	.sheet :is(a, button):focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 4px;
+		border-radius: 12px;
+	}
+
+	.close:focus-visible { outline-color: #fff; outline-offset: -6px; }
+
+	/* --- Texto ------------------------------------------------------------ */
+	h2, h3, h4, dt {
+		margin: 0;
+		font-family: "Bagel", "Arial Black", sans-serif;
+		font-weight: 400;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	h2 { font-size: clamp(2.6rem, 6cqi, 4.75rem); line-height: 0.98; }
+	h3 { font-size: clamp(2.2rem, 4.8cqi, 3.75rem); line-height: 1; }
+	h4, dt { font-size: clamp(1.4rem, 2.3cqi, 1.75rem); line-height: 1.1; }
+	p, dl, dd, ol, ul { margin: 0; padding: 0; text-wrap: pretty; }
+	ol, ul { list-style: none; }
+	:is(h3, p) + p { margin-top: 1.1rem; }
+	:is(dd, h4 + p) { margin-top: 0.5rem; }
+	:is(p, dd) { max-width: 54ch; }
+	img { display: block; height: auto; }
+
+	/* --- Cabecera --------------------------------------------------------- */
+	.top {
+		display: grid;
+		grid-template-columns: 1fr 52%;
+		align-items: center;
+		background: var(--field);
+	}
+
+	.copy { padding: 3rem 0 3rem var(--gut); }
+	.copy p { max-width: 42ch; }
+	.copy h2 + p { margin-top: 1.4rem; }
+	.art { width: 100%; }
+
+	/* --- Bloques ---------------------------------------------------------- */
+	section { padding: var(--pad) var(--gut); }
+
+	.split {
+		display: grid;
+		grid-template-columns: 1fr 1.3fr;
+		gap: 2rem clamp(2rem, 6cqi, 5rem);
+	}
+
+	.stay { align-self: start; position: sticky; top: 4rem; }
+	.three, .two { display: grid; gap: 2rem clamp(1.5rem, 4cqi, 3.5rem); margin-top: clamp(2rem, 5cqi, 4rem); }
+	.three { grid-template-columns: repeat(3, 1fr); }
+	.two { grid-template-columns: repeat(2, 1fr); }
+	.list { display: grid; gap: 2.25rem; }
+	h3 + .list { margin-top: clamp(2rem, 5cqi, 3.5rem); }
+
+	.white { background: #fff; }
+	.orange { background: #fd9b48; }
+	.teal { background: #0d7c78; color: #fff; }
+	.berry { background: #b62c5c; }
+
+	.end {
+		padding: 1.5rem var(--gut) calc(1.5rem + env(safe-area-inset-bottom));
+		background: var(--ink);
+		color: #fff;
+		font-size: 1rem;
+	}
+
+	.end p { max-width: 75ch; margin-bottom: 0.75rem; }
+	.end a { color: inherit; text-underline-offset: 0.25em; }
+	.end nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+	.end nav a { padding: 0.65rem 0; font-weight: 700; }
+
+	/* --- Wüllet: la cuenta y el tique ------------------------------------- */
+	.ledger > div { padding: 1.5rem 0; border-bottom: 3px dotted var(--ink); }
+	.ledger > div:first-child { padding-top: 0; }
+	.ledger > div:last-child { padding-bottom: 0; border: 0; }
+	.pair { background: var(--ink); color: #fff; }
+	.pair h3 { max-width: 15ch; color: var(--field); }
+	.coins { align-items: center; overflow: clip; }
+
+	.ticket {
+		width: 100%;
+		padding: 1.5rem clamp(1rem, 2.6cqi, 2rem) 2.5rem;
+		border-spacing: 0;
+		background: #fff;
+		rotate: -2deg;
+		font-size: 1rem;
+		line-height: 1.25;
+		/* Borde de papel cortado, abajo en zigzag. */
+		mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+	}
+
+	.ticket :is(th, td) { padding: 0.65rem 0 0.65rem 0.75rem; border-bottom: 2px dashed rgb(16 16 18 / 0.25); text-align: right; }
+	.ticket :is(th, td):first-child { padding-left: 0; text-align: left; font-weight: 500; }
+	.ticket td:last-child { font-weight: 700; }
+	.ticket tr:last-child > * { border-color: transparent; }
+
+	/* --- Orion: la rueda gira con el scroll ------------------------------- */
+	.sky {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		gap: clamp(2rem, 6cqi, 5rem);
+		overflow: clip;
+		background: #f7d37b;
+		color: #120a18;
+	}
+
+	.wheel { position: sticky; top: 12svh; align-self: start; }
+	.wheel svg { display: block; width: min(56cqi, 80svh); max-width: none; margin-left: calc(-1 * var(--gut) - 14cqi); }
+	.sheet-orion .three h4 { color: #f7d37b; }
+
+	/* --- Linx: las palabras son fichas, con canto, que se hunden ---------- */
+	.play { grid-template-columns: 1fr 1.25fr; align-items: center; background: #1d7a57; color: #fff; }
+	.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 1.2cqi, 1rem); }
+
+	.word {
+		padding: clamp(1.4rem, 3cqi, 2.4rem) 0.25rem;
+		border: 0;
+		border-radius: 16px;
+		background: #fffefa;
+		box-shadow: 0 8px 0 #c9d8c9;
+		color: var(--ink);
+		font: 700 clamp(1.15rem, 1.9cqi, 1.5rem)/1.2 "Familjen", "Helvetica Neue", Arial, sans-serif;
+		cursor: pointer;
+		transition: translate 0.12s, box-shadow 0.12s;
+	}
+
+	.word:active, .word[aria-pressed="true"], .word.done { translate: 0 6px; box-shadow: 0 2px 0 #c9d8c9; }
+	.word[aria-pressed="true"] { background: #ffd25e; box-shadow: 0 2px 0 #c08a1b; }
+	.word.done { cursor: default; }
+	.word.done[data-group="0"] { background: #7fd8aa; box-shadow: 0 2px 0 #4ea37a; }
+	.word.done[data-group="1"] { background: #d3bdf3; box-shadow: 0 2px 0 #9b83c0; }
+	.word.again { margin-top: 0.75rem; padding: 0.9rem 1.5rem; background: #ffd25e; box-shadow: 0 6px 0 #c08a1b; }
+	.word[hidden] { display: none; }
+	.say { min-height: 3em; color: #ffd25e; font-weight: 700; }
+
+	/* --- Büks: los libros en la balda, y el papel del lector -------------- */
+	.shelf { padding-inline: 0; padding-bottom: 0; background: #ffb79c; }
+	.shelf h3 { padding-inline: var(--gut); }
+
+	.books {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		align-items: end;
+		gap: clamp(0.5rem, 1cqi, 0.875rem);
+		height: 27rem;
+		margin-top: clamp(2rem, 4cqi, 3.5rem);
+		padding-inline: var(--gut);
+		border-bottom: 26px solid #2b2b2d;
+	}
+
+	.books article {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.25rem;
+		min-width: 0;
+		height: var(--h);
+		padding: 1.75rem 1.1rem 1.5rem 2rem;
+		border-radius: 3px 8px 0 0;
+		/* La luz del lomo, a la izquierda. */
+		background-image: linear-gradient(90deg, #0003, #fff3 0.6rem, #0002 1rem, #0000 1.3rem);
+	}
+
+	.books p { font-size: 1.0625rem; line-height: 1.4; }
+
+	.reader {
+		--paper: #efdfc0;
+		--text: #3a2c1a;
+		background: var(--paper);
+		color: var(--text);
+		transition: background 0.35s, color 0.35s;
+	}
+
+	.reader:has([value="white"]:checked) { --paper: #fff; --text: #101012; }
+	.reader:has([value="night"]:checked) { --paper: #17171a; --text: #dcd8d0; }
+	.reader fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin: 0 0 3rem; padding: 0; border: 0; }
+	.reader legend { float: left; margin-right: 0.5rem; padding: 0; }
+	.reader label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 700; cursor: pointer; }
+	.reader input { appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid currentColor; border-radius: 50%; color: inherit; cursor: pointer; }
+	.reader input:checked { background: radial-gradient(currentColor 45%, #0000 50%); }
+	.reader input:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+	.page { max-width: 46rem; margin-inline: auto; }
+	.page p { max-width: none; margin-top: 1.5rem; font-size: clamp(1.25rem, 2cqi, 1.5rem); line-height: 1.5; }
+	.page mark { padding: 0.02em 0.15em; background: var(--m); color: #101012; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+	/* --- Goü: las líneas de la red y un trayecto con sus paradas ---------- */
+	.nets { padding-inline: 0; padding-bottom: 0; background: #f5f5f2; color: var(--ink); }
+	.nets h3 { padding-inline: var(--gut); }
+	.nets ul { margin-top: clamp(2rem, 4cqi, 3rem); }
+	.nets li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding: 0.8rem var(--gut); }
+	.nets b { font: 400 clamp(1.6rem, 3cqi, 2.25rem)/1.2 "Bagel", "Arial Black", sans-serif; }
+
+	.ride {
+		display: grid;
+		grid-template-columns: 1fr min(30cqi, 20rem);
+		align-items: center;
+		gap: clamp(2rem, 7cqi, 6rem);
+		background: #f5f5f2;
+		color: var(--ink);
+	}
+
+	.ride img { width: 100%; border: 10px solid #0b0b0c; border-radius: 48px; }
+	.ride ol { margin-top: clamp(2rem, 4cqi, 3rem); }
+	.ride li { position: relative; padding: 0 0 2.25rem 3.25rem; }
+	.ride li:last-child { padding-bottom: 0; }
+	.ride li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 0.9rem; bottom: -0.9rem; width: 10px; background: #9b4a97; }
+	.ride li::after { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border: 7px solid var(--ink); border-radius: 50%; background: #fff; }
+
+	/* --- Estrecho: una columna -------------------------------------------- */
+	@container (max-width: 820px) {
+		.top, .split, .three, .sky, .ride { grid-template-columns: minmax(0, 1fr); }
+		.copy { padding: 4.75rem var(--gut) 1rem; }
+		.stay { position: static; }
+		.wheel { position: static; height: 34cqi; }
+		.wheel svg { width: 110cqi; margin: -76cqi 0 0 calc(-1 * var(--gut) - 5cqi); }
+		.say { min-height: 1.5em; }
+		.books { grid-template-columns: repeat(2, 1fr); align-items: stretch; height: auto; }
+		.books article { height: auto; min-height: 17rem; }
+		.ride img { width: min(100%, 18rem); margin-inline: auto; }
+	}
+
+	@container (max-width: 560px) {
+		.two { grid-template-columns: 1fr; }
+		.board { grid-template-columns: repeat(2, 1fr); }
+		/* En el móvil, los libros van tumbados en una pila. */
+		.books { grid-template-columns: 1fr; gap: 0; }
+		.books article { min-height: 0; gap: 0.6rem; padding-block: 1.4rem; border-radius: 6px; }
+		.books article:nth-child(even) { margin-inline: 0.75rem -0.4rem; }
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.close:hover { scale: 1.06; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.sky { view-timeline: --sky; }
+			.wheel svg { animation: turn linear both; animation-timeline: --sky; }
+		}
+	}
+
+	@keyframes turn {
+		from { rotate: -60deg; }
+		to { rotate: 120deg; }
+	}
+
+	/* Sin viaje: la hoja aparece y se va fundida. */
+	@media (prefers-reduced-motion: reduce) {
+		.sheet { translate: none; opacity: 0; transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+		.sheet[open] { translate: none; opacity: 1; }
+		.word, .close, .reader { transition: none; }
+
+		@starting-style {
+			.sheet[open] { translate: none; opacity: 0; }
+		}
+	}
+</style>

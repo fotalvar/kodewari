@@ -1,0 +1,259 @@
+---
+import Legal from "../layouts/Legal.astro";
+
+// Política de privacidad única de Kodewari: la web y todas las apps.
+// Las direcciones antiguas (una por app) redirigen aquí desde public/_redirects.
+// Al cambiar lo que una app hace con los datos, actualiza su apartado y la fecha.
+const title = "Política de privacidad — Kodewari";
+const description =
+	"Qué datos usan Wüllet, Orion, Linx, Büks, Goü y la web de Kodewari, dónde se guardan y cómo puedes borrarlos.";
+const updated = "29 de diciembre de 2026";
+const mail = "info@kodewari.com";
+
+const apps = [
+	{ id: "wullet", name: "Wüllet" },
+	{ id: "orion", name: "Orion" },
+	{ id: "linx", name: "Linx" },
+	{ id: "buks", name: "Büks" },
+	{ id: "gou", name: "Goü" },
+	{ id: "web", name: "Esta web" },
+];
+---
+
+<Legal
+	{title}
+	{description}
+	path="/privacidad/"
+	heading="Privacidad"
+	lede="Una sola política para todas las apps de Kodewari y para esta web."
+	{updated}
+>
+	<h2>Lo principal</h2>
+	<ul>
+		<li>Lo que escribes en las apps se guarda en tu móvil. Solo sale de él en los casos que se explican en el apartado de cada app.</li>
+		<li>No vendemos tus datos.</li>
+		<li>Wüllet, Orion y Linx muestran anuncios de Google AdMob. Büks y Goü no llevan anuncios.</li>
+	</ul>
+
+	<nav aria-label="Apartados por app">
+		{apps.map((app) => <a href={`#${app.id}`}>{app.name}</a>)}
+	</nav>
+
+	<h2>Quién es el responsable</h2>
+	<p>
+		Kodewari, con sede en Barcelona (España), es el responsable del tratamiento de los datos en
+		todas sus apps y en esta web. Para cualquier duda, escribe a <a href={`mailto:${mail}`}>{mail}</a>.
+	</p>
+
+	<h2>Lo que vale para todas las apps</h2>
+	<h3>Copias de seguridad del móvil</h3>
+	<p>
+		Si tienes activada la copia de seguridad de tu dispositivo, por ejemplo en iCloud, puede
+		incluir los datos de las apps. Esa copia es tuya: nosotros no tenemos acceso a ella.
+	</p>
+	<h3>Avisos</h3>
+	<p>Los avisos y recordatorios los programa tu propio móvil. No pasan por ningún servidor nuestro.</p>
+	<h3>App Store</h3>
+	<p>
+		Las apps se descargan de la App Store. Apple trata los datos de tu cuenta y de la descarga
+		según su <a href="https://www.apple.com/es/legal/privacy/">política de privacidad</a>. Nosotros no
+		recibimos tu Apple ID ni tus datos de pago.
+	</p>
+	<h3>Seguridad</h3>
+	<p>Lo que las apps envían por internet viaja cifrado (HTTPS/TLS).</p>
+	<h3>Si nos escribes</h3>
+	<p>Usamos tu correo y lo que nos cuentes solo para responderte.</p>
+	<h3>Anuncios</h3>
+	<p>
+		Los anuncios de Wüllet, Orion y Linx los sirve Google AdMob, que puede tratar identificadores
+		del dispositivo, la dirección IP, datos técnicos y tu interacción con los anuncios. En la Unión
+		Europea te pedimos el consentimiento antes de mostrar anuncios personalizados. En iPhone, el
+		identificador de publicidad solo se puede usar si lo autorizas cuando iOS te lo pregunta. No
+		enviamos a AdMob lo que escribes en las apps. Más información:
+		<a href="https://policies.google.com/technologies/ads">cómo usa Google los datos de publicidad</a>.
+	</p>
+
+	<h2 id="wullet">Wüllet</h2>
+	<p>
+		Los gastos, ingresos, ahorros y categorías que apuntas se guardan en tu móvil. Wüllet no se
+		conecta a tu banco ni accede a datos de pago reales.
+	</p>
+	<ul>
+		<li>
+			<strong>Copia en Google Drive (opcional).</strong> Si conectas tu cuenta de Google, la app
+			recibe tu nombre y tu correo para identificarte, y guarda la copia en la carpeta privada de
+			la app en tu propio Drive. Nosotros no tenemos acceso a ella.
+		</li>
+		<li>
+			<strong>Sincronización en pareja (opcional).</strong> Si vinculas tu móvil con el de otra
+			persona mediante un código, los datos que elijas compartir se guardan en Google Firebase
+			para mantener los dos móviles al día (<a href="https://firebase.google.com/support/privacy">privacidad de Firebase</a>).
+		</li>
+		<li>
+			<strong>PIN y biometría.</strong> Se comprueban en tu móvil y nunca se envían.
+		</li>
+		<li>
+			<strong>Anuncios.</strong> Son vídeos con recompensa, y solo se muestran si eliges ver uno
+			para ganar monedas.
+		</li>
+	</ul>
+	<p>
+		<strong>Cómo borrar tus datos.</strong> Los del móvil se borran al desinstalar la app. La copia
+		de Drive se borra desde la app o desde los ajustes de tu cuenta de Google. Para borrar los
+		datos de la sincronización, escríbenos a <a href={`mailto:${mail}`}>{mail}</a>.
+	</p>
+
+	<h2 id="orion">Orion</h2>
+	<p>
+		Los datos de nacimiento (nombre, fecha, hora y lugar) que introduces, tuyos o de otras
+		personas, se guardan en tu móvil. Orion no tiene cuentas. Las cartas se calculan en el
+		dispositivo, y las ciudades se buscan en una lista incluida en la app, con datos de
+		<a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+	</p>
+	<ul>
+		<li>
+			<strong>Interpretaciones con inteligencia artificial.</strong> Cuando pides una, se envían
+			las posiciones ya calculadas (planetas, casas y aspectos), el nombre o apodo que hayas
+			escrito y, en los informes de compatibilidad, el texto con el que describes la relación. No
+			se envían la fecha, la hora ni el lugar de nacimiento. Puedes usar un apodo, y es mejor que
+			no incluyas datos sensibles en ese texto.
+		</li>
+		<li>
+			<strong>Quién las genera.</strong> La petición pasa por un servidor nuestro en Cloudflare y
+			llega a Groq, Inc. (Estados Unidos), que escribe el texto como encargado del tratamiento.
+			Según su documentación, Groq no entrena modelos con ese contenido y, por defecto, solo lo
+			conserva de forma temporal para investigar fallos o abusos
+			(<a href="https://console.groq.com/docs/your-data">cómo trata Groq los datos</a>). Nosotros no
+			guardamos ni las peticiones ni los textos.
+		</li>
+		<li>
+			<strong>Límite de uso.</strong> Para evitar abusos, el servidor cuenta las peticiones con un
+			código derivado de tu dirección IP, sin guardar la IP. Los contadores de días anteriores se
+			borran con el primer uso del día.
+		</li>
+		<li>
+			<strong>Textos que reportas.</strong> Si reportas un texto ofensivo, lo guardamos 90 días como
+			máximo para revisarlo. Puede incluir el nombre usado en la lectura.
+		</li>
+		<li>
+			<strong>Anuncios.</strong> Incluyen vídeos con recompensa que puedes ver para ganar estrellas.
+		</li>
+	</ul>
+	<p>
+		<strong>Cómo borrar tus datos.</strong> Borra a cada persona desde la app, o desinstálala para
+		borrarlo todo.
+	</p>
+
+	<h2 id="linx">Linx</h2>
+	<p>
+		Tu nombre (opcional), el cuaderno, el progreso y los ajustes se guardan en tu móvil. Linx no
+		tiene cuentas ni servidores propios.
+	</p>
+	<ul>
+		<li><strong>Copia en iCloud.</strong> El progreso puede guardarse en tu iCloud. Nosotros no tenemos acceso.</li>
+		<li>
+			<strong>Anuncios.</strong> Hay vídeos con recompensa, que solo salen si los pides, y anuncios
+			entre niveles en las partidas extra. Puedes cambiar tu decisión sobre ellos en «Yo →
+			Privacidad de los anuncios».
+		</li>
+	</ul>
+	<p>
+		<strong>Cómo borrar tus datos.</strong> En «Yo → Borrar todos mis datos» se borran del móvil y de
+		iCloud.
+	</p>
+
+	<h2 id="buks">Büks</h2>
+	<p>
+		Los libros, los subrayados, las notas y tu avance se guardan en tu móvil. Büks no tiene cuentas
+		ni servidores propios. Internet solo se usa para estos extras:
+	</p>
+	<ul>
+		<li>
+			<strong>Ficha y portada de un libro.</strong> Se buscan en
+			<a href="https://openlibrary.org">Open Library</a>, que recibe los datos de la búsqueda, como el
+			título o el autor.
+		</li>
+		<li><strong>Definiciones.</strong> Al pulsar «Definir» se envía esa palabra al Wikcionario.</li>
+		<li><strong>Traducir y compartir.</strong> El texto que elijas pasa a la app o al servicio de traducción o de envío que uses.</li>
+		<li><strong>Kobo.</strong> Los libros y la lectura se sincronizan directamente entre tu móvil y tu lector, por tu red Wi-Fi.</li>
+	</ul>
+	<p><strong>Cómo borrar tus datos.</strong> Borra los libros desde la app, o desinstálala para borrarlo todo.</p>
+
+	<h2 id="gou">Goü</h2>
+	<p>
+		Tu casa, tu trabajo, tu horario, tus favoritos y tus sitios se guardan en tu móvil.
+	</p>
+	<ul>
+		<li>
+			<strong>Ubicación.</strong> Si das permiso, sirve para mostrarte en el mapa, encontrar paradas
+			cercanas, calcular rutas y avisarte de dónde bajar. No guardamos un historial de tus
+			movimientos.
+		</li>
+		<li>
+			<strong>Mapas, búsquedas y rutas.</strong> Para responder, algunos servicios externos reciben
+			lo que buscas, la zona del mapa o el origen y el destino, además de tu dirección IP:
+			OpenFreeMap, el Institut Cartogràfic i Geològic de Catalunya, Photon (Komoot), Nominatim
+			(OpenStreetMap) y los operadores de transporte. Si añades tu propia clave de Google Places,
+			también Google.
+		</li>
+		<li>
+			<strong>Contactos.</strong> Si das permiso, la app lee los nombres y las direcciones postales
+			de tu agenda para que puedas buscar cómo llegar a casa de alguien. La agenda no se sube.
+			Cuando eliges un contacto, su dirección se envía al buscador de direcciones para situarla en
+			el mapa. Puedes desactivarlo en Ajustes.
+		</li>
+		<li>
+			<strong>Copia de seguridad (opcional).</strong> Si inicias sesión, se guardan en Supabase tu
+			correo y lo que tienes en la app: casa, trabajo, horario, favoritos, sitios, ajustes y
+			búsquedas recientes, que pueden incluir la dirección de un contacto. Tu posición GPS no se
+			incluye.
+		</li>
+	</ul>
+	<p>
+		<strong>Cómo borrar tus datos.</strong> Los del móvil se borran al desinstalar la app. Para borrar
+		la copia, escríbenos a <a href={`mailto:${mail}`}>{mail}</a>.
+	</p>
+
+	<h2 id="web">Esta web</h2>
+	<p>
+		La web no tiene cuentas ni formularios. Tu navegador guarda el idioma que eliges en la portada.
+		La portada carga Google AdSense, que puede usar cookies o identificadores para mostrar y medir
+		anuncios. El alojamiento es de Cloudflare, que trata datos técnicos de conexión para servir
+		y proteger la web.
+	</p>
+
+	<h2>Por qué podemos tratar estos datos</h2>
+	<p>
+		Tratamos los datos necesarios para darte la función que pides. Para los anuncios
+		personalizados, la ubicación y los contactos nos basamos en tu consentimiento. Puedes retirarlo
+		cuando quieras: los permisos, en los ajustes del iPhone; el rastreo publicitario, en Ajustes →
+		Privacidad y seguridad → Rastreo. Para prevenir abusos y proteger los servicios, en nuestro interés
+		legítimo.
+	</p>
+	<p>
+		Algunos proveedores, como Google, Groq y Cloudflare, pueden tratar datos fuera del Espacio
+		Económico Europeo, sobre todo en Estados Unidos.
+	</p>
+
+	<h2>Cuánto tiempo los guardamos</h2>
+	<ul>
+		<li>Lo que está en tu móvil, hasta que lo borres tú.</li>
+		<li>La sincronización de Wüllet y la copia de Goü, hasta que nos pidas borrarlas.</li>
+		<li>Los textos que reportas en Orion, 90 días como máximo.</li>
+		<li>Los correos que nos envías, el tiempo necesario para atenderlos.</li>
+	</ul>
+
+	<h2>Tus derechos</h2>
+	<p>
+		Puedes pedir el acceso, la rectificación, la supresión o la portabilidad de tus datos, y
+		oponerte a su tratamiento o limitarlo, escribiendo a <a href={`mailto:${mail}`}>{mail}</a>. Lo que
+		solo está en tu móvil no lo tenemos nosotros: lo controlas y lo borras tú. También puedes
+		reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.
+	</p>
+
+	<h2>Menores</h2>
+	<p>Las apps no están dirigidas a menores de 14 años y no recogemos sus datos a sabiendas.</p>
+
+	<h2>Cambios</h2>
+	<p>Si esta política cambia, actualizaremos la fecha del principio de la página.</p>
+</Legal>

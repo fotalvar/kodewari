@@ -5,13 +5,13 @@
 const site = "https://www.kodewari.com/buks/";
 const title = "Büks · Tu estantería, en el móvil — Lector de EPUB y PDF";
 const description =
-	"Lee tus EPUB y PDF en Android, ordénalos en una estantería y sigue donde lo dejaste, también en tu Kobo. Sin cuenta: tus libros se quedan en tu móvil.";
+	"Lee tus EPUB y PDF en el iPhone, ordénalos en una estantería y sigue donde lo dejaste, también en tu Kobo. Sin cuenta: tus libros se quedan en tu móvil.";
 
 // Cada función es un libro de la balda.
 const features = [
-	{ title: "Tus libros, a la vista", body: "Añade tus EPUB y PDF y pasa el dedo por los lomos. Agrúpalos en colecciones y busca por título, autor o género.", bg: "#5b2a86", ink: "#fff", h: 96 },
-	{ title: "La página, a tu gusto", body: "Papel blanco, sepia o noche. En los EPUB también eliges la letra, el tamaño y los márgenes.", bg: "#f4b81c", ink: "#141414", h: 88 },
-	{ title: "Lo que quieres recordar", body: "Subraya en cuatro colores, añade notas y encuentra todas tus citas en un mismo sitio.", bg: "#0d7c78", ink: "#fff", h: 100 },
+	{ title: "Pasa el dedo por los lomos", body: "Añade tus EPUB y PDF, agrúpalos en colecciones y búscalos por título, autor o género.", bg: "#5b2a86", ink: "#fff", h: 96 },
+	{ title: "Ajusta la página", body: "Papel blanco, sepia o noche. En los EPUB también eliges la letra, el tamaño y los márgenes.", bg: "#f4b81c", ink: "#141414", h: 88 },
+	{ title: "Subrayados y notas", body: "Subraya en cuatro colores, añade notas y encuentra todas tus citas en un mismo sitio.", bg: "#0d7c78", ink: "#fff", h: 100 },
 	{ title: "Escucha el libro", body: "Büks lo lee en voz alta con las voces de tu móvil, a la velocidad que prefieras.", bg: "#f0531c", ink: "#141414", h: 91 },
 ];
 const marks = ["#ffd84d", "#ff9ec4", "#b9e23c"];
@@ -19,7 +19,7 @@ const marks = ["#ffd84d", "#ff9ec4", "#b9e23c"];
 const reasons = [
 	{ title: "Se entiende con tu Kobo", body: "Envía libros por Wi-Fi y sigue en el Kobo donde lo dejaste en el móvil, o al revés. Funciona con lectores con software 4.x, como el Clara HD, instalando en ellos una pequeña app." },
 	{ title: "Tu año en libros", body: "Mira cuánto lees cada semana, tu racha de días y un resumen de lo que has leído en el año." },
-	{ title: "Abre lo que te llega", body: "Usa «Abrir con» o «Compartir» desde otra app y el libro llega directo a Büks." },
+	{ title: "Abre lo que te llega", body: "Usa «Compartir» desde otra app y el libro llega directo a Büks." },
 ];
 ---
 
@@ -54,7 +54,7 @@ const reasons = [
 				"@type": "MobileApplication",
 				name: "Büks",
 				applicationCategory: "BooksApplication",
-				operatingSystem: "Android",
+				operatingSystem: "iOS",
 				inLanguage: "es",
 				description,
 				url: site,
@@ -72,10 +72,10 @@ const reasons = [
 				<div class="hero-copy">
 					<h1>Tu estantería, en el móvil</h1>
 					<p>
-						Büks ordena tus libros EPUB y PDF, recuerda por dónde vas y te deja leer, subrayar y
-						escuchar a tu manera.
+						Ordena tus EPUB y PDF en una estantería y sigue leyendo por donde ibas. También puedes
+						subrayar, o pedirle a Büks que te lea en voz alta.
 					</p>
-					<p class="note"><strong>Próximamente en Google Play.</strong> Para Android, sin cuenta, en castellano.</p>
+					<p class="note"><strong>Próximamente en la App Store.</strong> Para iPhone, sin cuenta, en castellano.</p>
 				</div>
 				<img
 					class="hero-art"
@@ -88,7 +88,7 @@ const reasons = [
 			</section>
 
 			<section class="shelf">
-				<h2>Todo para leer a gusto</h2>
+				<h2>Para leer a gusto</h2>
 				<div class="books">
 					{features.map((f) => (
 						<article style={`background-color:${f.bg};color:${f.ink};--h:${f.h}%`}>
@@ -119,17 +119,18 @@ const reasons = [
 				<h2>Tus libros son tuyos</h2>
 				<div>
 					<p>
-						Sin cuenta ni servidor: los archivos, los subrayados y tu avance se guardan en tu
-						móvil. Internet solo hace falta para extras como buscar la ficha de un libro o una
-						definición.
+						Büks no tiene cuentas ni servidor. Los archivos, los subrayados y tu avance se guardan
+						en tu móvil, e internet solo hace falta para extras como buscar la ficha de un libro o
+						una definición.
 					</p>
-					<p><strong>Próximamente en Google Play</strong></p>
+					<p><strong>Próximamente en la App Store</strong></p>
 				</div>
 			</section>
 		</main>
 
 		<footer class="footer">
 			<span>© {new Date().getFullYear()} Kodewari · Büks</span>
+			<a href="/privacidad/#buks">Privacidad</a>
 			<a href="/">Kodewari</a>
 		</footer>
 	</body>

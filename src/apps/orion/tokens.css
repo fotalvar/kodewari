@@ -145,7 +145,7 @@
   --z-toast: 300;
   --z-statusbar: 400;
 
-  /* Zona segura Android (notch / gesture bar). */
+  /* Zona segura (notch e indicador de inicio). */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 

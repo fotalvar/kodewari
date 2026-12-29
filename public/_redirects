@@ -1,0 +1,26 @@
+# Políticas antiguas, una por app. La de Wüllet está enlazada desde la propia app: no quitar.
+/duo/privacy-policy.html /privacidad/#wullet 301
+/duo/privacy-policy /privacidad/#wullet 301
+/orion/privacidad /privacidad/#orion 301
+/orion/privacidad/ /privacidad/#orion 301
+
+# Landings antiguas, una por app: ahora son hojas de la portada. Las lecturas
+# compartidas desde Orion llevan escrito kodewari.com/orion: no quitar.
+/duo /#ver-duo 301
+/duo/ /#ver-duo 301
+/duo/ca /#ver-duo 301
+/duo/ca/ /#ver-duo 301
+/duo/en /#ver-duo 301
+/duo/en/ /#ver-duo 301
+/orion /#ver-orion 301
+/orion/ /#ver-orion 301
+/orion/contacto /#ver-orion 301
+/orion/contacto/ /#ver-orion 301
+/orion/terminos /terminos/ 301
+/orion/terminos/ /terminos/ 301
+/linx /#ver-linx 301
+/linx/ /#ver-linx 301
+/buks /#ver-buks 301
+/buks/ /#ver-buks 301
+/gou /#ver-gou 301
+/gou/ /#ver-gou 301

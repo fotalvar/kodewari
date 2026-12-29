@@ -34,16 +34,6 @@ a.m-btn:active { transform: scale(0.97); }
 .m-btn--soon { color: var(--c-text-muted); border: 1px dashed var(--c-glass-line); }
 .m-btn-primary { background: var(--c-accent); color: #fff; box-shadow: var(--shadow-md); }
 .m-btn-primary:hover { background: #DB4A7E; }
-.m-btn-ghost {
-  background: var(--c-glass); color: var(--c-text); border: 1px solid var(--c-glass-line);
-  backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass));
-}
-/* Pill: variante de store, borde completo y fondo sutil */
-.m-btn-pill {
-  border-radius: 999px; padding-left: var(--sp-5); padding-right: var(--sp-5);
-  background: transparent; color: var(--c-text); border: 1px solid var(--c-glass-line);
-}
-.m-btn-pill:hover { background: var(--c-glass); border-color: var(--c-text-faint); }
 
 /* --- Landing --- */
 .o-hero, .o-features, .o-steps, .o-end { --gut: clamp(1.25rem, 4.5vw, 5rem); padding-inline: var(--gut); }

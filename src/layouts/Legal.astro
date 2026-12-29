@@ -1,0 +1,103 @@
+---
+// Páginas legales: privacidad y términos.
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	heading: string;
+	lede: string;
+	updated: string;
+}
+const { title, description, path, heading, lede, updated } = Astro.props;
+const url = `https://www.kodewari.com${path}`;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#57b4bc" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={url} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href="/fonts/bagel-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/familjen-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Kodewari" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={url} />
+		<meta property="og:image" content="https://www.kodewari.com/og.jpg" />
+		<meta property="og:locale" content="es_ES" />
+	</head>
+	<body>
+		<header>
+			<a href="/">← Kodewari</a>
+			<h1>{heading}</h1>
+			<p>{lede}</p>
+			<p>Última actualización: {updated}</p>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer>
+			<span>&copy; {new Date().getFullYear()} Kodewari</span>
+			<a href="/">Volver a la portada</a>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	@font-face {
+		font-family: "Bagel";
+		src: url("/fonts/bagel-latin.woff2") format("woff2");
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Familjen";
+		src: url("/fonts/familjen-latin.woff2") format("woff2");
+		font-weight: 400 700;
+		font-display: swap;
+	}
+
+	* { box-sizing: border-box; }
+
+	html { -webkit-text-size-adjust: 100%; }
+
+	body {
+		--ink: #101012;
+		--gut: max(clamp(1.25rem, 3.4vw, 3.5rem), calc(50vw - 22rem));
+		margin: 0;
+		background: #fff;
+		color: var(--ink);
+		font: 400 1.125rem/1.6 "Familjen", "Helvetica Neue", Arial, sans-serif;
+	}
+
+	header { background: #57b4bc; padding: 1.25rem var(--gut) 2.5rem; font-weight: 500; }
+	header p { margin: 0.5rem 0 0; }
+
+	h1, h2 { font-family: "Bagel", "Arial Black", sans-serif; font-weight: 400; line-height: 1; letter-spacing: -0.015em; }
+	h1 { margin: 2.5rem 0 1rem; font-size: clamp(3rem, 11vw, 6rem); }
+	h2 { margin: 3.25rem 0 1rem; font-size: 2rem; scroll-margin-top: 1.5rem; }
+	h3 { margin: 1.5rem 0 0.25rem; font-size: 1.125rem; }
+
+	main { padding: 0 var(--gut) 4rem; overflow-wrap: break-word; }
+	p { margin: 0 0 1rem; text-wrap: pretty; }
+	ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+	li { margin-bottom: 0.6rem; }
+
+	a { color: inherit; text-underline-offset: 0.2em; }
+	a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+	header a, footer a { display: inline-block; padding: 0.6rem 0; font-weight: 700; }
+
+	nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+	nav a { padding: 0.55rem 1.1rem; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+	nav a:focus-visible { outline-color: var(--ink); border-radius: 14px; }
+
+	footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 1.25rem var(--gut); background: var(--ink); color: #fff; }
+</style>

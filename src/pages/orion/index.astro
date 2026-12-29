@@ -2,18 +2,18 @@
 import Marketing from '../../apps/orion/Marketing.astro';
 import MHeader from '../../apps/orion/MHeader.astro';
 import MFooter from '../../apps/orion/MFooter.astro';
-import AndroidButton from '../../apps/orion/AndroidButton.astro';
+import StoreButton from '../../apps/orion/StoreButton.astro';
 import '../../apps/orion/marketing.css';
 
 
 const features = [
   {
     title: 'Análisis de grupo',
-    body: 'Hasta 10 personas en un mismo mapa: quién fluye con quién, quién choca y el ranking de compatibilidad de cada pareja.',
+    body: 'Pon hasta 10 personas en un mismo mapa y mira quién encaja, quién choca y el ranking de compatibilidad de cada pareja.',
   },
   {
     title: 'Sinastría',
-    body: 'Compara dos cartas y descubre si es conexión fluida o chispa con fricción, como pareja, amistad o en el trabajo.',
+    body: 'Compara dos cartas y mira si os entendéis o saltan chispas, ya sea como pareja, como amigos o en el trabajo.',
   },
   {
     title: 'Carta natal',
@@ -29,7 +29,7 @@ const features = [
   },
   {
     title: 'Tus datos, en tu móvil',
-    body: 'Sin cuentas. Las cartas se calculan en el dispositivo y los datos de nacimiento no salen de él.',
+    body: 'Sin cuentas. Las cartas se calculan en el dispositivo y no guardamos los datos de nacimiento en ningún servidor.',
   },
 ];
 
@@ -49,14 +49,14 @@ const dot = (deg: number) => {
 ---
 <Marketing
   title="Orion — Oráculo en grupo: cartas astrales, sinastría y tarot entre amigos"
-  description="Guarda las cartas astrales de tu gente y descubre la química de tu grupo: sinastría, mapa de compatibilidad, tarot y horóscopo. Gratis, sin registro y calculado en tu móvil."
+  description="Guarda las cartas astrales de tu gente y descubre la química de tu grupo: sinastría, mapa de compatibilidad, tarot y horóscopo. Gratis, sin registro y con las cartas calculadas en tu móvil."
   path="/"
 >
   <MHeader />
 
   <main>
     <section class="o-hero">
-      <h1>La astrología se vive en grupo</h1>
+      <h1>La astrología, mejor en grupo</h1>
       <img
         class="o-hero__art"
         src="/orion-mockup.webp"
@@ -66,14 +66,13 @@ const dot = (deg: number) => {
       />
       <div class="o-hero__copy">
         <p>
-          Guarda las cartas astrales de tu gente y descubre cómo encajáis, quién choca
+          Guarda las cartas astrales de tu gente y mira cómo encajáis, quién choca
           con quién y qué dicen las estrellas de tu grupo.
         </p>
         <div class="o-stores">
-          <AndroidButton class="m-btn-primary" />
-          <AndroidButton store="ios" class="m-btn-pill" />
+          <StoreButton />
         </div>
-        <p class="o-note">Gratis y sin registro</p>
+        <p class="o-note">Para iPhone, gratis y sin registro</p>
       </div>
     </section>
 
@@ -97,7 +96,7 @@ const dot = (deg: number) => {
         </svg>
       </div>
       <div class="o-list">
-        <h2>Todo tu grupo bajo las mismas estrellas</h2>
+        <h2>Qué puedes hacer con Orion</h2>
         {features.map((f) => (
           <article>
             <h3>{f.title}</h3>
@@ -127,8 +126,7 @@ const dot = (deg: number) => {
           cuantas al empezar, más cada día que entres y un extra si mantienes la racha.
         </p>
         <div class="o-stores">
-          <AndroidButton class="m-btn-primary" />
-          <AndroidButton store="ios" class="m-btn-pill" />
+          <StoreButton />
         </div>
       </div>
       <p class="o-disclaimer">

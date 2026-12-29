@@ -249,28 +249,6 @@ html {
   outline-offset: 3px;
 }
 
-.wl-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 56px;
-  padding: 12px 28px;
-  border-radius: 18px;
-  background: var(--black);
-  color: var(--neon);
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: scale var(--dur-interaction) var(--ease-out-expo);
-}
-
-.wl-btn:hover {
-  scale: 1.04;
-}
-
-.wl-btn:active {
-  scale: 0.97;
-}
-
 /* ─── Hero: el neón es el de la ilustración, sin costura ──────────────── */
 
 .wl-hero {
@@ -530,9 +508,5 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .wl-btn {
-    transition: none;
   }
 }
