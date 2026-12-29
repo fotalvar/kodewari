@@ -25,9 +25,9 @@ const t: Record<string, Record<Locale, string>> = {
 		en: "Kodewari — Software Studio",
 	},
 	"hero.h1": {
-		es: "Apps pequeñas,<br /> hechas con cariño.",
-		ca: "Apps petites,<br /> fetes amb estima.",
-		en: "Small apps,<br /> built with love.",
+		es: '<span class="ln">Apps pequeñas,</span> <span class="ln">hechas con cariño.</span>',
+		ca: '<span class="ln">Apps petites,</span> <span class="ln">fetes amb estima.</span>',
+		en: '<span class="ln">Small apps,</span> <span class="ln">built with love.</span>',
 	},
 	"hero.lede": {
 		es: "Kodewari es un estudio de software independiente. Una persona, unas cuantas ideas, publicadas como productos de verdad y no como proyectos que nunca salen del cajón.",
@@ -105,8 +105,7 @@ const t: Record<string, Record<Locale, string>> = {
 		en: "Made with ♥ from Barcelona",
 	},
 	"apps.h2": { es: "Las apps", ca: "Les apps", en: "The apps" },
-	"apps.prev": { es: "Apps anteriores", ca: "Apps anteriors", en: "Previous apps" },
-	"apps.next": { es: "Más apps", ca: "Més apps", en: "More apps" },
+	"apps.cta": { es: "Ver", ca: "Veure", en: "See" },
 	"a11y.pause": { es: "Pausar los disfraces", ca: "Posar en pausa les disfresses", en: "Pause the outfits" },
 	"a11y.prev": {
 		es: "Disfraz anterior",
@@ -156,9 +155,9 @@ const personas = [
 		img: "/fede-chef-1200.webp",
 		room: "#f6bf45",
 		label: {
-			es: "el chef del grupo",
-			ca: "el xef del grup",
-			en: "the group's chef",
+			es: "el chef de los amigos",
+			ca: "el xef dels amics",
+			en: "the friends' chef",
 		},
 	},
 	{
@@ -181,31 +180,26 @@ const apps = [
 		key: "duo",
 		href: "/duo/",
 		localized: true, // has /ca/ and /en/ versions
-		preview: "/duo-mockup.webp",
 	},
 	{
 		name: "Orion",
 		key: "orion",
 		href: "/orion/",
-		preview: "/orion-mockup.webp",
 	},
 	{
 		name: "Linx",
 		key: "linx",
 		href: "/linx/",
-		preview: "/linx-mockup.webp",
 	},
 	{
 		name: "Büks",
 		key: "buks",
 		href: "/buks/",
-		preview: "/buks-mockup.webp",
 	},
 	{
 		name: "Goü",
 		key: "gou",
 		href: "/gou/",
-		preview: "/gou-mockup.webp",
 	},
 ];
 
@@ -217,9 +211,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		{
 			...Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v[loc]])),
 			...Object.fromEntries(
-				apps.map((app) => [
-					`${app.key}.href`,
-					app.localized && loc !== DEFAULT ? `${app.href}${loc}/` : app.href,
+				apps.flatMap((app) => [
+					[`${app.key}.href`, app.localized && loc !== DEFAULT ? `${app.href}${loc}/` : app.href],
+					[`${app.key}.cta`, `${t["apps.cta"][loc]} ${app.name}`],
 				]),
 			),
 		},
@@ -251,7 +245,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	</head>
 	<body style={`--room: ${personas[0].room}`}>
 		<main>
-			<section class="hero" id="hero">
+			<section class="hero intro" id="hero">
 				<header class="top">
 					<span class="mark" role="img" aria-label="Kodewari"><Fragment set:html={logo} /></span>
 					<div class="langs" role="group" aria-label={s("a11y.lang")} data-i18n="a11y.lang" data-i18n-attr="aria-label">
@@ -294,29 +288,27 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				</div>
 			</section>
 
-			{/* Carrusel nativo: cada proyecto nuevo es una entrada más en `apps`. */}
-			<section class="apps" id="apps">
-				<div class="apps-head">
-					<h2 data-i18n="apps.h2">{s("apps.h2")}</h2>
-					<div class="keys">
-						{[-1, 1].map((dir) => {
-							const key = dir < 0 ? "apps.prev" : "apps.next";
-							return (
-								<button class="key" data-slide={dir} aria-label={s(key)} data-i18n={key} data-i18n-attr="aria-label">
-									<svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"} /></svg>
-								</button>
-							);
-						})}
-					</div>
+			{/* Una app por pantalla. Cada proyecto nuevo es una entrada más en `apps`. */}
+			<section class="apps" id="apps" data-app={apps[0].key}>
+				<h2 class="sr" data-i18n="apps.h2">{s("apps.h2")}</h2>
+				<div class="names" role="group" aria-label={s("apps.h2")} data-i18n="apps.h2" data-i18n-attr="aria-label">
+					{apps.map((app, i) => (
+						<button class="name" data-app={app.key} aria-current={i === 0 ? "true" : "false"}>{app.name}</button>
+					))}
 				</div>
 				<ul class="rail">
 					{apps.map((app) => (
-						<li>
-							<a class:list={["tile", app.key]} href={app.href} data-i18n={`${app.key}.href`} data-i18n-attr="href">
+						<li class:list={["slide", app.key]}>
+							<div class="say">
 								<h3>{app.name}</h3>
 								<p data-i18n={`${app.key}.title`}>{s(`${app.key}.title`)}</p>
-								<img src={app.preview} alt="" width="1600" height="1600" loading="lazy" decoding="async" draggable="false" />
-							</a>
+								<a class="btn" href={app.href} data-i18n={`${app.key}.href`} data-i18n-attr="href">
+									<span data-i18n={`${app.key}.cta`}>{dict[DEFAULT][`${app.key}.cta`]}</span>
+								</a>
+							</div>
+							<div class="stand">
+								<img class="phone" src={`/${app.key}-screen.webp`} alt="" width="720" height="1610" fetchpriority="low" decoding="async" draggable="false" />
+							</div>
 						</li>
 					))}
 				</ul>
@@ -389,11 +381,23 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				});
 			});
 
+			// --- Entrada ---------------------------------------------------
+			// Es CSS. Aquí solo se espera a que Fede esté descargado para que
+			// suba, y se retira la clase para que no se repita al cambiar de idioma.
+			fede.style.animationPlayState = "paused";
+			fede.decode().catch(() => {}).then(async () => {
+				fede.style.animationPlayState = "";
+				await Promise.allSettled(hero.getAnimations({ subtree: true })
+					.filter((a) => a.timeline === document.timeline)
+					.map((a) => a.finished));
+				hero.classList.remove("intro");
+			});
+
 			// --- Cambio de disfraz ---------------------------------------
 			// Fede se agacha, la sala se pinta desde donde estaba y sube vestido
 			// de otra cosa. El color elegido se queda en toda la página.
 			const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
-			const DWELL = 4500;
+			const DWELL = 3000;
 			let turn = 0;
 
 			const preload = (i: number) => { new Image().src = personas[(i + personas.length) % personas.length].img; };
@@ -428,7 +432,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 							paint.remove();
 						};
 				}
-				fede.getAnimations().forEach((a) => a.cancel());
+				// Las de CSS (la que lo agacha al hacer scroll) se quedan.
+				fede.getAnimations().forEach((a) => a instanceof CSSAnimation || a.cancel());
 				fede.animate({ transform: ["translateY(105%)", "none"] }, { duration: quick ? 0 : 520, easing: EASE });
 			}
 
@@ -519,26 +524,22 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 				next.scrollIntoView();
 			}, { passive: false });
 
-			// --- Carrusel de apps ----------------------------------------
-			const rail = document.querySelector<HTMLElement>(".rail")!;
-			const slides = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-slide]"));
+			// --- Las apps ------------------------------------------------
+			// El carril es scroll nativo; los nombres solo llevan a su pantalla.
+			const appsSection = document.getElementById("apps")!;
+			const rail = appsSection.querySelector<HTMLElement>(".rail")!;
+			const names = Array.from(appsSection.querySelectorAll<HTMLButtonElement>(".name"));
 
-			function syncSlides() {
-				const max = rail.scrollWidth - rail.clientWidth;
-				slides.forEach((btn) => {
-					const spent = Number(btn.dataset.slide) < 0 ? rail.scrollLeft < 2 : rail.scrollLeft > max - 2;
-					btn.setAttribute("aria-disabled", String(spent));
-				});
-			}
-			slides.forEach((btn) => {
+			names.forEach((btn, i) => {
 				btn.addEventListener("click", () => {
-					const step = rail.firstElementChild!.getBoundingClientRect().width;
-					rail.scrollBy({ left: Number(btn.dataset.slide) * step, behavior: reduced.matches ? "instant" : "smooth" });
+					rail.scrollTo({ left: i * rail.clientWidth, behavior: reduced.matches ? "instant" : "smooth" });
 				});
 			});
-			rail.addEventListener("scroll", syncSlides, { passive: true });
-			addEventListener("resize", syncSlides);
-			syncSlides();
+			rail.addEventListener("scroll", () => {
+				const at = Math.round(rail.scrollLeft / rail.clientWidth);
+				appsSection.dataset.app = names[at].dataset.app;
+				names.forEach((btn, i) => btn.setAttribute("aria-current", String(i === at)));
+			}, { passive: true });
 		</script>
 	</body>
 </html>
@@ -823,39 +824,65 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		box-shadow: inset 0 -2px 0 #d9dbdc, 0 1px 3px rgb(0 0 0 / 0.3);
 	}
 
-	/* --- Carrusel de apps ----------------------------------------------- */
+	/* --- Las apps: una por pantalla --------------------------------------- */
+	.duo { --field: #d5f24d; }
+	.orion { --field: #120a18; }
+	.linx { --field: #fed45e; }
+	.buks { --field: #ffb79c; }
+	.gou { --field: #1b4fd0; }
+
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
 	.apps {
+		position: relative;
 		height: max(100svh, 540px);
+	}
+
+	.names {
+		position: absolute;
+		z-index: 1;
+		top: clamp(1rem, 2.4vw, 1.75rem);
+		left: var(--gut);
 		display: flex;
-		flex-direction: column;
-		background: var(--ink);
+		gap: clamp(0.75rem, 2vw, 2rem);
+		transition: color 0.2s;
+	}
+
+	.apps:is([data-app="orion"], [data-app="gou"]) .names {
 		color: #fff;
 	}
 
-	.apps-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: clamp(1.5rem, 2.6vw, 2.5rem) var(--gut);
+	.name {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
 	}
 
-	.apps-head h2 {
-		font-size: clamp(2.2rem, 4.4vw, 5rem);
-	}
-
-	.apps-head .keys {
-		margin: 0;
+	.name[aria-current="true"] {
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.35em;
 	}
 
 	.rail {
-		flex: 1;
-		min-height: 0;
+		height: 100%;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: flex;
-		overflow-x: auto;
+		overflow: auto hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scrollbar-width: none;
@@ -865,64 +892,72 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		display: none;
 	}
 
-	/* Tres y un trozo: el corte del último dice que hay más. */
-	.rail li {
-		flex: 0 0 clamp(260px, 29vw, 560px);
+	.slide {
+		position: relative;
+		flex: 0 0 100%;
 		scroll-snap-align: start;
-		display: flex;
-	}
-
-	.tile {
-		flex: 1;
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		padding-top: clamp(1.25rem, 2.2vw, 2.25rem);
-		overflow: hidden;
+		scroll-snap-stop: always;
+		overflow: clip;
+		display: grid;
+		grid-template-columns: 1.35fr 1fr;
+		column-gap: clamp(1rem, 4vw, 4rem);
+		padding: 0 var(--gut);
 		background: var(--field);
-		color: var(--fg, var(--ink));
-		text-decoration: none;
 	}
 
-	.tile > :is(h3, p) {
-		z-index: 1; /* la imagen crece al pasar por encima */
-		padding-inline: clamp(1.25rem, 2vw, 2.25rem);
+	.slide:is(.orion, .gou) {
+		--btn: #fff;
+		--btn-ink: var(--ink);
+		color: #fff;
 	}
 
-	.tile h3 {
-		font-size: clamp(2.6rem, 5vw, 5.75rem);
+	.say {
+		align-self: center;
 	}
 
-	.tile p {
-		margin: 0.7rem 0 0.75rem;
-		font-size: clamp(1.0625rem, 1.35vw, 1.4rem);
-		font-weight: 600;
-		line-height: 1.25;
+	.say h3 {
+		font-size: min(17vw, 36svh);
+		margin-left: -0.03em;
 	}
 
-	/* La ilustración trae el mismo fondo que su baldosa: sin costura. */
-	.tile img {
-		display: block;
-		width: 100%;
-		height: auto;
-		margin-top: auto;
-		/* Si falta alto se recorta por abajo, sin dejar costuras a los lados. */
+	.say p {
+		margin-top: clamp(1rem, 3svh, 2rem);
+		font-size: clamp(1.25rem, 2vw, 2rem);
+		line-height: 1.2;
+	}
+
+	.say .btn {
+		margin-top: clamp(1.25rem, 3.5svh, 2.25rem);
+	}
+
+	/* Toda la pantalla lleva a la app, no solo el botón. */
+	.say .btn::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	/* El móvil se apoya en el borde de abajo, como Fede en la portada. */
+	.stand {
 		min-height: 0;
-		object-fit: cover;
-		object-position: 50% 0;
-		transform-origin: 50% 100%;
-		transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+		padding-top: clamp(5rem, 13svh, 9rem);
+		display: flex;
+		justify-content: center;
 	}
 
-	main .tile:focus-visible {
-		outline-offset: -6px;
+	.phone {
+		align-self: start;
+		display: block;
+		width: min(100%, 46svh);
+		height: auto;
+		padding: clamp(7px, 0.75vw, 12px);
+		border-radius: 16% / 7.3%;
+		background: #0b0b0c;
+		box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.22), 0 30px 60px -12px rgb(0 0 0 / 0.45);
+		/* La esquina de dentro la recorta el propio marco. */
+		overflow: clip;
+		overflow-clip-margin: content-box;
 	}
-
-	.duo { --field: #d5f24d; }
-	.orion { --field: #120a18; --fg: #f6efe6; }
-	.linx { --field: #fed45e; }
-	.buks { --field: #ececf0; }
-	.gou { --field: #1b4fd0; --fg: #fff; }
 
 	/* --- Quién soy -------------------------------------------------------- */
 	.about {
@@ -981,13 +1016,122 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		font-size: clamp(0.8125rem, 3.6vw, 1rem);
 	}
 
+	h1 :global(.ln) {
+		display: block;
+	}
+
+	/* --- Movimiento -------------------------------------------------------
+	   Una sola idea: todo sube desde abajo y se agacha para irse, como Fede
+	   cuando se cambia. Sin estas reglas la página se ve igual, pero quieta. */
+	@media (prefers-reduced-motion: no-preference) {
+		.phone {
+			transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		/* Entrada: se pinta la sala, sale el titular, sube Fede, y el resto. */
+		.intro {
+			--out: cubic-bezier(0.16, 1, 0.3, 1);
+			background: var(--ink);
+		}
+
+		.intro::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: var(--room);
+			animation: paint 0.8s var(--out) backwards;
+		}
+
+		.intro h1 :global(.ln) {
+			animation: line 0.8s 0.2s var(--out) backwards;
+		}
+
+		.intro h1 :global(.ln + .ln) {
+			animation-delay: 0.3s;
+		}
+
+		.intro .fede {
+			animation: rise 0.7s 0.5s var(--out) backwards;
+		}
+
+		.intro :is(.pitch, .who) > * {
+			animation: settle 0.5s 0.8s var(--out) backwards;
+		}
+
+		/* Entre pantallas manda el scroll: va con el dedo y se puede deshacer. */
+		@supports (animation-timeline: view()) {
+			.hero { view-timeline: --hero block; }
+			.apps { view-timeline: --apps block; }
+			.about { view-timeline: --about block; }
+			.slide { view-timeline: --slide inline; }
+
+			.hero:not(.intro) .fede {
+				animation: duck linear both;
+				animation-timeline: --hero;
+				animation-range: exit 0% exit 100%;
+			}
+
+			.phone {
+				animation: stand linear both;
+				animation-timeline: --apps;
+				animation-range: entry 20% entry 100%;
+			}
+
+			.desk {
+				animation: stand linear both;
+				animation-timeline: --about;
+				animation-range: entry 20% entry 100%;
+			}
+
+			/* De app en app, el móvil viaja más que el nombre: hay profundidad. */
+			.stand {
+				animation: pass linear both;
+				animation-timeline: --slide;
+				animation-range: cover;
+			}
+		}
+	}
+
+	@keyframes paint {
+		from { clip-path: circle(0 at 50% 100%); }
+		to { clip-path: circle(125% at 50% 100%); }
+	}
+
+	@keyframes line {
+		from { translate: 0 100%; clip-path: inset(-10% -5% 100% -5%); }
+		to { translate: 0 0; clip-path: inset(-10% -5% -25% -5%); }
+	}
+
+	@keyframes rise {
+		from { transform: translateY(105%); }
+	}
+
+	@keyframes settle {
+		from { opacity: 0; translate: 0 16px; }
+	}
+
+	@keyframes duck {
+		to { translate: 0 70%; }
+	}
+
+	@keyframes stand {
+		from { translate: 0 55%; }
+	}
+
+	@keyframes pass {
+		from { translate: 70% 0; }
+		50% { translate: 0 0; }
+		to { translate: -70% 0; }
+	}
+
 	@media (hover: hover) and (pointer: fine) {
 		.btn:hover {
 			scale: 1.04;
 		}
 
-		.tile:hover img {
-			scale: 1.05;
+		.slide:has(.btn:hover) .phone {
+			scale: 1.02;
 		}
 	}
 
@@ -1002,7 +1146,6 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 		.btn,
 		.key,
-		.tile img,
 		.about {
 			transition: none;
 		}
@@ -1024,10 +1167,6 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		h1 {
 			font-size: min(17.5vw, 9svh);
 			white-space: normal;
-		}
-
-		h1 :global(br) {
-			display: none;
 		}
 
 		.fede {
@@ -1067,8 +1206,27 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			max-width: 44ch;
 		}
 
-		.rail li {
-			flex-basis: min(76vw, 420px);
+		.names {
+			right: var(--gut);
+			justify-content: space-between;
+		}
+
+		.slide {
+			grid-template-columns: 1fr;
+			grid-template-rows: auto minmax(0, 1fr);
+			padding-top: clamp(5rem, 12svh, 7rem);
+		}
+
+		.say h3 {
+			font-size: min(27vw, 18svh);
+		}
+
+		.stand {
+			padding-top: clamp(1.5rem, 5svh, 3rem);
+		}
+
+		.phone {
+			width: min(72%, 44svh);
 		}
 
 		.about {
