@@ -331,6 +331,7 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 						<span data-i18n="about.follow">{s("about.follow")}</span>
 					</a>
 				</div>
+				<img class="desk" src="/fede-desk.webp" alt="" width="1800" height="1264" loading="lazy" decoding="async" />
 			</section>
 		</main>
 
@@ -482,6 +483,42 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			addEventListener("keyup", release);
 			addEventListener("blur", release);
 
+			// --- Una pantalla por gesto ----------------------------------
+			// El encaje es CSS; esto es solo para la rueda, porque un clic
+			// suelto no llega a media pantalla y el navegador lo devuelve.
+			const screens = Array.from(document.querySelectorAll<HTMLElement>("main > section"));
+			const snaps = matchMedia("(min-height: 540px)");
+			let lastWheel = 0;
+			let lastDelta = 0;
+			let movedAt = 0;
+
+			addEventListener("wheel", (e) => {
+				if (!snaps.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+				const now = performance.now();
+				const delta = Math.abs(e.deltaY);
+				// La inercia del trackpad decae: si no hay pausa ni empuje nuevo,
+				// sigue siendo el mismo gesto.
+				const fresh = now - lastWheel > 150 || (delta >= 30 && delta >= lastDelta);
+				const moving = now - movedAt < 800;
+				lastWheel = now;
+				lastDelta = delta;
+				if (moving || !fresh) {
+					if (movedAt) e.preventDefault();
+					return;
+				}
+				movedAt = 0;
+
+				const down = e.deltaY > 0;
+				const at = screens.findLastIndex((el) => el.getBoundingClientRect().top <= 2);
+				const box = screens[at]?.getBoundingClientRect();
+				const next = screens[at + (down ? 1 : -1)];
+				// Si la sección es más alta que la ventana, primero se recorre.
+				if (!box || !next || (down ? box.bottom > innerHeight + 2 : box.top < -2)) return;
+				e.preventDefault();
+				movedAt = now;
+				next.scrollIntoView();
+			}, { passive: false });
+
 			// --- Carrusel de apps ----------------------------------------
 			const rail = document.querySelector<HTMLElement>(".rail")!;
 			const slides = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-slide]"));
@@ -525,9 +562,30 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		-webkit-text-size-adjust: 100%;
 	}
 
+	/* Cada sección es una pantalla y el scroll encaja en ella. En pantallas muy
+	   bajas (móvil apaisado) no cabrían, así que ahí el scroll queda libre. */
+	@media (min-height: 540px) {
+		:global(html) {
+			scroll-snap-type: y mandatory;
+		}
+
+		.hero,
+		.apps,
+		.about {
+			scroll-snap-align: start;
+			scroll-snap-stop: always;
+		}
+
+		/* Si la última sección no cabe, el encaje no debe esconder el pie. */
+		.foot {
+			scroll-snap-align: end;
+		}
+	}
+
 	:global(body) {
 		--ink: #101012;
 		--gut: clamp(1.25rem, 3.4vw, 3.5rem);
+		--foot: calc(4.5rem + env(safe-area-inset-bottom));
 		margin: 0;
 		background: var(--ink);
 		color: var(--ink);
@@ -767,6 +825,9 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	/* --- Carrusel de apps ----------------------------------------------- */
 	.apps {
+		height: max(100svh, 540px);
+		display: flex;
+		flex-direction: column;
 		background: var(--ink);
 		color: #fff;
 	}
@@ -788,6 +849,8 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.rail {
+		flex: 1;
+		min-height: 0;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -843,6 +906,10 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 		width: 100%;
 		height: auto;
 		margin-top: auto;
+		/* Si falta alto se recorta por abajo, sin dejar costuras a los lados. */
+		min-height: 0;
+		object-fit: cover;
+		object-position: 50% 0;
 		transform-origin: 50% 100%;
 		transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 	}
@@ -859,20 +926,37 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 	/* --- Quién soy -------------------------------------------------------- */
 	.about {
-		padding: clamp(4rem, 8vw, 7.5rem) var(--gut);
+		/* Con el pie debajo, la última pantalla suma justo una. */
+		min-height: calc(100svh - var(--foot));
+		padding: clamp(2rem, 4vw, 4rem) 0 0 var(--gut);
 		background: var(--room);
 		transition: background 0.5s;
 		display: grid;
-		grid-template-columns: 1.15fr 1fr;
-		gap: clamp(1.5rem, 4vw, 4rem);
+		grid-template-columns: 1fr 1.4fr;
+		grid-template-rows: 1fr auto;
+		gap: clamp(1.5rem, 2.5vw, 2.5rem);
 	}
 
 	.about h2 {
-		font-size: clamp(3rem, 7.4vw, 8rem);
+		font-size: clamp(3rem, 6vw, 8rem);
+		text-wrap: balance;
+	}
+
+	/* La mesa está cortada por la derecha y por abajo: va a sangre en esos dos
+	   lados y se apoya en el pie. */
+	.desk {
+		grid-area: 1 / 2 / 3 / 3;
+		align-self: end;
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: calc(100svh - var(--foot) - 4rem);
+		object-fit: contain;
+		object-position: 100% 100%;
 	}
 
 	.about-text {
-		align-self: end;
+		padding-bottom: clamp(2rem, 4vw, 4rem);
 		max-width: 52ch;
 		font-size: clamp(1.125rem, 1.4vw, 1.375rem);
 	}
@@ -886,13 +970,15 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	}
 
 	.foot {
+		height: var(--foot);
+		align-items: center;
+		white-space: nowrap;
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.25rem 1.5rem;
-		padding: 1.5rem var(--gut) max(1.5rem, env(safe-area-inset-bottom));
+		gap: 1rem;
+		padding: 0 var(--gut) env(safe-area-inset-bottom);
 		color: #b9b9be;
-		font-size: 1rem;
+		font-size: clamp(0.8125rem, 3.6vw, 1rem);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -987,6 +1073,21 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 
 		.about {
 			grid-template-columns: 1fr;
+			grid-template-rows: auto auto 1fr;
+			padding-top: 3.5rem;
+		}
+
+		.about h2,
+		.about-text {
+			padding-right: var(--gut);
+		}
+
+		.about-text {
+			padding-bottom: 0;
+		}
+
+		.desk {
+			grid-area: 3 / 1;
 		}
 
 		.about h2 {
