@@ -1,5 +1,13 @@
 ---
 import AppWindows from "../components/AppWindows.astro";
+import logoFile from "../../public/kodewari.svg?raw";
+
+// En línea y recortado a su tinta: los puntos turquesa del logo no se verían
+// sobre el fondo turquesa, así que aquí van en blanco.
+const logo = logoFile
+	.slice(logoFile.indexOf("<svg"))
+	.replace('viewBox="0 0 2000 2000"', 'viewBox="220 594 1552 824"')
+	.replace(/rgb\(87,\s*180,\s*188\)|#57b4bc/gi, "#fff");
 
 // Every user-facing string, per locale. The default locale (es) is what
 // renders server-side; the switcher swaps the rest in the browser.
@@ -18,14 +26,34 @@ const t: Record<string, Record<Locale, string>> = {
 		en: "Kodewari — Software Studio",
 	},
 	"hero.h1": {
-		es: 'Apps pequeñas,<br /><span class="dim">hechas con</span> <span class="pop">cariño</span>.',
-		ca: 'Apps petites,<br /><span class="dim">fetes amb</span> <span class="pop">estima</span>.',
-		en: 'Small apps,<br /><span class="dim">built with</span> <span class="pop">love</span>.',
+		es: "Apps pequeñas,<br /> hechas con cariño.",
+		ca: "Apps petites,<br /> fetes amb estima.",
+		en: "Small apps,<br /> built with love.",
 	},
 	"hero.lede": {
 		es: "Kodewari es un estudio de software independiente. Una persona, unas cuantas ideas, publicadas como productos de verdad y no como proyectos que nunca salen del cajón.",
 		ca: "Kodewari és un estudi de software independent. Una persona, unes quantes idees, publicades com a productes de debò i no com a projectes que no surten mai del calaix.",
 		en: "Kodewari is an independent software studio. One person, a few ideas, shipped as real products instead of side projects that never leave the drafts folder.",
+	},
+	"hero.cta": {
+		es: "Ver las apps",
+		ca: "Veure les apps",
+		en: "See the apps",
+	},
+	"hero.who": {
+		es: "Hola, soy Fede,",
+		ca: "Hola, soc en Fede,",
+		en: "Hi, I'm Fede,",
+	},
+	"hero.job": {
+		es: "desarrollador independiente.",
+		ca: "desenvolupador independent.",
+		en: "independent developer.",
+	},
+	"hero.keys": {
+		es: "Cámbiame de ropa",
+		ca: "Canvia'm de roba",
+		en: "Change my outfit",
 	},
 	"duo.eyebrow": {
 		es: "FINANZAS PERSONALES",
@@ -87,10 +115,20 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "Büks llegeix els teus EPUB i PDF, els ordena en una prestatgeria i recorda per on vas. Subratlla, pren notes, escolta el llibre en veu alta i sincronitza'l amb el teu Kobo per Wi-Fi. Sense compte: els teus llibres es queden al teu mòbil.",
 		en: "Büks reads your EPUBs and PDFs, arranges them on a shelf and remembers where you left off. Highlight, take notes, listen to the book read aloud and sync it with your Kobo over Wi-Fi. No account: your books stay on your phone.",
 	},
-	"soon.eyebrow": {
-		es: "EN CURSO",
-		ca: "EN CURS",
-		en: "IN PROGRESS",
+	"gou.eyebrow": {
+		es: "TRANSPORTE EN BARCELONA",
+		ca: "TRANSPORT A BARCELONA",
+		en: "GETTING AROUND BARCELONA",
+	},
+	"gou.title": {
+		es: "Qué coger y cuándo salir",
+		ca: "Què agafar i quan sortir",
+		en: "What to catch, when to leave",
+	},
+	"gou.description": {
+		es: "Goü junta en un mapa el metro, el bus, FGC, Rodalies, el TRAM y el Bicing de Barcelona. Mira cuánto falta para el próximo, compara rutas y deja que te avise cuando toca bajar.",
+		ca: "Goü reuneix en un mapa el metro, el bus, FGC, Rodalies, el TRAM i el Bicing de Barcelona. Mira quant falta per al pròxim, compara rutes i deixa que t'avisi quan toca baixar.",
+		en: "Goü puts Barcelona's metro, buses, FGC, Rodalies, TRAM and Bicing on one map. See how long until the next one, compare routes and let it tell you when to get off.",
 	},
 	"soon.title": {
 		es: "Algo nuevo.",
@@ -98,19 +136,24 @@ const t: Record<string, Record<Locale, string>> = {
 		en: "Something new.",
 	},
 	"lyra.description": {
-		es: "Una quinta app de Kodewari va tomando forma. Pronto más detalles.",
-		ca: "Una cinquena app de Kodewari va prenent forma. Aviat més detalls.",
-		en: "A fifth Kodewari app is taking shape. Details soon.",
+		es: "Una sexta app de Kodewari va tomando forma. Pronto más detalles.",
+		ca: "Una sisena app de Kodewari va prenent forma. Aviat més detalls.",
+		en: "A sixth Kodewari app is taking shape. Details soon.",
 	},
 	"about.h2": {
-		es: "Hola, soy Fede.",
-		ca: "Hola, soc en Fede.",
-		en: "Hi, I'm Fede.",
+		es: "Un estudio de una persona",
+		ca: "Un estudi d'una persona",
+		en: "A studio of one",
 	},
 	"about.body": {
-		es: 'Soy <s class="persona">un tío con un portátil</s> <strong class="hl">desarrollador independiente</strong>. Kodewari es un <strong class="hl">estudio de una persona</strong>: diseño, construyo y mantengo cada app que lleva este nombre, desde la primera línea de código hasta la ficha de Google Play. Todo lo que hay aquí empezó siendo algo que quería para mí, y lo comparto porque creo que <strong class="hl">vale la pena usarlo</strong>.<br class="gap" />Espero que las disfrutes ❤️',
-		ca: 'Soc <s class="persona">un tio amb un portàtil</s> <strong class="hl">desenvolupador independent</strong>. Kodewari és un <strong class="hl">estudi d\'una persona</strong>: dissenyo, construeixo i mantinc cada app que porta aquest nom, des de la primera línia de codi fins a la fitxa de Google Play. Tot el que hi ha aquí va començar sent alguna cosa que volia per a mi, i ho comparteixo perquè crec que <strong class="hl">val la pena fer-lo servir</strong>.<br class="gap" />Espero que en gaudeixis ❤️',
-		en: 'I\'m <s class="persona">a guy with a laptop</s> <strong class="hl">an independent developer</strong>. Kodewari is a <strong class="hl">studio of one</strong>: I design, build, and maintain every app that carries this name, from the first line of code to the Google Play listing. Everything here started as something I wanted for myself — and I\'m sharing it because I think it\'s <strong class="hl">worth using</strong>.<br class="gap" />I hope you enjoy them ❤️',
+		es: "Diseño, construyo y mantengo cada app que lleva este nombre, desde la primera línea de código hasta la ficha de Google Play. Todo lo que hay aquí empezó siendo algo que quería para mí, y lo comparto porque creo que vale la pena usarlo.",
+		ca: "Dissenyo, construeixo i mantinc cada app que porta aquest nom, des de la primera línia de codi fins a la fitxa de Google Play. Tot el que hi ha aquí va començar sent alguna cosa que volia per a mi, i ho comparteixo perquè crec que val la pena fer-lo servir.",
+		en: "I design, build, and maintain every app that carries this name, from the first line of code to the Google Play listing. Everything here started as something I wanted for myself, and I'm sharing it because I think it's worth using.",
+	},
+	"about.enjoy": {
+		es: "Espero que las disfrutes ❤️",
+		ca: "Espero que en gaudeixis ❤️",
+		en: "I hope you enjoy them ❤️",
 	},
 	"about.follow": {
 		es: "Sígueme en Instagram",
@@ -184,6 +227,21 @@ const t: Record<string, Record<Locale, string>> = {
 		ca: "<b>S'entén amb el teu Kobo</b> Continua en un on ho vas deixar a l'altre.",
 		en: "<b>Works with your Kobo</b> Pick up on one where you left off on the other.",
 	},
+	"gou.f1": {
+		es: "<b>Próximas salidas</b> Toca una parada y mira cuánto falta.",
+		ca: "<b>Pròximes sortides</b> Toca una parada i mira quant falta.",
+		en: "<b>Next departures</b> Tap a stop and see how long you have.",
+	},
+	"gou.f2": {
+		es: "<b>Rutas a tu manera</b> La más rápida, con menos cambios o andando menos.",
+		ca: "<b>Rutes a la teva manera</b> La més ràpida, amb menys canvis o caminant menys.",
+		en: "<b>Routes your way</b> Fastest, fewest changes or least walking.",
+	},
+	"gou.f3": {
+		es: "<b>Te avisa al bajar</b> Sigue el trayecto con la app cerrada y vibra en tu parada.",
+		ca: "<b>T'avisa en baixar</b> Segueix el trajecte amb l'app tancada i vibra a la teva parada.",
+		en: "<b>Tells you when to get off</b> Follows your trip with the app closed and buzzes at your stop.",
+	},
 	"win.soon": {
 		es: "Próximamente en Google Play",
 		ca: "Properament a Google Play",
@@ -194,23 +252,28 @@ const t: Record<string, Record<Locale, string>> = {
 	"win.min": { es: "Minimizar", ca: "Minimitzar", en: "Minimize" },
 	"win.max": { es: "Maximizar", ca: "Maximitzar", en: "Maximize" },
 	"win.dock": { es: "Ventanas minimizadas", ca: "Finestres minimitzades", en: "Minimized windows" },
-	"a11y.up": { es: "Subir", ca: "Pujar", en: "Scroll up" },
-	"a11y.down": { es: "Bajar", ca: "Baixar", en: "Scroll down" },
-	"a11y.prev": { es: "Anterior", ca: "Anterior", en: "Previous slide" },
-	"a11y.next": { es: "Siguiente", ca: "Següent", en: "Next slide" },
+	"a11y.prev": {
+		es: "Disfraz anterior",
+		ca: "Disfressa anterior",
+		en: "Previous outfit",
+	},
+	"a11y.next": {
+		es: "Disfraz siguiente",
+		ca: "Disfressa següent",
+		en: "Next outfit",
+	},
 	"a11y.lang": { es: "Idioma", ca: "Idioma", en: "Language" },
 };
 
 // Titles/CTAs that interpolate the app name are built per card instead.
 const cta = { es: "Ver", ca: "Veure", en: "See" };
-const soon = { es: "Próximamente", ca: "Properament", en: "Coming soon" };
 
-// Easter egg: on the bio panel the left/right arrows cycle these instead of
-// doing nothing. Each swaps the avatar and the struck-through title together.
-// Index 0 is the default pair that renders server-side.
+// Los disfraces de Fede. Cada uno trae el color con el que se pinta la sala
+// (tinta negra encima: todos pasan de 6:1). El 0 es el que sale del servidor.
 const personas = [
 	{
-		img: "/fede.webp",
+		img: "/fede-1200.webp",
+		room: "#57b4bc",
 		label: {
 			es: "un tío con un portátil",
 			ca: "un tio amb un portàtil",
@@ -218,7 +281,8 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-spiderman.webp",
+		img: "/fede-spiderman-1200.webp",
+		room: "#f4776b",
 		label: {
 			es: "un superhéroe encubierto",
 			ca: "un superheroi encobert",
@@ -226,7 +290,8 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-yoda.webp",
+		img: "/fede-yoda-1200.webp",
+		room: "#a3c479",
 		label: {
 			es: "un aprendiz de jedi",
 			ca: "un aprenent de jedi",
@@ -234,7 +299,8 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-chef.webp",
+		img: "/fede-chef-1200.webp",
+		room: "#f6bf45",
 		label: {
 			es: "el chef del grupo",
 			ca: "el xef del grup",
@@ -242,7 +308,8 @@ const personas = [
 		},
 	},
 	{
-		img: "/fede-coffee.webp",
+		img: "/fede-coffee-1200.webp",
+		room: "#dda36f",
 		label: {
 			es: "adicto al café y al dulce",
 			ca: "addicte al cafè i al dolç",
@@ -263,9 +330,6 @@ const apps = [
 		play: "https://play.google.com/store/apps/details?id=com.duo.finanzas",
 		icon: "/duo-icon.webp",
 		preview: "/duo-mockup.webp",
-		accent: "#d4f562",
-		theme: "light",
-		platforms: ["android"],
 	},
 	{
 		name: "Orion",
@@ -273,9 +337,6 @@ const apps = [
 		href: "/orion/",
 		icon: "/orion-icon.webp",
 		preview: "/orion-mockup.webp",
-		accent: "#c98bf0",
-		theme: "dark",
-		platforms: ["android"],
 	},
 	{
 		name: "Linx",
@@ -283,9 +344,6 @@ const apps = [
 		href: "/linx/",
 		icon: "/linx-icon.webp",
 		preview: "/linx-mockup.webp",
-		accent: "#ff7a2f",
-		theme: "light",
-		platforms: ["android"],
 	},
 	{
 		name: "Büks",
@@ -293,19 +351,13 @@ const apps = [
 		href: "/buks/",
 		icon: "/buks-icon.webp",
 		preview: "/buks-mockup.webp",
-		accent: "#f4b81c",
-		theme: "light",
-		platforms: ["android"],
 	},
 	{
-		name: "Lyra",
-		key: "lyra",
-		href: null,
-		icon: null,
-		preview: null,
-		accent: "#7ae0c9",
-		theme: "soon",
-		platforms: [],
+		name: "Goü",
+		key: "gou",
+		href: "/gou/",
+		icon: "/gou-icon.webp",
+		preview: "/gou-mockup.webp",
 	},
 ];
 
@@ -319,11 +371,11 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 			...Object.fromEntries(
 				apps.map((app) => [
 					`${app.key}.cta`,
-					app.href ? `${cta[loc]} ${app.name}` : `${app.name} · ${soon[loc]}`,
+					`${cta[loc]} ${app.name}`,
 				]),
 			),
 			...Object.fromEntries(
-				apps.filter((app) => app.href).map((app) => [
+				apps.map((app) => [
 					`${app.key}.href`,
 					app.localized && loc !== DEFAULT ? `${app.href}${loc}/` : app.href,
 				]),
@@ -337,2175 +389,767 @@ const dict: Record<Locale, Record<string, string>> = Object.fromEntries(
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{/* Fetched before the CSS that references it, so the first paint is
-		    already in Inter rather than swapping a frame later. */}
-		<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/bagel-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/familjen-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={s("meta.description")} data-i18n="meta.description" data-i18n-attr="content" />
 		<title data-i18n="meta.title">{s("meta.title")}</title>
 		<link rel="canonical" href="https://www.kodewari.com/" />
-		<meta name="theme-color" content="#17181a" />
+		<meta name="theme-color" content={personas[0].room} />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Kodewari" />
 		<meta property="og:title" content={s("meta.title")} />
 		<meta property="og:description" content={s("meta.description")} />
 		<meta property="og:url" content="https://www.kodewari.com/" />
 		<meta property="og:locale" content="es_ES" />
+		<meta property="og:image" content="https://www.kodewari.com/og.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9863223876053924" crossorigin="anonymous" is:inline></script>
 	</head>
-	<body>
+	<body style={`--room: ${personas[0].room}`}>
 		<main>
-			<div class="frame">
+			<section class="hero" id="hero">
 				<header class="top">
-					<img class="mark" src="/kodewari.svg" alt="Kodewari" fetchpriority="high" />
+					<span class="mark" role="img" aria-label="Kodewari"><Fragment set:html={logo} /></span>
 					<div class="langs" role="group" aria-label={s("a11y.lang")} data-i18n="a11y.lang" data-i18n-attr="aria-label">
 						{LOCALES.map((loc) => (
-							<button
-								class:list={["lang", loc === DEFAULT && "active"]}
-								data-lang={loc}
-								lang={loc}
-								aria-pressed={loc === DEFAULT ? "true" : "false"}
-							>
+							<button class="lang" data-lang={loc} lang={loc} aria-pressed={loc === DEFAULT ? "true" : "false"}>
 								{loc === "ca" ? "CAT" : loc === "en" ? "ENG" : "ES"}
 							</button>
 						))}
 					</div>
 				</header>
 
-				<div class="grid">
-					<div class="vslider-wrap">
-						<div class="vslider" id="vslider">
-							{/* The hero is panel 1 of the vertical cycle on mobile. On
-							    desktop it's lifted out of the slider into the left
-							    column, so the cycle there is apps -> bio only. */}
-							<div class="vpanel hero-panel">
-								<section class="hero">
-									{/* Mobile-only ambient layer: app icons and hearts drifting
-									    behind the copy. Built in JS so it costs nothing on
-									    desktop, where it never renders. */}
-									<div class="drift" aria-hidden="true"></div>
-									<div class="hero-text">
-										<h1 data-i18n="hero.h1" set:html={s("hero.h1")}></h1>
-										<p class="lede" data-i18n="hero.lede">{s("hero.lede")}</p>
-									</div>
-								</section>
-							</div>
+				<h1 data-i18n="hero.h1" set:html={s("hero.h1")} />
 
-							<div class="vpanel">
-								<div class="slider-wrap">
-									<div class="slider" id="slider">
-										{apps.map((app, i) => (
-											app.href ? (
-												<a
-													class:list={["card", app.theme]}
-													href={app.href}
-													data-app={app.key}
-													aria-haspopup="dialog"
-													data-i18n={`${app.key}.href`}
-													data-i18n-attr="href"
-													style={`--accent: ${app.accent}`}
-												>
-													<img class="preview" src={app.preview} alt={`${app.name} preview`} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
-													<img class="app-icon" src={app.icon} alt="" loading="lazy" decoding="async" />
-													<div class="card-body">
-														<div class="meta">
-															<span class="eyebrow" data-i18n={`${app.key}.eyebrow`}>{s(`${app.key}.eyebrow`)}</span>
-															<span class="platforms">
-																{app.platforms.includes("android") && (
-																	<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Android app">
-																		<path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 0 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25m10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25" />
-																	</svg>
-																)}
-																{app.platforms.includes("web") && (
-																	<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Web app">
-																		<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8M12 4.04A14.1 14.1 0 0 1 13.9 8h-3.8A14.1 14.1 0 0 1 12 4.04M4.26 14a7.8 7.8 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4Zm.84 2h2.95a15.7 15.7 0 0 0 1.38 3.56A8 8 0 0 1 5.1 16m2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8M12 19.96A14.1 14.1 0 0 1 10.1 16h3.8A14.1 14.1 0 0 1 12 19.96M14.34 14H9.66a14.9 14.9 0 0 1 0-4h4.68a14.9 14.9 0 0 1 0 4m.23 5.56A15.7 15.7 0 0 0 15.95 16h2.95a8 8 0 0 1-4.33 3.56M16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.8 7.8 0 0 1 0 4Z" />
-																	</svg>
-																)}
-															</span>
-														</div>
-														<h2 data-i18n={`${app.key}.title`}>{s(`${app.key}.title`)}</h2>
-														<p data-i18n={`${app.key}.description`}>{s(`${app.key}.description`)}</p>
-														<span class="cta">
-															<span data-i18n={`${app.key}.cta`}>{`${cta[DEFAULT]} ${app.name}`}</span>
-															<span class="arrow" aria-hidden="true">&rarr;</span>
-														</span>
-													</div>
-												</a>
-											) : (
-												<div
-													class:list={["card", app.theme]}
-													style={`--accent: ${app.accent}`}
-												>
-													<div class="soon-visual" aria-hidden="true">
-														<span class="soon-dot"></span>
-													</div>
-													<div class="card-body">
-														<span class="eyebrow" data-i18n="soon.eyebrow">{s("soon.eyebrow")}</span>
-														<h2 data-i18n="soon.title">{s("soon.title")}</h2>
-														<p data-i18n={`${app.key}.description`}>{s(`${app.key}.description`)}</p>
-														<span class="cta muted" data-i18n={`${app.key}.cta`}>{app.name} &middot; {soon[DEFAULT]}</span>
-													</div>
-												</div>
-											)
-										))}
-									</div>
-									<div class="dots" id="dots">
-										{apps.map((app, i) => <button type="button" class="dot" data-index={i} aria-label={app.name}></button>)}
-									</div>
-								</div>
-							</div>
-
-							<div class="vpanel">
-								<section class="about">
-									<div class="about-text">
-										<h2 data-i18n="about.h2">{s("about.h2")}</h2>
-										<p data-i18n="about.body" set:html={s("about.body")}></p>
-									</div>
-									<div class="about-bottom">
-										{/* Shapes and photo share one coordinate space, so the decoration
-										    stays put behind the figure at any viewport size. Shapes are
-										    drawn first — SVG has no z-index, paint order is document order. */}
-										<svg class="about-figure" viewBox="0 0 260 260" role="img" aria-label="Fede">
-											<circle class="blob blob-a" cx="132" cy="112" r="86" />
-											<circle class="blob blob-b" cx="196" cy="70" r="30" />
-											{/* Tilt lives on a wrapper: a CSS transform on the rect itself
-											    would override the attribute and flatten the rotation. */}
-											<g transform="rotate(-18 57 75)">
-												<rect class="blob blob-c" x="34" y="52" width="46" height="46" rx="14" />
-											</g>
-											<path class="blob blob-d" d="M206 168 L232 214 L180 214 Z" />
-											<circle class="blob blob-e" cx="52" cy="176" r="13" />
-											<image class="avatar" href={personas[0].img} x="14" y="6" width="232" height="254" preserveAspectRatio="xMidYMax meet" />
-										</svg>
-										<a class="about-link" href="https://instagram.com/kodewari_dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @kodewari_dev">
-											<svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
-												<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-												<circle cx="12" cy="12" r="4.5" />
-												<circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
-											</svg>
-											<span>
-												<span class="about-link-label" data-i18n="about.follow">{s("about.follow")}</span>
-												<strong>@kodewari_dev</strong>
-											</span>
-											<span class="arrow" aria-hidden="true">&rarr;</span>
-										</a>
-									</div>
-								</section>
-							</div>
-						</div>
-					</div>
+				<div class="pitch">
+					<p data-i18n="hero.lede">{s("hero.lede")}</p>
+					<a class="btn" href="#apps" data-i18n="hero.cta">{s("hero.cta")}</a>
 				</div>
 
-				<div class="deck">
-					<div class="nav">
-						<div class="nav-cluster">
-							<button class="nav-btn" data-scroll="-1" aria-label={s("a11y.up")} data-i18n="a11y.up" data-i18n-attr="aria-label">&uarr;</button>
-							<div class="nav-row">
-								<button class="nav-btn" data-dir="-1" aria-label={s("a11y.prev")} data-i18n="a11y.prev" data-i18n-attr="aria-label">&larr;</button>
-								<button class="nav-btn" data-scroll="1" aria-label={s("a11y.down")} data-i18n="a11y.down" data-i18n-attr="aria-label">&darr;</button>
-								<button class="nav-btn" data-dir="1" aria-label={s("a11y.next")} data-i18n="a11y.next" data-i18n-attr="aria-label">&rarr;</button>
-							</div>
-						</div>
+				<img class="fede" src={personas[0].img} alt="Fede" width="1200" height="1200" fetchpriority="high" />
+
+				<div class="who">
+					<p aria-live="polite">
+						<span data-i18n="hero.who">{s("hero.who")}</span>
+						<s class="persona">{personas[0].label[DEFAULT]}</s>
+						<strong data-i18n="hero.job">{s("hero.job")}</strong>
+					</p>
+					<div class="keys">
+						{[-1, 1].map((dir) => {
+							const key = dir < 0 ? "a11y.prev" : "a11y.next";
+							return (
+								<button class="key" data-dir={dir} aria-label={s(key)} data-i18n={key} data-i18n-attr="aria-label">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir < 0 ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"} /></svg>
+								</button>
+							);
+						})}
+						<span data-i18n="hero.keys">{s("hero.keys")}</span>
 					</div>
 				</div>
-			</div>
+			</section>
 
-			{/* Outside .frame on purpose: it sits on the dark page background
-			    below the rounded card, in both layouts. */}
-			<footer class="foot">
-				<span>&copy; 2026 Kodewari</span>
-				<span data-i18n="foot.made">{s("foot.made")}</span>
-			</footer>
+			{/* El muro: cada proyecto nuevo es una entrada más en `apps`, y el
+			    hueco de «Algo nuevo» se ajusta solo para cerrar la fila. */}
+			<section class="wall" id="apps">
+				{apps.map((app) => (
+					<a class:list={["tile", app.key]} href={app.href} data-app={app.key} aria-haspopup="dialog" data-i18n={`${app.key}.href`} data-i18n-attr="href">
+						<h2>{app.name}</h2>
+						<p data-i18n={`${app.key}.title`}>{s(`${app.key}.title`)}</p>
+						<img src={app.preview} alt="" width="1600" height="1600" loading="lazy" decoding="async" />
+					</a>
+				))}
+				<div class="tile next" style={`--span4: ${4 - (apps.length % 4)}; --span2: ${2 - (apps.length % 2)}`}>
+					<h2 data-i18n="soon.title">{s("soon.title")}</h2>
+					<p data-i18n="lyra.description">{s("lyra.description")}</p>
+				</div>
+			</section>
+
+			<section class="about">
+				<h2 data-i18n="about.h2">{s("about.h2")}</h2>
+				<div class="about-text">
+					<p data-i18n="about.body">{s("about.body")}</p>
+					<p data-i18n="about.enjoy">{s("about.enjoy")}</p>
+					<a class="btn" href="https://instagram.com/kodewari_dev" target="_blank" rel="noopener noreferrer">
+						<span data-i18n="about.follow">{s("about.follow")}</span>
+					</a>
+				</div>
+				<ul class="team">
+					{personas.map((p, i) => (
+						<li>
+							<img src={p.img} alt="" width="1200" height="1200" loading="lazy" decoding="async" />
+							<span data-persona={i}>{p.label[DEFAULT]}</span>
+						</li>
+					))}
+				</ul>
+			</section>
 		</main>
 
-		{/* Outside main: .frame's entrance animation leaves a transform/filter
-		    behind, which would trap position: fixed children. */}
-		<AppWindows apps={apps.filter((app) => app.href)} s={s} />
+		<footer class="foot">
+			<span>&copy; 2026 Kodewari</span>
+			<span data-i18n="foot.made">{s("foot.made")}</span>
+		</footer>
+
+		<AppWindows apps={apps} s={s} />
 
 		<script id="i18n-data" is:inline type="application/json" set:html={JSON.stringify(dict)}></script>
 		<script id="persona-data" is:inline type="application/json" set:html={JSON.stringify(personas)}></script>
-		<script id="icon-data" is:inline type="application/json" set:html={JSON.stringify(apps.filter((a) => a.icon).map((a) => a.icon))}></script>
 
 		<script>
-			const dict: Record<string, Record<string, string>> = JSON.parse(
-				document.getElementById("i18n-data")!.textContent!,
-			);
-			const personas: { img: string; label: Record<string, string> }[] = JSON.parse(
-				document.getElementById("persona-data")!.textContent!,
-			);
-			// Declared up here, not next to the cycler below: applyLocale runs
-			// during init and calls applyPersona, which would hit the temporal
-			// dead zone if this lived further down.
-			let personaIndex = 0;
+			const read = (id: string) => JSON.parse(document.getElementById(id)!.textContent!);
+			const dict: Record<string, Record<string, string>> = read("i18n-data");
+			const personas: { img: string; room: string; label: Record<string, string> }[] = read("persona-data");
 			const locales = Object.keys(dict);
-			const defaultLocale = document.documentElement.lang;
+			const hero = document.getElementById("hero")!;
+			const fede = hero.querySelector<HTMLImageElement>(".fede")!;
+			const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+			let locale = document.documentElement.lang;
+			let current = 0;
 
-			// Applies to the whole document, so it also covers the slider
-			// clones injected below — they carry their data-i18n attributes.
+			function showLabels() {
+				hero.querySelector(".persona")!.textContent = personas[current].label[locale];
+				document.querySelectorAll<HTMLElement>("[data-persona]").forEach((el) => {
+					el.textContent = personas[Number(el.dataset.persona)].label[locale];
+				});
+			}
+
 			function applyLocale(loc: string) {
-				const strings = dict[loc];
+				locale = loc;
 				document.documentElement.lang = loc;
 				document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
-					const value = strings[el.dataset.i18n!];
+					const value = dict[loc][el.dataset.i18n!];
 					if (value === undefined) return;
 					const attr = el.dataset.i18nAttr;
 					if (attr) el.setAttribute(attr, value);
-					// innerHTML is unreliable on SVG nodes, and any string
-					// targeting one is plain text anyway.
-					else if (el instanceof SVGElement) el.textContent = value;
 					else el.innerHTML = value;
 				});
 				document.querySelectorAll<HTMLElement>(".lang").forEach((btn) => {
-					btn.classList.toggle("active", btn.dataset.lang === loc);
 					btn.setAttribute("aria-pressed", String(btn.dataset.lang === loc));
 				});
-				// about.body is rewritten wholesale above, which restores the
-				// default persona label — put the chosen one back.
-				applyPersona();
+				showLabels();
 			}
 
-			// Stored choice wins; otherwise fall back to the browser's
-			// preference (in the order the user ranked their languages), and to the server-rendered default if neither
-			// matches a locale we actually have.
-			let locale = localStorage.getItem("lang") || "";
-			if (!locales.includes(locale)) {
-				locale =
-					navigator.languages
-						.map((n) => n.toLowerCase().split("-")[0])
-						.find((n) => locales.includes(n)) ||
-					defaultLocale;
-			}
-			if (locale !== defaultLocale) applyLocale(locale);
+			// Manda la elección guardada; si no, el primer idioma del navegador
+			// que tengamos; si no, el del servidor.
+			const wanted = [
+				localStorage.getItem("lang") ?? "",
+				...navigator.languages.map((n) => n.toLowerCase().split("-")[0]),
+			].find((n) => locales.includes(n));
+			if (wanted && wanted !== locale) applyLocale(wanted);
 
 			document.querySelectorAll<HTMLElement>(".lang").forEach((btn) => {
 				btn.addEventListener("click", () => {
-					locale = btn.dataset.lang!;
-					localStorage.setItem("lang", locale);
-					applyLocale(locale);
+					localStorage.setItem("lang", btn.dataset.lang!);
+					applyLocale(btn.dataset.lang!);
 				});
 			});
 
-			// The hero is panel 1 on mobile; on desktop it moves into the left
-			// grid column, leaving the cycle as apps -> bio. Moving the node
-			// rather than duplicating it keeps one i18n target.
-			//
-			// Must run before any cloning below — the panel set has to be final
-			// by then. Crossing the breakpoint later reloads instead (see the
-			// matchMedia listener at the bottom).
-			const MOBILE = "(max-width: 900px)";
-			const heroPanel = document.querySelector<HTMLElement>(".hero-panel")!;
-			const hero = heroPanel.querySelector<HTMLElement>(".hero")!;
-			const grid = document.querySelector<HTMLElement>(".grid")!;
-			const isMobile = () => matchMedia(MOBILE).matches;
+			// --- Cambio de disfraz ---------------------------------------
+			// Fede se agacha, la sala se pinta desde donde estaba y sube vestido
+			// de otra cosa. El color elegido se queda en toda la página.
+			const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+			let turn = 0;
 
-			const deck = document.querySelector<HTMLElement>(".deck")!;
-			const nav = deck.querySelector<HTMLElement>(".nav")!;
+			async function dress(dir: number) {
+				const mine = ++turn;
+				current = (current + dir + personas.length) % personas.length;
+				const { img, room } = personas[current];
+				showLabels();
 
-			if (!isMobile()) {
-				grid.insertBefore(hero, grid.firstChild);
-				heroPanel.remove();
-				// Desktop: the keyboard belongs under the hero copy. The deck
-				// only exists to stack it with the panels on mobile.
-				hero.appendChild(nav);
-				deck.remove();
-			}
+				const next = new Image();
+				next.src = img;
+				const ready = next.decode().catch(() => {});
+				const quick = reduced.matches;
+				const down = fede.animate({ transform: "translateY(105%)" }, { duration: quick ? 0 : 200, easing: "ease-in", fill: "forwards" });
+				await Promise.all([down.finished.catch(() => {}), ready]);
+				// Otra pulsación llegó mientras tanto: el cambio ya es suyo.
+				if (mine !== turn) return;
 
-			const slider = document.getElementById("slider") as HTMLElement;
-			const dots = Array.from(document.querySelectorAll<HTMLElement>(".dot"));
-			const dirButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-dir]"));
-			const cardCount = dots.length;
-			const AUTOPLAY_MS = 6000;
-			const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-			// Infinite loop: scroll past either end onto a clone, then snap
-			// back to the matching real card. Cards are narrower than the
-			// viewport, so the neighbour of a snapped card is always partly
-			// visible — hence a full run of head clones rather than one, plus
-			// a spacer so the last clone can still reach its snap position.
-			const realCards = Array.from(slider.querySelectorAll<HTMLElement>(".card"));
-			const headClones = realCards.map((card) => card.cloneNode(true) as HTMLElement);
-			const tailClone = realCards[realCards.length - 1].cloneNode(true) as HTMLElement;
-			// Still clickable, but skipped by Tab and screen readers: each app
-			// should be announced once.
-			[...headClones, tailClone].forEach((clone) => {
-				clone.tabIndex = -1;
-				clone.setAttribute("aria-hidden", "true");
-			});
-			headClones.forEach((clone) => slider.appendChild(clone));
-			slider.insertBefore(tailClone, realCards[0]);
-
-			const sliderSpacer = document.createElement("div");
-			sliderSpacer.setAttribute("aria-hidden", "true");
-			sliderSpacer.style.flex = "0 0 auto";
-			sliderSpacer.style.width = `${Math.max(slider.clientWidth - headClones[0].offsetWidth, 0)}px`;
-			slider.appendChild(sliderSpacer);
-
-			let timer: ReturnType<typeof setInterval> | null = null;
-			let settling = false;
-			// Set while a programmatic scroll is in flight. Reading
-			// currentIndex() mid-animation gives a half-way slot, so a fast
-			// second press would aim from the wrong place; ignore presses
-			// until scrollend clears this.
-			let sliding = false;
-
-			function cardWidth() {
-				const card = slider.querySelector<HTMLElement>(".card");
-				if (!card) return 0;
-				const style = getComputedStyle(slider);
-				const gap = parseFloat(style.columnGap || style.gap || "0");
-				return card.offsetWidth + gap;
-			}
-
-			// Position 0 is the leading clone, 1..cardCount are the real
-			// cards, cardCount + 1 is the trailing clone.
-			function currentSlot() {
-				return Math.round(slider.scrollLeft / cardWidth());
-			}
-
-			function currentIndex() {
-				return (currentSlot() - 1 + cardCount) % cardCount;
-			}
-
-			function updateDots() {
-				const index = currentIndex();
-				dots.forEach((dot, i) => {
-					dot.classList.toggle("active", i === index);
-					dot.setAttribute("aria-current", String(i === index));
-				});
-			}
-
-			function scrollToSlot(slot: number, behavior: ScrollBehavior) {
-				slider.scrollTo({ left: slot * cardWidth(), behavior });
-			}
-
-			let slideTimer: ReturnType<typeof setTimeout> | null = null;
-
-			function goTo(index: number) {
-				sliding = true;
-				scrollToSlot(index + 1, REDUCED ? "instant" : "smooth");
-				// Safari has no scrollend event, so the lock needs a
-				// fallback release or the arrows would stay dead there.
-				if (slideTimer) clearTimeout(slideTimer);
-				slideTimer = setTimeout(() => { sliding = false; }, 800);
-			}
-
-			// Maps any out-of-range slot back to its real counterpart: a fast
-			// flick carries momentum well past the boundary clone, so matching
-			// only slots 0 and cardCount + 1 isn't enough.
-			function settleLoop() {
-				const slot = currentSlot();
-				if (slot >= 1 && slot <= cardCount) return;
-				settling = true;
-				scrollToSlot(((slot - 1 + cardCount) % cardCount) + 1, "instant");
-				requestAnimationFrame(() => { settling = false; });
-			}
-
-			// Once the visitor drives the carousel it's theirs: autoplay never
-			// comes back. Hover and focus only pause it.
-			let autoplayOver = REDUCED;
-
-			function endAutoplay() {
-				autoplayOver = true;
-				stopAutoplay();
-			}
-
-			function startAutoplay() {
-				stopAutoplay();
-				if (autoplayOver) return;
-				timer = setInterval(() => {
-					// Nothing should move behind a window someone is reading.
-					if (document.querySelector(".win:not([hidden])")) return;
-					goTo(currentIndex() + 1);
-				}, AUTOPLAY_MS);
-			}
-
-			function stopAutoplay() {
-				if (timer) clearInterval(timer);
-				timer = null;
-			}
-
-			dirButtons.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					// On the bio panel there are no cards to slide, so the same
-					// arrows cycle the avatar/title personas instead.
-					if (onBio()) {
-						cyclePersona(Number(btn.dataset.dir));
-						// Reset the countdown so a manual pick gets its full
-						// dwell instead of being cut short by a pending tick.
-						startPersonaAuto();
-						return;
-					}
-					// The hero panel (mobile only) has neither cards nor an
-					// avatar — sliding the off-screen carousel from here would
-					// leave the user on a card they never saw move.
-					if (onHero()) return;
-					if (sliding) return;
-					goTo(currentIndex() + Number(btn.dataset.dir));
-					endAutoplay();
-				});
-			});
-
-			scrollToSlot(1, "instant");
-
-			const vslider = document.getElementById("vslider") as HTMLElement;
-			const realVPanels = Array.from(vslider.querySelectorAll<HTMLElement>(".vpanel"));
-			const vpanelCount = realVPanels.length;
-
-			// Same trick as the horizontal slider, so the vertical slide always
-			// keeps moving in the direction pressed instead of rewinding.
-			// The clones are decorative, so strip their ids — a duplicate id
-			// would make getElementById pick the wrong #slider/#dots.
-			function stripIds(el: HTMLElement) {
-				el.removeAttribute("id");
-				el.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-				el.setAttribute("inert", "");
-			}
-
-			// Clone *after* the horizontal slider finished injecting its own
-			// clones and spacer, so the copy isn't a stale snapshot of a
-			// half-built slider.
-			const vHeadClone = realVPanels[0].cloneNode(true) as HTMLElement;
-			const vTailClone = realVPanels[realVPanels.length - 1].cloneNode(true) as HTMLElement;
-			stripIds(vHeadClone);
-			stripIds(vTailClone);
-			vslider.appendChild(vHeadClone);
-			vslider.insertBefore(vTailClone, realVPanels[0]);
-
-			// cloneNode copies markup, not scroll position — mirror the live
-			// one into the clone before it slides into view, or the card the
-			// user was on pops in and vanishes when the loop snaps back.
-			const clonedSlider = vHeadClone.querySelector<HTMLElement>(".slider");
-			const clonedDots = Array.from(vHeadClone.querySelectorAll<HTMLElement>(".dot"));
-
-			function syncHeadClone() {
-				if (clonedSlider) clonedSlider.scrollLeft = slider.scrollLeft;
-				const index = currentIndex();
-				clonedDots.forEach((dot, i) => dot.classList.toggle("active", i === index));
-			}
-
-			// Slot 0 is the trailing clone, 1..vpanelCount are the real
-			// panels, vpanelCount + 1 is the leading clone.
-			let vslot = 1;
-			let vsettling = false;
-
-			function setVTransform(slot: number, behavior: "smooth" | "instant") {
-				vslider.style.transition = behavior === "smooth" ? "" : "none";
-				vslider.style.transform = `translateY(-${slot * 100}%)`;
-				if (behavior === "instant") {
-					// Force the browser to apply the transform before re-enabling transitions.
-					void vslider.offsetHeight;
-					vslider.style.transition = "";
+				fede.src = img;
+				document.querySelector('meta[name="theme-color"]')!.setAttribute("content", room);
+				if (quick) document.body.style.setProperty("--room", room);
+				else {
+					const paint = document.createElement("div");
+					paint.className = "paint";
+					paint.style.background = room;
+					hero.prepend(paint);
+					paint.animate({ clipPath: ["circle(0 at 50% 100%)", "circle(125% at 50% 100%)"] }, { duration: 700, easing: EASE, fill: "forwards" })
+						.onfinish = () => {
+							if (mine === turn) document.body.style.setProperty("--room", room);
+							paint.remove();
+						};
 				}
+				fede.getAnimations().forEach((a) => a.cancel());
+				fede.animate({ transform: ["translateY(105%)", "none"] }, { duration: quick ? 0 : 520, easing: EASE });
 			}
 
-			// Set while the panel transition is running, so a second press
-			// can't start a new slide from a half-way position.
-			let vsliding = false;
+			const keys = Array.from(hero.querySelectorAll<HTMLButtonElement>(".key"));
+			keys.forEach((key) => key.addEventListener("click", () => dress(Number(key.dataset.dir))));
+			fede.addEventListener("click", () => dress(1));
 
-			let vslideTimer: ReturnType<typeof setTimeout> | null = null;
-
-			// Off-screen panels are only clipped, so without this Tab lands on
-			// links nobody can see and the browser scrolls the clip box to them.
-			function syncPanels() {
-				realVPanels.forEach((panel, i) => { panel.inert = i + 1 !== vslot; });
-			}
-
-			function goToVSlot(nextSlot: number) {
-				// ~640KB of avatars: only fetched by those who visit the bio
-				// (slot 0 is its clone, reached by wrapping upwards).
-				if (nextSlot === BIO_SLOT || nextSlot === 0) warmPersonas();
-				// The head clone is about to scroll into view — make it match
-				// the real panel it's standing in for.
-				if (nextSlot === vpanelCount + 1) syncHeadClone();
-				vslot = nextSlot;
-				vsliding = true;
-				setVTransform(vslot, "smooth");
-				// transitionend never fires if the tab is backgrounded
-				// mid-slide; without this the arrows would stay dead.
-				if (vslideTimer) clearTimeout(vslideTimer);
-				vslideTimer = setTimeout(() => { vsliding = false; }, 800);
-			}
-
-			vslider.addEventListener("transitionend", (event) => {
-				// transitionend bubbles: a card hover inside a panel would
-				// otherwise clear the lock mid-slide.
-				if (event.target !== vslider || (event as TransitionEvent).propertyName !== "transform") return;
-				vsliding = false;
-				if (vsettling) return;
-				if (vslot === 0) {
-					vsettling = true;
-					vslot = vpanelCount;
-					setVTransform(vslot, "instant");
-					vsettling = false;
-				} else if (vslot === vpanelCount + 1) {
-					vsettling = true;
-					vslot = 1;
-					setVTransform(vslot, "instant");
-					vsettling = false;
-				}
-				syncPanels();
+			// Las teclas dibujadas son las de verdad, mientras se ven y no hay
+			// una ficha abierta delante.
+			let heroVisible = true;
+			new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0.3 }).observe(hero);
+			addEventListener("keydown", (e) => {
+				const key = keys[["ArrowLeft", "ArrowRight"].indexOf(e.key)];
+				if (!key || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+				if (!heroVisible || document.querySelector(".win:not([hidden])")) return;
+				key.classList.add("pressed");
+				key.click();
 			});
-
-			setVTransform(vslot, "instant");
-			syncPanels();
-
-			// --- Persona easter egg -------------------------------------
-			// Derived, not hardcoded: the hero joins the panel set on mobile,
-			// which shifts the bio from slot 2 to slot 3. Slot numbering
-			// starts at 1 (slot 0 is the trailing clone).
-			const BIO_SLOT = realVPanels.findIndex((p) => p.querySelector(".about")) + 1;
-			const onBio = () => vslot === BIO_SLOT;
-
-			// -1 on desktop, where the hero was lifted out of the slider and
-			// no slot ever matches.
-			const HERO_SLOT = realVPanels.findIndex((p) => p.classList.contains("hero-panel")) + 1;
-			const onHero = () => HERO_SLOT > 0 && vslot === HERO_SLOT;
-
-			// The bio panel is cloned for the vertical loop and stripIds() drops
-			// the id from those copies, so query by class to update the real
-			// node and its clones together.
-			function applyPersonaLabel() {
-				const persona = personas[personaIndex];
-				document.querySelectorAll<HTMLElement>(".about-text .persona").forEach((el) => {
-					el.textContent = persona.label[locale] ?? persona.label[defaultLocale];
-				});
-			}
-
-			function applyPersona() {
-				document.querySelectorAll<SVGImageElement>(".about-figure .avatar").forEach((img) => {
-					img.setAttribute("href", personas[personaIndex].img);
-				});
-				applyPersonaLabel();
-			}
-
-			// Guards against a second press mid-swap, which would otherwise
-			// leave the avatar stuck off-frame.
-			let swapping = false;
-			const SWAP_OUT_MS = 190;
-
-			const PERSONA_MS = 4000;
-			let personaTimer: ReturnType<typeof setInterval> | null = null;
-
-			// Only runs while the bio is the visible panel — cycling avatars
-			// nobody can see would just burn battery, and the user would land
-			// on a random persona instead of the default.
-			function startPersonaAuto() {
-				stopPersonaAuto();
-				if (REDUCED) return;
-				personaTimer = setInterval(() => {
-					if (onBio()) cyclePersona(1);
-				}, PERSONA_MS);
-			}
-
-			function stopPersonaAuto() {
-				if (personaTimer) clearInterval(personaTimer);
-				personaTimer = null;
-			}
-
-			// A hidden tab keeps firing intervals, so coming back would replay
-			// a queue of swaps at once.
-			document.addEventListener("visibilitychange", () => {
-				if (document.hidden) stopPersonaAuto();
-				else startPersonaAuto();
-			});
-
-			// Gate each swap on the target bitmap being decoded, or the avatar
-			// arrives half-painted mid-animation on a slow connection.
-			const personaReady = new Map<string, Promise<void>>();
-
-			function preloadPersona(src: string) {
-				let ready = personaReady.get(src);
-				if (!ready) {
-					// decode() resolves once the bitmap is usable; onload alone
-					// still leaves a decode to do on the first paint.
-					ready = new Promise<void>((resolve) => {
-						const img = new Image();
-						img.onload = () => img.decode().then(() => resolve(), () => resolve());
-						img.onerror = () => resolve();
-						img.src = src;
-					});
-					personaReady.set(src, ready);
-				}
-				return ready;
-			}
-
-			const warmPersonas = () => personas.forEach((p) => preloadPersona(p.img));
-
-			function cyclePersona(dir: number) {
-				if (swapping) return;
-				personaIndex = (personaIndex + dir + personas.length) % personas.length;
-
-				const avatars = Array.from(
-					document.querySelectorAll<SVGImageElement>(".about-figure .avatar"),
-				);
-				// The label isn't animated, so swap it immediately.
-				applyPersonaLabel();
-
-				if (REDUCED || !avatars.length) {
-					applyPersona();
-					return;
-				}
-
-				swapping = true;
-				avatars.forEach((img) => img.classList.add("swapping"));
-				// Shapes drift out as the avatar drops, then spring back while
-				// the new one rises.
-				const figures = Array.from(document.querySelectorAll<SVGElement>(".about-figure"));
-				figures.forEach((fig) => fig.classList.add("reacting"));
-
-				// Hold the avatar off-frame until both the drop has played and
-				// the incoming file is decoded — whichever takes longer. Without
-				// the second half the swap fired on time but with nothing to
-				// paint, which is what read as the image "jumping".
-				const target = personas[personaIndex].img;
-				Promise.all([
-					new Promise((resolve) => setTimeout(resolve, SWAP_OUT_MS)),
-					preloadPersona(target),
-				]).then(() => {
-					// A newer swap may have started while this one waited on the
-					// network; that one owns the avatar now. Release the lock so
-					// the field doesn't freeze on a stale swap.
-					if (personas[personaIndex].img !== target) {
-						swapping = false;
-						return;
-					}
-
-					// Swap the file while the avatar sits off-frame, then let
-					// it rise back up with the incoming easing.
-					applyPersona();
-					avatars.forEach((img) => {
-						img.classList.add("entering");
-						// Flush the off-frame position before clearing it, or
-						// both changes batch into one frame and the entrance
-						// never animates.
-						void img.getBoundingClientRect();
-						img.classList.remove("swapping");
-					});
-					// Release the shapes as the new avatar comes up, so they
-					// settle together instead of after it.
-					figures.forEach((fig) => fig.classList.remove("reacting"));
-					setTimeout(() => {
-						avatars.forEach((img) => img.classList.remove("entering"));
-						swapping = false;
-					}, 300);
-				});
-			}
-
-			const scrollButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".nav-btn[data-scroll]"));
-			function travel(dir: number) {
-				if (vsliding) return;
-				goToVSlot(vslot + dir);
-				endAutoplay();
-			}
-
-			scrollButtons.forEach((btn) => {
-				btn.addEventListener("click", () => travel(Number(btn.dataset.scroll)));
-			});
-
-			// The page draws a keyboard, so the real one has to work too — and
-			// so do the wheel and a vertical swipe, which people try first.
-			// All of them stand down while a dialog is open or when the page
-			// itself scrolls (short viewports, see the max-height query).
-			const blocked = () => !!document.querySelector(".win:not([hidden]), dialog[open]");
-			const pageScrolls = () =>
-				document.documentElement.scrollHeight > document.documentElement.clientHeight + 1;
-
-			const KEYS: Record<string, string> = {
-				ArrowUp: "[data-scroll='-1']",
-				ArrowDown: "[data-scroll='1']",
-				ArrowLeft: "[data-dir='-1']",
-				ArrowRight: "[data-dir='1']",
-			};
-			addEventListener("keydown", (event) => {
-				const key = KEYS[event.key];
-				if (!key || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-				if (blocked() || (event.key.match(/Up|Down/) && pageScrolls())) return;
-				event.preventDefault();
-				const btn = nav.querySelector<HTMLButtonElement>(key)!;
-				btn.classList.add("pressed");
-				if (!event.repeat) btn.click();
-			});
-			const releaseKeys = () =>
-				nav.querySelectorAll(".pressed").forEach((btn) => btn.classList.remove("pressed"));
-			addEventListener("keyup", releaseKeys);
-			addEventListener("blur", releaseKeys);
-
-			const vwrap = vslider.parentElement!;
-
-			// One gesture, one panel: trackpads keep sending wheel events for a
-			// while after the fingers lift, so wait for a quiet gap.
-			let lastWheel = 0;
-			vwrap.addEventListener("wheel", (event) => {
-				if (event.ctrlKey || pageScrolls() || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-				const fresh = event.timeStamp - lastWheel > 180;
-				lastWheel = event.timeStamp;
-				if (fresh) travel(Math.sign(event.deltaY));
-			}, { passive: true });
-
-			let touchX = 0;
-			let touchY = 0;
-			vwrap.addEventListener("touchstart", (event) => {
-				touchX = event.touches[0].clientX;
-				touchY = event.touches[0].clientY;
-			}, { passive: true });
-			vwrap.addEventListener("touchend", (event) => {
-				const dx = event.changedTouches[0].clientX - touchX;
-				const dy = event.changedTouches[0].clientY - touchY;
-				if (pageScrolls() || Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
-				travel(dy < 0 ? 1 : -1);
-			}, { passive: true });
-
-			dots.forEach((dot, i) => {
-				dot.addEventListener("click", () => {
-					if (sliding) return;
-					goTo(i);
-					endAutoplay();
-				});
-			});
-
-			slider.addEventListener("mouseenter", stopAutoplay);
-			slider.addEventListener("mouseleave", startAutoplay);
-			slider.addEventListener("focusin", stopAutoplay);
-			slider.addEventListener("focusout", startAutoplay);
-			slider.addEventListener("pointerdown", endAutoplay);
-
-			slider.addEventListener("scroll", () => {
-				requestAnimationFrame(updateDots);
-				// scrollend only fires once momentum fully stops, which is too
-				// late for a hard flick: it can coast past the clone run into
-				// the spacer, showing blank. Wrap mid-scroll once it leaves the
-				// clones entirely, so there is always a card under the flick.
-				// Only while free-scrolling — wrapping during a programmatic
-				// smooth scroll would cancel it.
-				if (settling || sliding) return;
-				const slot = currentSlot();
-				if (slot < 0 || slot > cardCount + 1) settleLoop();
-			});
-			slider.addEventListener("scrollend", () => {
-				if (!settling) settleLoop();
-				sliding = false;
-			});
-			// The panel set differs across the breakpoint (the hero is a panel
-			// only on mobile) and the clones are built once at load, so a
-			// resize across it rebuilds from scratch rather than trying to
-			// re-thread the loop live. Rotating a phone stays on one side of
-			// 900px, so this effectively only fires on a desktop resize.
-			matchMedia(MOBILE).addEventListener("change", () => location.reload());
-
-			// Nudge the down key until the user first travels. Mobile opens on
-			// the hero with no cards in sight, so the keyboard is the only way
-			// forward and needs to advertise itself.
-			const downBtn = document.querySelector<HTMLElement>(".nav-btn[data-scroll='1']");
-			if (downBtn && isMobile()) {
-				downBtn.classList.add("beckon");
-				const stopBeckon = () => downBtn.classList.remove("beckon");
-				downBtn.addEventListener("click", stopBeckon, { once: true });
-				// Any vertical travel counts as "they found it", including a
-				// swipe, so the hint doesn't outstay its purpose.
-				vslider.addEventListener("transitionend", stopBeckon, { once: true });
-			}
-
-			// --- Hero drift (mobile) ------------------------------------
-			// App icons and hearts floating behind the hero copy. Each piece
-			// runs one CSS animation across the panel; the left/right arrows
-			// flip animation-direction, so the whole field reverses without
-			// restarting or a per-frame loop.
-			const drift = document.querySelector<HTMLElement>(".drift");
-			if (drift && isMobile() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				const icons: string[] = JSON.parse(
-					document.getElementById("icon-data")!.textContent!,
-				);
-				const HEART =
-					'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9Z"/></svg>';
-
-				// One piece per band, evenly spaced, with only a small jitter
-				// inside its own band — enough to look unplanned without two
-				// pieces sharing a lane. The field is inset from the top and
-				// bottom edges (see TOP/SPAN) so nothing clips against them.
-				const COUNT = 11;
-				const TOP = 6;
-				const SPAN = 84;
-				const bandHeight = SPAN / COUNT;
-
-				for (let i = 0; i < COUNT; i++) {
-					const piece = document.createElement("span");
-					piece.className = "drift-piece";
-					const isHeart = i % 3 === 2;
-					if (isHeart) {
-						piece.innerHTML = HEART;
-						piece.classList.add("is-heart");
-					} else {
-						const img = document.createElement("img");
-						img.src = icons[i % icons.length];
-						img.alt = "";
-						piece.appendChild(img);
-					}
-
-					// Jitter stays inside the band's middle 60%, so a piece
-					// can't drift into its neighbour's lane.
-					const jitter = (Math.random() - 0.5) * bandHeight * 0.6;
-					piece.style.top = `${TOP + i * bandHeight + bandHeight / 2 + jitter}%`;
-					piece.style.setProperty("--size", `${30 + Math.random() * 22}px`);
-					const dur = 19 + Math.random() * 10;
-					piece.style.setProperty("--dur", `${dur}s`);
-					// Negative delay starts each piece mid-flight, so the field
-					// is already populated on the first frame instead of
-					// streaming in from one edge. Spread over the full duration
-					// so the spacing along each lane stays even.
-					piece.style.animationDelay = `${-Math.random() * dur}s`;
-					drift.appendChild(piece);
-				}
-
-				// Two separate animations rather than animation-direction:
-				// reverse retraces the same path instead of continuing the
-				// other way. The tracks run opposite, so mirror each piece's
-				// progress (p -> 1-p) across the swap — same screen position on
-				// the new track, so pieces turn around where they stand.
-				function setDriftDirection(toRight: boolean) {
-					if (drift!.classList.contains("to-right") === toRight) return;
-
-					// Read progress off the old track first — once the class
-					// changes, getAnimations() reports the new one.
-					const pieces = Array.from(drift!.querySelectorAll<HTMLElement>(".drift-piece"));
-					const progress = pieces.map((piece) => {
-						const anim = piece.getAnimations()[0];
-						return anim
-							? ((anim.effect as KeyframeEffect).getComputedTiming().progress ?? 0)
-							: 0;
-					});
-
-					drift!.classList.toggle("to-right", toRight);
-
-					// Re-seed the negative delay instead of setting currentTime:
-					// the delay is what positioned these pieces at setup, and
-					// mixing the two leaves the animation unresolved for a frame
-					// (every piece snapping to its start position).
-					pieces.forEach((piece, i) => {
-						const dur = parseFloat(piece.style.getPropertyValue("--dur"));
-						piece.style.animationDelay = `${-(1 - progress[i]) * dur}s`;
-					});
-				}
-
-				dirButtons.forEach((btn) => {
-					btn.addEventListener("click", () => {
-						if (!onHero()) return;
-						setDriftDirection(Number(btn.dataset.dir) > 0);
-						syncDriftArrows();
-					});
-				});
-
-				// The arrow pointing the way the field already travels does
-				// nothing, so it reads as disabled until the other one is used.
-				function syncDriftArrows() {
-					const toRight = drift!.classList.contains("to-right");
-					dirButtons.forEach((btn) => {
-						const isRight = Number(btn.dataset.dir) > 0;
-						btn.classList.toggle("inert-dir", isRight === toRight);
-					});
-				}
-
-				// The keyboard is shared with the other panels, where both
-				// arrows always work — so the disabled look is cleared on the
-				// way out and restored on the way back in.
-				function updateDriftArrows() {
-					if (onHero()) syncDriftArrows();
-					else dirButtons.forEach((btn) => btn.classList.remove("inert-dir"));
-				}
-				vslider.addEventListener("transitionend", updateDriftArrows);
-				syncDriftArrows();
-			}
-
-			updateDots();
-			startAutoplay();
-			startPersonaAuto();
-
+			const release = () => keys.forEach((key) => key.classList.remove("pressed"));
+			addEventListener("keyup", release);
+			addEventListener("blur", release);
 		</script>
 	</body>
 </html>
 
 <style>
-	/* Self-hosted so every platform renders the same face. -apple-system used
-	   to win here, which meant SF Pro on Apple devices and Roboto everywhere
-	   else — the reason the type looked wrong on Android. Inter is the
-	   closest match to SF Pro that can actually be redistributed.
-	   One variable file covers every weight the page uses. */
+	@font-face {
+		font-family: "Bagel";
+		src: url("/fonts/bagel-latin.woff2") format("woff2");
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Familjen";
+		src: url("/fonts/familjen-latin.woff2") format("woff2");
+		font-weight: 400 700;
+		font-display: swap;
+	}
+
+	/* La usan las fichas de AppWindows. */
 	@font-face {
 		font-family: "InterVar";
 		src: url("/fonts/inter-latin.woff2") format("woff2");
 		font-weight: 100 900;
-		font-style: normal;
 		font-display: swap;
 	}
 
-	:global(html, body) {
+	:global(html) {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	:global(body) {
+		--ink: #101012;
+		--gut: clamp(1.25rem, 3.4vw, 3.5rem);
 		margin: 0;
-		height: 100%;
-		overflow: hidden;
-		background: #17181a;
-		color: #0c0c0d;
-		font-family: "InterVar", -apple-system, BlinkMacSystemFont, "Inter",
-			"Helvetica Neue", Arial, sans-serif;
+		background: var(--ink);
+		color: var(--ink);
+		font: 500 1.125rem/1.5 "Familjen", "Helvetica Neue", Arial, sans-serif;
 	}
 
 	:global(*) {
 		box-sizing: border-box;
-		/* Mobile browsers paint their own grey flash on tap, on top of
-		   whatever the element already does. */
 		-webkit-tap-highlight-color: transparent;
 	}
 
-	main {
-		height: 100dvh;
-		width: 100vw;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.7rem;
-		padding: clamp(0.75rem, 2vw, 1.75rem);
-	}
-
-	.frame {
-		--pad: clamp(1.5rem, 3vw, 3rem);
-		/* Kodewari logo turquoise (#57b4bc), softened so black text stays
-		   readable on top of the marker stripe. */
-		--marker: color-mix(in srgb, #57b4bc 45%, transparent);
-		/* border-box border eats 1px of the content area the negative
-		   margins below try to bleed into — add it back so the slider
-		   reaches the true outer edge instead of stopping 1px short. */
-		--edge-bleed: calc(-1 * (var(--pad) + 1px));
-		width: 100%;
-		height: 100%;
-		max-width: 1400px;
-		background: #fbfbfa;
-		border-radius: 28px;
-		border: 1px solid #ececeb;
-		display: flex;
-		flex-direction: column;
-		padding: var(--pad);
-		opacity: 0;
-		animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-	}
-
-	:is(.lang, .nav-btn, .dot, .card, .about-link):focus-visible {
-		outline: 3px solid #1f7f88;
-		outline-offset: 2px;
-	}
-
-	/* The slider clips anything outside a card, so its ring goes inside. */
-	.card:focus-visible {
-		outline-offset: -3px;
-	}
-
-	.top {
-		display: flex;
-		align-items: center;
-		/* Locked to the old text-mark height so a bigger logo can't steal
-		   rows from .grid — the logo overflows out of this box instead. */
-		height: clamp(1.1rem, 2vw, 1.5rem);
-		flex: 0 0 auto;
-	}
-
-	.mark {
-		--mark-h: clamp(4.5rem, 8.5vw, 8rem);
-		height: var(--mark-h);
-		width: auto;
-		display: block;
-		/* Bleed mostly downward: the frame has little headroom above the
-		   header, and .grid's top margin absorbs the overflow below. */
-		margin-top: calc(-0.3 * (var(--mark-h) - clamp(1.1rem, 2vw, 1.5rem)));
-		margin-bottom: calc(-0.7 * (var(--mark-h) - clamp(1.1rem, 2vw, 1.5rem)));
-	}
-
-	.langs {
-		margin-left: auto;
-		display: flex;
-		gap: 0.15rem;
-		padding: 0.15rem;
-		border: 1px solid #ececeb;
-		border-radius: 999px;
-		background: #fff;
-		/* The logo overflows its row, so keep the switcher above it. */
-		position: relative;
-		z-index: 1;
-	}
-
-	.lang {
-		border: none;
-		background: none;
-		border-radius: 999px;
-		min-width: 44px;
-		min-height: 32px;
-		padding: 0.3rem 0.6rem;
-		font: inherit;
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		color: #6b6b68;
-		cursor: pointer;
-		transition: background 0.25s ease, color 0.25s ease;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.lang:hover {
-			color: #0c0c0d;
-		}
-	}
-
-	.lang.active {
-		background: #0c0c0d;
+	:global(::selection) {
+		background: var(--ink);
 		color: #fff;
 	}
 
-	.grid {
-		flex: 1 1 auto;
-		display: grid;
-		grid-template-columns: minmax(260px, 1fr) 2fr;
-		grid-template-areas: "hero slider";
-		gap: clamp(1rem, 1.6vw, 1.5rem);
-		margin-top: clamp(1.5rem, 3vh, 2.5rem);
-		min-height: 0;
+	h1,
+	h2 {
+		margin: 0;
+		font-family: "Bagel", "Arial Black", sans-serif;
+		font-weight: 400;
+		line-height: 0.9;
+		letter-spacing: -0.015em;
 	}
 
-	/* The deck rides inside the hero column on desktop: text centred, the
-	   keyboard directly under it — one stack, no row of its own. */
+	p {
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	main :is(a, button):focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 4px;
+		border-radius: 12px;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 52px;
+		padding: 0.6rem 1.5rem;
+		border-radius: 16px;
+		background: var(--btn, var(--ink));
+		color: var(--btn-ink, #fff);
+		font-weight: 700;
+		text-decoration: none;
+		transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.btn:active {
+		scale: 0.96;
+	}
+
+	/* --- Portada ------------------------------------------------------ */
 	.hero {
-		grid-area: hero;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: 1.25rem;
-		padding-right: 1rem;
-		min-height: 0;
-		/* Contains the absolutely-positioned drift layer on mobile. */
 		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		min-height: max(100svh, 640px);
+		padding: clamp(1rem, 2.4vw, 1.75rem) var(--gut) 0;
+		background: var(--room);
+		display: grid;
+		grid-template-columns: 1fr min(43vw, 58svh) 1fr;
+		grid-template-rows: auto auto 1fr;
+		column-gap: clamp(1rem, 2.5vw, 2.5rem);
 	}
 
-	/* The h1/lede pair is wrapped so the hero can be lifted between the
-	   grid column (desktop) and a slider panel (mobile) as one unit. */
-	.hero-text {
+	:global(.paint) {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+
+	.top {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.mark {
+		width: clamp(92px, 9vw, 128px);
+		margin-right: auto;
+	}
+
+	.mark :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.langs {
+		display: flex;
+	}
+
+	.lang {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 1rem;
+		cursor: pointer;
+	}
+
+	.lang[aria-pressed="true"] {
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.35em;
+	}
+
+	h1 {
+		grid-column: 1 / -1;
+		margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+		font-size: min(11.3vw, 20svh);
+		/* Menos, y la coma de arriba choca con la tilde de "cariño". */
+		line-height: 0.95;
+		white-space: nowrap;
+	}
+
+	.fede {
+		grid-area: 3 / 2;
+		align-self: end;
+		justify-self: center;
+		display: block;
+		width: 100%;
+		height: auto;
+		/* El pelo asoma por delante del titular; el gorro de chef, más. */
+		margin-top: -7%;
+		cursor: pointer;
+	}
+
+	.pitch,
+	.who {
+		grid-row: 3;
+		align-self: end;
+		padding-bottom: clamp(1.5rem, 5vh, 3.25rem);
+	}
+
+	.pitch {
+		grid-column: 1;
+	}
+
+	.pitch p {
+		max-width: 34ch;
+	}
+
+	.pitch .btn {
+		margin-top: 1.4rem;
+	}
+
+	.who {
+		grid-column: 3;
+	}
+
+	.who p {
+		font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+		line-height: 1.18;
+		letter-spacing: -0.01em;
+	}
+
+	.who p > * {
+		display: block;
+	}
+
+	.who s {
+		font-weight: 500;
+		text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+		text-decoration-thickness: 0.09em;
+	}
+
+	.who strong {
+		font-weight: 700;
+	}
+
+	.keys {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.4rem;
+		line-height: 1.2;
+	}
+
+	.keys span {
+		margin-left: 0.5rem;
+	}
+
+	/* Tecla de verdad: canto grueso que se hunde al pulsar. */
+	.key {
+		flex: none;
+		width: 56px;
+		height: 52px;
+		padding: 0;
+		border: 0;
+		border-radius: 13px;
+		background: #fff;
+		color: var(--ink);
+		box-shadow: inset 0 -6px 0 #d9dbdc, 0 5px 10px -2px rgb(0 0 0 / 0.3);
+		cursor: pointer;
+		transition: translate 0.1s, box-shadow 0.1s;
+	}
+
+	.key svg {
+		display: block;
+		width: 24px;
+		margin: -4px auto 0;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.key:active,
+	.key:global(.pressed) {
+		translate: 0 4px;
+		box-shadow: inset 0 -2px 0 #d9dbdc, 0 1px 3px rgb(0 0 0 / 0.3);
+	}
+
+	/* --- El muro de proyectos -------------------------------------------- */
+	.wall {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		background: var(--ink);
+	}
+
+	.tile {
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
-		/* Above the drift layer behind it. */
+		min-width: 0;
+		padding-top: clamp(1.25rem, 2.2vw, 2.25rem);
+		overflow: hidden;
+		background: var(--field);
+		color: var(--fg, var(--ink));
+		text-decoration: none;
+	}
+
+	.tile > :is(h2, p) {
+		padding-inline: clamp(1rem, 1.7vw, 1.75rem);
+	}
+
+	.tile h2 {
+		font-size: clamp(2.1rem, 4.4vw, 5rem);
+	}
+
+	.tile p {
+		margin: 0.6rem 0 0.75rem;
+		font-size: clamp(1rem, 1.25vw, 1.25rem);
+		font-weight: 600;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+
+	/* La ilustración trae el mismo fondo que su baldosa: sin costura. */
+	.tile img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-top: auto;
+		transform-origin: 50% 100%;
+		transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	main .tile:focus-visible {
+		outline-offset: -6px;
+	}
+
+	.duo { --field: #d5f24d; }
+	.orion { --field: #120a18; --fg: #f6efe6; }
+	.linx { --field: #fed45e; }
+	.buks { --field: #ececf0; }
+	.gou { --field: #1b4fd0; --fg: #fff; }
+
+	.next {
+		--field: var(--ink);
+		--fg: #7ae0c9;
+		grid-column: span var(--span4);
+		justify-content: center;
+		padding-block: clamp(2.5rem, 4vw, 4rem);
+	}
+
+	.next p {
+		margin: 1.4rem 0 0;
+		max-width: 36ch;
+	}
+
+	/* --- El equipo ------------------------------------------------------- */
+	.about {
+		overflow: hidden;
+		padding: clamp(4rem, 8vw, 7.5rem) var(--gut) 0;
+		background: var(--room);
+		transition: background 0.5s;
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
+		gap: clamp(1.5rem, 4vw, 4rem);
+	}
+
+	.about h2 {
+		font-size: clamp(3rem, 7.4vw, 8rem);
+	}
+
+	.about-text {
+		align-self: end;
+		max-width: 52ch;
+		font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+	}
+
+	.about-text p + p {
+		margin-top: 1rem;
+	}
+
+	.about-text .btn {
+		margin-top: 1.5rem;
+	}
+
+	.team {
+		grid-column: 1 / -1;
+		list-style: none;
+		margin: clamp(1rem, 4vw, 3rem) calc(-1 * var(--gut)) 0;
+		padding: 0;
+		display: flex;
+	}
+
+	.team li {
+		flex: 1 1 0;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Más anchos que su hueco: hombro con hombro, como en una foto de clase. */
+	.team img {
+		display: block;
+		width: 124%;
+		height: auto;
+		margin-left: -12%;
+	}
+
+	.team li:nth-child(odd) img {
 		position: relative;
 		z-index: 1;
 	}
 
-	.vslider-wrap {
-		grid-area: slider;
-	}
-
-	.nav {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		margin-top: 2rem;
-	}
-
-	.nav-cluster {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.35rem;
-	}
-
-	.nav-row {
-		display: flex;
-		gap: 0.35rem;
-	}
-
-	/* Mac keycap: soft square, thin bevel edge, resting shadow that
-	   collapses on :active so the key reads as pressed down. */
-	.nav-btn {
-		width: 52px;
-		height: 52px;
-		border-radius: 9px;
-		border: 1px solid #dcdcd8;
-		background: linear-gradient(#fff, #f4f4f2);
-		color: #55555a;
-		font-size: 1.1rem;
-		line-height: 1;
-		padding-bottom: 2px;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: 0 2px 0 #d7d7d3, 0 3px 5px rgba(12, 12, 13, 0.12);
-		transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease,
-			box-shadow 0.1s ease, border-color 0.15s ease;
-	}
-
-	/* Gated on a real pointer: on touch there's no un-hover, so a tap left
-	   the key stuck in its dark hover state until something else was
-	   touched. Keyed on the input device rather than a width breakpoint, so
-	   a touchscreen laptop behaves correctly too. */
-	@media (hover: hover) and (pointer: fine) {
-		.nav-btn:hover {
-			background: linear-gradient(#0c0c0d, #232326);
-			color: #fff;
-			border-color: #0c0c0d;
-		}
-	}
-
-	.nav-btn:active,
-	.nav-btn:global(.pressed) {
-		transform: translateY(2px);
-		box-shadow: 0 0 0 #d7d7d3, 0 1px 2px rgba(12, 12, 13, 0.14);
-	}
-
-	.hero h1 {
-		margin: 0;
-		font-size: clamp(2rem, 3.4vw, 3.1rem);
-		line-height: 1.05;
-		letter-spacing: -0.03em;
-		font-weight: 600;
-		color: #0c0c0d;
-	}
-
-	/* :global because these spans come from the i18n dictionary via
-	   innerHTML on locale switch, so they never get Astro's scoping
-	   attribute — a scoped selector would style them only on first paint. */
-	.hero h1 :global(.dim) {
-		color: #858581;
-		font-weight: 500;
-	}
-
-	/* Same marker swipe as .hl in the about card, so the accent word reads
-	   as the same gesture rather than a second highlight style. */
-	.hero h1 :global(.pop) {
-		background: linear-gradient(transparent 62%, var(--marker) 62%);
-		padding: 0 0.08em;
-	}
-
-	.lede {
-		margin: 0;
-		max-width: 34ch;
-		font-size: 1rem;
-		line-height: 1.55;
-		color: #6b6b68;
-	}
-
-	.vslider-wrap {
-		min-height: 0;
-		min-width: 0;
-		margin-right: var(--edge-bleed);
-		/* clip, not hidden: focusing something must never scroll this box. */
-		overflow: clip;
-		/* Vertical swipes are ours; horizontal ones stay with the carousel. */
-		touch-action: pan-x pinch-zoom;
-	}
-
-	.vslider {
-		height: 100%;
-		display: flex;
-		flex-direction: column;
-		transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.vpanel {
-		flex: 0 0 100%;
-		min-height: 0;
-		/* The panel is a fixed-height slot in the slider; its content must
-		   fit inside rather than stretch it, or every panel below shifts. */
-		height: 100%;
-		min-width: 0;
-		display: flex;
-	}
-
-	.slider-wrap {
+	.team span {
 		position: relative;
-		display: flex;
-		flex-direction: column;
-		flex: 1 1 auto;
-		min-height: 0;
-		min-width: 0;
-		width: 100%;
-		gap: 0.9rem;
+		z-index: 2;
+		flex: 1;
+		padding: 1.1rem 0.75rem;
+		background: var(--ink);
+		color: #fff;
+		line-height: 1.25;
+		text-align: center;
+		text-wrap: balance;
 	}
 
-	.slider {
-		flex: 1 1 auto;
-		display: flex;
-		gap: clamp(1rem, 1.6vw, 1.5rem);
-		min-height: 0;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-		/* overflow-x: auto makes overflow-y compute to auto as well, which
-		   clipped the top of the cards' hover lift. The padding stays inside
-		   the panel (no negative margin) — .vslider-wrap must keep clipping
-		   flush, or the neighbouring panel shows through. */
-		padding-top: 10px;
-	}
-
-	.slider::-webkit-scrollbar {
-		display: none;
-	}
-
-	.dots {
-		flex: 0 0 auto;
-		display: flex;
-		justify-content: center;
-		/* The buttons are taller than what they draw; give the row back. */
-		margin-top: -0.6rem;
-		padding-right: var(--pad);
-	}
-
-	/* 24px target around a 6px mark. */
-	.dot {
-		min-width: 24px;
-		height: 24px;
-		padding: 0;
-		border: none;
-		border-radius: 999px;
-		background: none;
-		display: grid;
-		place-items: center;
-		cursor: pointer;
-	}
-
-	.dot::before {
-		content: "";
-		width: 6px;
-		height: 6px;
-		border-radius: 999px;
-		background: #8e8e8a;
-		transition: background 0.25s ease, width 0.25s ease;
-	}
-
-	.dot.active::before {
-		background: #0c0c0d;
-		width: 18px;
-	}
-
-	.card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		flex: 0 0 min(78%, 460px);
-		scroll-snap-align: start;
-		border-radius: 22px;
-		text-decoration: none;
-		overflow: hidden;
-		min-height: 0;
-		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.card:hover {
-			transform: translateY(-4px);
-		}
-	}
-
-	.card.dark {
-		background: #101012;
-		color: #f2f2f0;
-	}
-
-	.card.light {
-		background: #f0f0ee;
-		color: #0c0c0d;
-	}
-
-	.card.soon {
-		background: #101012;
-		color: #f2f2f0;
-		cursor: default;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.card.soon:hover {
-			transform: none;
-		}
-	}
-
-	.soon-visual {
-		flex: 1 1 auto;
-		min-height: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background:
-			repeating-linear-gradient(
-				135deg,
-				rgba(255, 255, 255, 0.035) 0 2px,
-				transparent 2px 14px
-			);
-	}
-
-	.soon-dot {
-		width: 14px;
-		height: 14px;
-		border-radius: 999px;
-		background: var(--accent);
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
-		animation: pulse 2.2s ease-in-out infinite;
-	}
-
-	@keyframes pulse {
-		0% {
-			box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
-		}
-		70% {
-			box-shadow: 0 0 0 22px color-mix(in srgb, var(--accent) 0%, transparent);
-		}
-		100% {
-			box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
-		}
-	}
-
-	.cta.muted {
-		color: rgba(242, 242, 240, 0.7);
-		font-weight: 500;
-	}
-
-	.preview {
-		flex: 1 1 auto;
-		width: 100%;
-		min-height: 0;
-		object-fit: cover;
-		object-position: center 42%;
-	}
-
-	.card-body {
-		flex: 0 0 auto;
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		padding: 1.25rem 1.4rem 1.5rem;
-	}
-
-	.meta {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-
-	.platforms {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		opacity: 0.65;
-	}
-
-	.plat {
-		width: 15px;
-		height: 15px;
-		fill: currentColor;
-	}
-
-	.eyebrow {
-		align-self: flex-start;
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: #0c0c0d;
-		background: var(--accent);
-		padding: 0.2rem 0.55rem;
-		border-radius: 999px;
-	}
-
-	.card-body h2 {
-		margin: 0;
-		font-size: clamp(1.15rem, 1.5vw, 1.4rem);
-		letter-spacing: -0.01em;
-		font-weight: 600;
-	}
-
-	.card.dark .card-body p {
-		color: rgba(242, 242, 240, 0.72);
-	}
-
-	.card.light .card-body p {
-		color: rgba(12, 12, 13, 0.68);
-	}
-
-	.card-body p {
-		margin: 0;
-		font-size: 0.9375rem;
-		line-height: 1.5;
-		display: -webkit-box;
-		-webkit-line-clamp: 4;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-	}
-
-	.cta {
-		margin-top: 0.6rem;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-	}
-
-	/* App-tile icon floating over the preview's top-left corner, matching
-	   the card's own corner radius so it reads as part of the card. */
-	.app-icon {
-		position: absolute;
-		top: 1.1rem;
-		left: 1.1rem;
-		width: clamp(52px, 5vw, 64px);
-		aspect-ratio: 1;
-		border-radius: 24%;
-		object-fit: cover;
-		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
-		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.arrow {
-		color: var(--accent);
-		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	/* Lime or amber on light grey is barely there. */
-	.card.light .arrow {
-		color: inherit;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.card:hover .app-icon {
-			transform: scale(1.05);
-		}
-
-		.card:hover .arrow {
-			transform: translateX(4px);
-		}
-	}
-
-	.about {
-		flex: 1 1 auto;
-		width: 100%;
-		margin-right: var(--pad);
-		display: flex;
-		flex-direction: column;
-		/* Anchors the mobile IG icon to this card's top-right corner. */
-		position: relative;
-		background: #f0f0ee;
-		border-radius: 22px;
-		padding: clamp(1.5rem, 3vw, 3rem);
-		/* No bottom padding — the photo is a transparent cut-out that bleeds
-		   to the edge, and overflow keeps it inside the rounded corners. */
-		padding-bottom: 0;
-		overflow: hidden;
-	}
-
-	/* Takes the whole top half; the photo row is what's left at the bottom. */
-	.about-text {
-		flex: 1 1 auto;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: 0.5rem;
-	}
-
-	/* Figure block on the floor to the left, IG box pushed to the right. */
-	.about-bottom {
-		flex: 0 0 auto;
-		display: flex;
-		align-items: flex-end;
-	}
-
-	/* The whole composition scales as one block: sizing this element is the
-	   only lever, and the viewBox keeps shapes and photo locked together. */
-	.about-figure {
-		flex: 0 1 auto;
-		height: clamp(260px, 44vh, 460px);
-		width: auto;
-		/* Square viewBox — width follows height at that fixed ratio. */
-		aspect-ratio: 1 / 1;
-		max-width: 62%;
-		min-height: 0;
-		/* Clips the avatar as it slides past the bottom edge on a swap. A
-		   clipPath would need an id, and the panel's clones get their ids
-		   stripped — the clone's avatar would then spill out unclipped. */
-		overflow: hidden;
-	}
-
-	/* Persona swap: the avatar drops out of frame and the next one rises
-	   back up, as if stepping behind the shapes. transform on the <image>
-	   is GPU-friendly and, unlike animating y, can't disturb layout. */
-	.avatar {
-		/* Percentage transforms on SVG children resolve against the viewBox
-		   origin by default; fill-box makes 30% mean 30% of the avatar. */
-		transform-box: fill-box;
-		transition: transform 0.19s cubic-bezier(0.4, 0, 1, 1), opacity 0.14s ease;
-	}
-
-	.avatar.swapping {
-		transform: translateY(30%);
-		opacity: 0;
-	}
-
-	/* Easing flips on the way in so it decelerates into place. */
-	.avatar.entering {
-		transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.avatar,
-		.avatar.entering {
-			transition: none;
-		}
-	}
-
-	/* Shapes react to a persona swap: each drifts and scales a little, with
-	   its own offset and delay so they move as loose pieces rather than one
-	   block. Springy easing on the way back makes them settle. */
-	.blob {
-		transform-box: fill-box;
-		transform-origin: center;
-		/* Springy overshoot on the way home; the outward leg is short enough
-		   to finish inside the avatar's 280ms drop. */
-		transition: transform 0.46s cubic-bezier(0.34, 1.35, 0.5, 1);
-	}
-
-	/* Delays stay well under the 190ms drop, or a shape would be recalled
-	   before it had visibly moved and read as a twitch. */
-	.about-figure.reacting .blob {
-		transition-duration: 0.18s;
-		transition-timing-function: cubic-bezier(0.22, 0.7, 0.3, 1);
-	}
-
-	.about-figure.reacting .blob-a {
-		transform: translate(-4px, 5px) scale(1.06);
-	}
-
-	.about-figure.reacting .blob-b {
-		transform: translate(8px, -7px) scale(1.16);
-		transition-delay: 0.02s;
-	}
-
-	.about-figure.reacting .blob-c {
-		transform: translate(-9px, -5px) rotate(12deg);
-		transition-delay: 0.05s;
-	}
-
-	.about-figure.reacting .blob-d {
-		transform: translate(7px, 8px) rotate(-10deg);
-		transition-delay: 0.035s;
-	}
-
-	.about-figure.reacting .blob-e {
-		transform: translate(-8px, 7px) scale(1.28);
-		transition-delay: 0.06s;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.blob {
-			transition: none;
-		}
-	}
-
-	/* Muted accents so the shapes stay decoration and the cut-out reads first. */
-	.blob-a {
-		fill: #e2e6df;
-	}
-
-	.blob-b {
-		fill: var(--marker);
-		opacity: 0.55;
-	}
-
-	.blob-c {
-		fill: #dcdcd6;
-	}
-
-	.blob-d {
-		fill: #e8e2d6;
-	}
-
-	.blob-e {
-		fill: #cfd8cd;
-	}
-
-	.about-text h2 {
-		margin: 0;
-		font-size: clamp(1.4rem, 2.2vw, 2.1rem);
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		color: #0c0c0d;
-	}
-
-	.about-text p {
-		margin: 0;
-		/* No ch cap — the card is the measure, so the copy uses the full width. */
-		font-size: clamp(1rem, 1.25vw, 1.35rem);
-		line-height: 1.65;
-		color: #6b6b68;
-	}
-
-	/* Extra air before the closing line. */
-	.about-text p :global(br.gap) {
-		content: "";
-		display: block;
-		margin-bottom: 1.1em;
-	}
-
-	/* :global for the same reason as the hero spans — this paragraph's
-	   markup is swapped in by the locale switcher, unscoped. */
-	.about-text p :global(strong) {
-		font-weight: 600;
-		color: #0c0c0d;
-	}
-
-	/* Marker highlight: a background stripe sitting on the baseline, so it
-	   reads as swiped over the words rather than as a filled box. */
-	.about-text p :global(.hl) {
-		background: linear-gradient(transparent 55%, var(--marker) 55%);
-		padding: 0 0.15em;
-	}
-
-	/* Struck-through "wrong" version, dimmed so the correction reads louder. */
-	.about-text p :global(s) {
-		color: #666663;
-		text-decoration-color: #d94f4f;
-		text-decoration-thickness: 1.5px;
-	}
-
-	.about-link {
-		flex: 0 0 auto;
-		margin-left: auto;
-		margin-bottom: clamp(2rem, 6vh, 4rem);
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.7rem 0.9rem;
-		background: #fff;
-		border: 1px solid #e0e0dc;
-		border-radius: 14px;
-		font-size: 0.8rem;
-		color: #0c0c0d;
-		text-decoration: none;
-		transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.about-link:hover {
-			border-color: #c2c2be;
-		}
-	}
-
-	.about-link strong {
-		display: block;
-		font-weight: 600;
-	}
-
-	.about-link-label {
-		display: block;
-		font-size: 0.8rem;
-		color: #6b6b68;
-	}
-
-	.ig-icon {
-		flex: 0 0 auto;
-		width: 22px;
-		height: 22px;
-		fill: none;
-		stroke: #0c0c0d;
-		stroke-width: 1.6;
-	}
-
-	.about-link .arrow {
-		color: #b6b6b2;
-		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.about-link:hover .arrow {
-			transform: translateX(4px);
-		}
-	}
-
-	/* On the dark page background, outside the card — grey so it reads as
-	   fine print rather than competing with the frame. */
 	.foot {
-		flex: 0 0 auto;
-		width: 100%;
-		max-width: 1400px;
-		padding: 0 clamp(0.5rem, 1vw, 1rem);
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
-		font-size: 0.8rem;
-		color: #9a9aa0;
+		gap: 0.25rem 1.5rem;
+		padding: 1.5rem var(--gut) max(1.5rem, env(safe-area-inset-bottom));
+		color: #b9b9be;
+		font-size: 1rem;
 	}
 
-	@keyframes rise {
-		from {
-			opacity: 0;
-			transform: translateY(14px);
-			filter: blur(8px);
+	@media (hover: hover) and (pointer: fine) {
+		.btn:hover {
+			scale: 1.04;
 		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-			filter: blur(0);
+
+		.tile:hover img {
+			scale: 1.05;
+		}
+	}
+
+	/* El equipo entra a la foto uno detrás de otro. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.team {
+				view-timeline: --team;
+			}
+
+			.team img {
+				animation: stand-up linear both;
+				animation-timeline: --team;
+				animation-range: entry calc(5% + var(--i, 0) * 9%) entry calc(50% + var(--i, 0) * 9%);
+			}
+
+			.team li:nth-child(2) { --i: 3; }
+			.team li:nth-child(3) { --i: 1; }
+			.team li:nth-child(4) { --i: 4; }
+			.team li:nth-child(5) { --i: 2; }
+		}
+	}
+
+	@keyframes stand-up {
+		from {
+			transform: translateY(70%);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.frame {
-			animation: none;
-			opacity: 1;
-			filter: none;
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		.btn,
+		.key,
+		.tile img,
+		.about {
+			transition: none;
 		}
 	}
 
-	/* --- Hero drift (mobile only, built in JS) ------------------------
-	   Ambient layer behind the hero copy. Pointer-events off and aria-hidden
-	   on the container, so it's decoration only. */
-	.drift {
-		position: absolute;
-		inset: 0;
-		overflow: hidden;
-		pointer-events: none;
-		/* Behind .hero-text, which gets its own stacking context below. */
-		z-index: 0;
-		/* Makes cqw in the keyframes resolve against this layer's width. */
-		container-type: inline-size;
-	}
+	/* --- Móvil: una columna, y la ilustración cierra cada sección -------- */
+	@media (max-width: 900px) {
+		:global(body) {
+			font-size: 1.0625rem;
+		}
 
-	/* :global — these nodes are created in JS, so they never get Astro's
-	   scoping attribute and a scoped selector would miss them entirely. */
-	.drift :global(.drift-piece) {
-		position: absolute;
-		/* Anchored left; each keyframe set starts it off the correct edge
-		   with its own translate, so the same node works either way. */
-		left: 0;
-		width: var(--size);
-		height: var(--size);
-		/* Opacity is driven entirely by the keyframes — pieces fade in after
-		   entering and fade out before leaving, so nothing pops at an edge. */
-		opacity: 0;
-		animation: drift-left var(--dur) linear infinite;
-	}
+		.hero {
+			grid-template-columns: 1fr;
+			grid-template-rows: auto auto 1fr auto auto;
+		}
 
-	/* Set by the right arrow: a separate animation, not a reversed one, so
-	   pieces keep moving forward instead of retracing their path. */
-	.drift.to-right :global(.drift-piece) {
-		animation-name: drift-right;
-	}
+		h1 {
+			font-size: min(17.5vw, 10svh);
+			white-space: normal;
+		}
 
-	.drift :global(.drift-piece img),
-	.drift :global(.drift-piece svg) {
-		width: 100%;
-		height: 100%;
-		display: block;
-		border-radius: 24%;
-	}
-
-	/* A flat red fill reads heavier than the icons at the same opacity, so
-	   the hearts peak lower. Set as a variable, not opacity — the keyframes
-	   own the property itself. */
-	.drift :global(.drift-piece.is-heart) {
-		--peak: 0.1;
-	}
-
-	.drift :global(.drift-piece.is-heart svg) {
-		fill: #d94f4f;
-		border-radius: 0;
-	}
-
-	/* Each keyframe set spans edge to edge: the piece starts fully outside,
-	   fades up once it's clear of the border, holds, then fades out before
-	   reaching the far edge. cqw resolves against .drift's own width thanks
-	   to the container-type above. */
-	@keyframes drift-left {
-		from {
-			transform: translateX(100cqw);
-			opacity: 0;
-		}
-		12% {
-			opacity: var(--peak, 0.16);
-		}
-		88% {
-			opacity: var(--peak, 0.16);
-		}
-		to {
-			transform: translateX(calc(-1 * var(--size)));
-			opacity: 0;
-		}
-	}
-
-	@keyframes drift-right {
-		from {
-			transform: translateX(calc(-1 * var(--size)));
-			opacity: 0;
-		}
-		12% {
-			opacity: var(--peak, 0.16);
-		}
-		88% {
-			opacity: var(--peak, 0.16);
-		}
-		to {
-			transform: translateX(100cqw);
-			opacity: 0;
-		}
-	}
-
-	/* The layer fades in as a whole; the pieces keep their own timing under
-	   it, so the field arrives already in motion rather than starting cold. */
-	@keyframes drift-in {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@keyframes hero-in {
-		from {
-			opacity: 0;
-			transform: translateY(10px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.drift {
+		h1 :global(br) {
 			display: none;
 		}
 
-		.hero-text {
-			animation: none;
-		}
-	}
-
-	/* Beckoning down key: a slow, soft bounce that stops on first use.
-	   Only the shadow and offset move, so the keycap keeps its resting
-	   look between pulses. */
-	@keyframes beckon {
-		0%, 62%, 100% {
-			transform: translateY(0);
-			box-shadow: 0 2px 0 #d7d7d3, 0 3px 5px rgba(12, 12, 13, 0.12);
-		}
-		72% {
-			transform: translateY(3px);
-			box-shadow: 0 0 0 #d7d7d3, 0 1px 2px rgba(12, 12, 13, 0.14);
-		}
-		84% {
-			transform: translateY(0);
-			box-shadow: 0 2px 0 #d7d7d3, 0 3px 5px rgba(12, 12, 13, 0.12);
-		}
-	}
-
-	.nav-btn.beckon {
-		animation: beckon 2.6s ease-in-out infinite;
-		border-color: #c9c9c4;
-	}
-
-	/* On the hero panel, the arrow pointing the way the field already flows
-	   is a no-op — dimmed so that reads before it's pressed. Still focusable
-	   and still a button: the state is about relevance, not availability. */
-	.nav-btn.inert-dir {
-		opacity: 0.4;
-		box-shadow: none;
-		cursor: default;
-	}
-
-	/* Cancels the keycap hover above, which lives in the same pointer query
-	   — outside it this would have nothing to override. */
-	@media (hover: hover) and (pointer: fine) {
-		.nav-btn.inert-dir:hover {
-			background: linear-gradient(#fff, #f4f4f2);
-			color: #55555a;
-			border-color: #dcdcd8;
-		}
-	}
-
-	.nav-btn.inert-dir:active {
-		transform: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.nav-btn.beckon,
-		.soon-dot {
-			animation: none;
-		}
-
-		/* Near-zero rather than none: the loop settles on transitionend. */
-		.vslider {
-			transition-duration: 1ms;
-		}
-
-		.card,
-		.app-icon,
-		.arrow {
-			transition: none;
-		}
-	}
-
-	/* ---- Mobile: same full-screen app, stacked ----------------------
-	   Header pinned at the top, keyboard + footer pinned at the bottom,
-	   and the panel cycle (hero -> apps -> bio) taking the space left in
-	   between. Nothing scrolls the page itself — the panels slide, just
-	   like desktop. */
-	@media (max-width: 900px) {
-		/* Same inset card as desktop: the dark page shows through around a
-		   rounded frame, safe-area aware so it clears the notch and the home
-		   indicator. */
-		main {
-			padding: max(0.6rem, env(safe-area-inset-top)) 0.6rem
-				max(0.6rem, env(safe-area-inset-bottom));
-		}
-
-		/* The slider needs no side bleed here — the frame is the card, and a
-		   card reaching past its padding would break the rounded corner. */
-		.frame {
-			--pad: 1.1rem;
-			--edge-bleed: 0px;
-			border-radius: 24px;
-			padding-bottom: 0.9rem;
-			overflow: hidden;
-		}
-
-		/* Taller header with a bigger logo. The mark keeps a small upward
-		   bleed so its own internal padding doesn't read as a gap. */
-		.top {
-			height: auto;
-			min-height: 4rem;
-		}
-
-		.mark {
-			--mark-h: 4.6rem;
-			margin-top: -0.7rem;
-			margin-bottom: -0.7rem;
-		}
-
-		.lang {
-			min-height: 40px;
-			padding: 0.3rem 0.5rem;
-		}
-
-		/* One column, one row: the panel cycle owns everything between the
-		   header and the deck. The deck leaves the grid and pins itself. */
-		.grid {
-			grid-template-columns: 1fr;
-			grid-template-areas: "slider";
-			grid-template-rows: 1fr;
-			margin-top: 0.75rem;
-			gap: 0;
-		}
-
-		.vslider-wrap {
-			margin-right: 0;
-		}
-
-		/* The hero is a panel here, so it fills its panel and centres. */
-		.hero {
-			padding-right: 0;
-			width: 100%;
-			min-width: 0;
-			justify-content: center;
-			text-align: left;
-		}
-
-		/* The drift field is built in JS after first paint, so it would snap
-		   in fully formed. Fade the whole layer up once instead — the pieces
-		   are already mid-flight underneath. */
-		.drift {
-			animation: drift-in 1.1s ease-out both;
-		}
-
-		.hero-text {
-			animation: hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-		}
-
-		.hero-panel {
-			min-width: 0;
-		}
-
-
-		.hero h1 {
-			font-size: clamp(2.1rem, 9vw, 3rem);
-		}
-
-		.lede {
-			max-width: none;
-			font-size: 1rem;
-		}
-
-		/* Deck: keyboard over the fine print, both pinned under the panels.
-		   The deck only exists on mobile — desktop unpacks it in JS. */
-		.deck {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 1.1rem;
-			flex: 0 0 auto;
-			padding-top: 1.6rem;
-		}
-
-		.nav {
+		.fede {
+			grid-area: 3 / 1;
+			width: min(92vw, 37svh);
 			margin-top: 0;
 		}
 
-		/* Bigger tap targets, and the cluster centred on the thumb. */
-		.nav-btn {
-			width: 58px;
-			height: 58px;
-			font-size: 1.2rem;
+		/* Fede se apoya en esta franja como en un mostrador. */
+		.who,
+		.pitch {
+			grid-column: 1;
+			z-index: 1;
+			margin-inline: calc(-1 * var(--gut));
+			padding: 1.1rem var(--gut) 0;
+			background: var(--ink);
+			color: #fff;
 		}
 
-		.nav-cluster,
-		.nav-row {
-			gap: 0.45rem;
+		.who {
+			grid-row: 4;
 		}
 
-		.foot {
-			font-size: 0.75rem;
+		.keys {
+			margin-top: 1rem;
 		}
 
-		/* One card per screen, with the next one just peeking. */
-		.card {
-			flex-basis: 88%;
-			min-height: 0;
+		.pitch {
+			--btn: #fff;
+			--btn-ink: var(--ink);
+			grid-row: 5;
+			padding-block: 1.75rem 2.5rem;
 		}
 
-		.slider {
-			gap: 0.75rem;
+		.pitch p {
+			max-width: 44ch;
 		}
 
-		.card-body {
-			padding: 1rem 1.1rem 1.2rem;
+		.wall {
+			grid-template-columns: 1fr 1fr;
 		}
 
-		.card-body p {
-			-webkit-line-clamp: 3;
-			font-size: 0.9rem;
+		.tile h2 {
+			font-size: clamp(2.1rem, 11vw, 5.5rem);
 		}
 
-		.app-icon {
-			top: 0.85rem;
-			left: 0.85rem;
-			width: 48px;
+		.next {
+			grid-column: span var(--span2);
 		}
 
-		/* No bleed to fill on mobile. Bottom padding stays 0 — the photo is
-		   a transparent cut-out that runs to the card's edge. */
 		.about {
-			margin-right: 0;
-			padding: 1.5rem 1.25rem 0;
+			grid-template-columns: 1fr;
 		}
 
-		.about-text h2 {
-			font-size: 1.5rem;
-		}
-
-		.about-text p {
-			font-size: 0.92rem;
-			line-height: 1.6;
-		}
-
-		/* The photo owns the bottom of the card; the IG link becomes a plain
-		   icon pinned to the top-right corner. */
-		.about-bottom {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 0;
-			flex: 1 1 auto;
-			min-height: 0;
-			justify-content: flex-end;
-		}
-
-		/* The copy keeps its natural height; the figure below is what flexes. */
-		.about-text {
-			flex: 0 0 auto;
-		}
-
-		/* Fills whatever the text leaves and sits flush on the card's bottom
-		   edge. aspect-ratio is dropped so height follows the free space
-		   rather than the square viewBox. */
-		.about-figure {
-			flex: 1 1 auto;
-			height: auto;
-			min-height: 170px;
-			max-height: none;
-			aspect-ratio: auto;
-			max-width: 100%;
-			width: 100%;
-			align-self: stretch;
-			margin-bottom: 0;
-			pointer-events: none;
-			/* Explicitly below the floating IG icon: without a z-index the
-			   figure paints after it in document order and covers it. */
-			position: relative;
-			z-index: 0;
-		}
-
-		/* Icon only, floated over the card's top-right corner — same anchor
-		   as .app-icon on the app cards, so the two read as one pattern. */
-		.about-link {
-			position: absolute;
-			top: 0.9rem;
-			right: 0.9rem;
-			z-index: 2;
-			margin: 0;
-			padding: 0.7rem;
-			gap: 0;
-			border-radius: 999px;
-			background: #fff;
-			border-color: #e4e4e0;
-		}
-
-		/* Label, handle and arrow are desktop affordances — the icon carries
-		   the whole link here. */
-		.about-link > span:not(.ig-icon),
-		.about-link .arrow {
-			display: none;
-		}
-
-		.ig-icon {
-			width: 20px;
-			height: 20px;
+		.about h2 {
+			font-size: 15vw;
 		}
 	}
 
-	/* Short phones: the bio is the tallest panel, so give it the most
-	   help before anything clips. */
-	@media (max-width: 900px) and (max-height: 700px) {
-		.about-figure {
-			min-height: 130px;
+	@media (max-width: 600px) {
+		/* Dos filas: tres detrás y dos delante. */
+		.team {
+			flex-wrap: wrap;
+			justify-content: center;
+			background: linear-gradient(#0000 60%, var(--ink) 0);
 		}
 
-		.about-text p {
-			font-size: 0.85rem;
-			line-height: 1.5;
+		.team li {
+			flex: 0 0 33.33%;
 		}
 
-		.nav-btn {
-			width: 52px;
-			height: 52px;
+		.team li:nth-child(n + 4) {
+			flex-basis: 50%;
+			background: var(--room);
 		}
 
-		.card-body p {
-			-webkit-line-clamp: 2;
-		}
-	}
-
-	/* Landscape phones and 200% zoom: there's no room for a one-screen app,
-	   so keep a workable height and let the page scroll instead of clipping. */
-	@media (max-height: 600px) {
-		:global(html, body) {
-			height: auto;
-			overflow: hidden auto;
-		}
-
-		main {
-			width: 100%;
-			height: 660px;
-		}
-
-		.vslider-wrap {
-			touch-action: auto;
+		.team span {
+			padding-inline: 0.5rem;
+			font-size: 1rem;
 		}
 	}
 </style>

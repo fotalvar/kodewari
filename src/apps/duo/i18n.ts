@@ -19,11 +19,6 @@ const messages: Record<string, Record<Locale, string>> = {
     ca: "Gratis",
   },
   "wl.nav.secciones": { es: "Secciones", en: "Sections", ca: "Seccions" },
-  "wl.hero.eyebrow": {
-    es: "Solo o en pareja",
-    en: "On your own or as a couple",
-    ca: "Sol o en parella",
-  },
   "wl.hero.title1": {
     es: "Tus cuentas claras,",
     en: "Your money, sorted,",
@@ -48,59 +43,6 @@ const messages: Record<string, Record<Locale, string>> = {
     es: "Gratis en Android. Sin cuentas ni registros.",
     en: "Free on Android. No accounts, no sign-up.",
     ca: "Gratis a Android. Sense comptes ni registres.",
-  },
-  "wl.mock.resumen": { es: "Resumen", en: "Summary", ca: "Resum" },
-  "wl.mock.month": { es: "Agosto", en: "August", ca: "Agost" },
-  "wl.mock.aportacion": {
-    es: "Aportación del mes",
-    en: "This month's contribution",
-    ca: "Aportació del mes",
-  },
-  "wl.mock.tu": { es: "Tú", en: "You", ca: "Tu" },
-  "wl.mock.pareja": { es: "Pareja", en: "Partner", ca: "Parella" },
-  "wl.mock.vacaciones": { es: "Vacaciones", en: "Holiday", ca: "Vacances" },
-  "wl.mock.de": { es: "de", en: "of", ca: "de" },
-  "wl.mock.alquiler": { es: "Alquiler", en: "Rent", ca: "Lloguer" },
-  "wl.mock.super": { es: "Súper", en: "Groceries", ca: "Súper" },
-  "wl.marquee.1": {
-    es: "Proporcional o 50/50",
-    en: "Proportional or 50/50",
-    ca: "Proporcional o 50/50",
-  },
-  "wl.marquee.2": {
-    es: "Sin bancos conectados",
-    en: "No bank connections",
-    ca: "Sense bancs connectats",
-  },
-  "wl.marquee.3": {
-    es: "Tus datos, en tu dispositivo",
-    en: "Your data, on your device",
-    ca: "Les teves dades, al teu dispositiu",
-  },
-  "wl.marquee.4": {
-    es: "Copia en tu Google Drive",
-    en: "Backup in your Google Drive",
-    ca: "Còpia al teu Google Drive",
-  },
-  "wl.marquee.5": {
-    es: "Sincronización en pareja",
-    en: "Couple sync",
-    ca: "Sincronització en parella",
-  },
-  "wl.marquee.6": {
-    es: "Informes en PDF y Excel",
-    en: "PDF and Excel reports",
-    ca: "Informes en PDF i Excel",
-  },
-  "wl.marquee.7": {
-    es: "Metas de ahorro",
-    en: "Savings goals",
-    ca: "Objectius d'estalvi",
-  },
-  "wl.marquee.8": {
-    es: "PIN y biometría",
-    en: "PIN and biometrics",
-    ca: "PIN i biometria",
   },
   "wl.features.title1": {
     es: "Gastos, ingresos y ahorros,",
@@ -176,11 +118,6 @@ const messages: Record<string, Record<Locale, string>> = {
     es: "¿Quién ha adelantado más dinero? El balance entre los dos, claro y sin discusiones. Se desbloquea con monedas.",
     en: "Who has fronted more money? The balance between you, clear and with no arguments. Unlocks with coins.",
     ca: "Qui ha avançat més diners? El balanç entre tots dos, clar i sense discussions. Es desbloqueja amb monedes.",
-  },
-  "wl.duo.pill": {
-    es: "GRATIS",
-    en: "FREE",
-    ca: "GRATIS",
   },
   "wl.duo.title": {
     es: "En pareja, al día en los dos móviles",

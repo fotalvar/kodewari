@@ -1,6 +1,6 @@
 // Mockups de la home: una escena por app, con el arte real de cada proyecto
-// hermano (../wullet, ../Orion, ../linx, ../buks). No entra en el build.
-//   node mockups/render.mjs [duo|orion|linx|buks]   → public/<app>-mockup.webp
+// hermano (../wullet, ../Orion, ../linx, ../buks, ../Goü). No entra en el build.
+//   node mockups/render.mjs [duo|orion|linx|buks|gou]   → public/<app>-mockup.webp
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -29,7 +29,7 @@ async function screen(app, [x, y, w, h]) {
 }
 
 const FONTS =
-	"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;800&family=Space+Grotesk:wght@700&display=block";
+	"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@500&family=Overpass:wght@800&family=Plus+Jakarta+Sans:wght@500;600;800&family=Space+Grotesk:wght@700&display=block";
 
 const scenes = {
 	// Estudio verde neón: todo tumbado en isométrico, sombras duras, negro puro.
@@ -38,7 +38,7 @@ const scenes = {
 		return `<style>
 		body{background:#d4f34a;font-family:"Plus Jakarta Sans"}
 		.disc{position:absolute;width:640px;height:640px;border-radius:50%;background:#c3e52f;left:80px;top:80px}
-		.iso{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(24px) rotateX(48deg) rotateZ(-32deg)}
+		.iso{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(20px) scale(.82) rotateX(48deg) rotateZ(-32deg)}
 		.phone{position:absolute;left:292px;top:62px;width:300px;padding:10px;border-radius:50px;background:#0b0b0b;
 			box-shadow:-3px 3px 0 #2c2c2c,-6px 6px 0 #242424,-9px 9px 0 #1c1c1c,-12px 12px 0 #141414,-15px 15px 0 #0c0c0c,-52px 58px 44px rgba(50,66,0,.42)}
 		.phone img{display:block;width:100%;border-radius:41px}
@@ -168,6 +168,30 @@ const scenes = {
 			${spine("Orgullo y prejuicio", "#f0531c", "#141414", 66, 416)}
 		</div>
 		<div class="balda"></div>`;
+	},
+	// Plano del Eixample: manzanas con chaflán y las líneas de metro por sus calles.
+	async gou() {
+		const step = 116, m = 94, c = 24; // calle a calle, lado de la manzana y chaflán
+		const block = `M${c} 0H${m - c}L${m} ${c}V${m - c}L${m - c} ${m}H${c}L0 ${m - c}V${c}Z`;
+		const blocks = Array.from({ length: 144 }, (_, i) => `<path d="${block}" transform="translate(${(i % 12) * step + 11} ${Math.floor(i / 12) * step + 11})"/>`).join("");
+		const line = (d, color) => `<path d="${d}" stroke="#fff" stroke-width="25"/><path d="${d}" stroke="${color}" stroke-width="17"/>`;
+		const sign = (t, x, y, bg, ink = "#fff") => `<span class="sign" style="left:${x}px;top:${y}px;background:${bg};color:${ink}">${t}</span>`;
+		return `<style>
+		body{background:#1b4fd0;font-family:"Overpass";font-weight:800}
+		.full{position:absolute;inset:0}
+		.fade{position:absolute;inset:0 0 auto;height:210px;background:linear-gradient(#1b4fd0,#1b4fd000)}
+		.phone{position:absolute;left:246px;top:96px;width:308px;padding:10px;border-radius:52px;background:#111113;box-shadow:0 0 0 2px #ffffff40,0 34px 60px #06143d99}
+		.phone img{display:block;width:100%;border-radius:42px}
+		.sign{position:absolute;translate:-50% -50%;min-width:76px;height:64px;padding:5px 15px 0;border:5px solid #fff;border-radius:18px;display:grid;place-items:center;font-size:33px;line-height:1;box-shadow:0 10px 20px #06143d66}
+		</style>
+		<svg class="full" viewBox="0 0 800 800"><g transform="translate(400 400) rotate(45) translate(-696 -696)">
+			<g fill="#2b62e6">${blocks}</g>
+			<g fill="none" stroke-linejoin="round">
+				${line("M464 0V1392", "#37a239")}${line("M0 812H1392", "#e3242b")}${line("M928 0V580H1392", "#f5b800")}${line("M0 1044H696V1392", "#9b4a97")}
+			</g></g></svg>
+		<div class="fade"></div>
+		<div class="phone"><img src="${await screen("gou", [293, 98, 314, 702])}"></div>
+		${sign("L3", 118, 354, "#37a239", "#111")}${sign("L1", 684, 598, "#e3242b")}${sign("L4", 690, 290, "#f5b800", "#111")}${sign("L2", 112, 632, "#9b4a97")}`;
 	},
 };
 

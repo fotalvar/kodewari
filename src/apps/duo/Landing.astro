@@ -16,8 +16,6 @@ const PLAY_URL =
 // Prefijo de ruta por idioma: el castellano vive en la raíz.
 const home = locale === "es" ? "/duo/" : `/duo/${locale}/`;
 
-const MARQUEE = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => tr(`wl.marquee.${n}`));
-
 // Free vs. unlocked with coins (lib/puntos.ts). The core is free for everyone.
 const COMPARE = [
   { label: tr("wl.cmp.sync"), free: "✓", premium: "✓" },
@@ -31,21 +29,6 @@ const COMPARE = [
   { label: tr("wl.cmp.metas"), free: "1", premium: "∞" },
   { label: tr("wl.cmp.categorias"), free: "10", premium: "∞" },
 ];
-
-const icons = {
-  resumen: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,
-  reparto: `<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>`,
-  movimientos: `<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>`,
-  ahorros: `<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>`,
-  informe: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`,
-  equilibrio: `<path d="M12 3v18"/><path d="M7 7h10"/><path d="m5 7-3 6a3.5 3.5 0 0 0 7 0L6 7"/><path d="m19 7-3 6a3.5 3.5 0 0 0 7 0l-3-6"/>`,
-  sync: `<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/>`,
-  drive: `<path d="M12 2v13"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>`,
-  candado: `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
-};
-
-const stroke = (d: string, cls = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${d}</svg>`;
 
 const FEATURES = [
   "resumen",
@@ -135,157 +118,52 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
   <main id="top">
     <section class="wl-hero">
       <div class="wl-hero-copy">
-        <span class="wl-eyebrow">{tr("wl.hero.eyebrow")}</span>
-        <h1>
-          <span class="wl-hero-line1">{tr("wl.hero.title1")}</span>
-          <br />
-          <span class="wl-hl">
-            {tr("wl.hero.title2")}
-            <img src="/duo/logo.png" alt="" class="wl-hero-face" width="40" height="40" />
-          </span>
-        </h1>
+        <h1>{tr("wl.hero.title1")} {tr("wl.hero.title2")}</h1>
         <p class="wl-hero-sub">{tr("wl.hero.sub")}</p>
-        <div class="wl-hero-ctas">
-          <a class="wl-btn wl-btn--primary" href={PLAY_URL} target="_blank" rel="noreferrer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="wl-btn-icon"
-              aria-hidden="true"
-            >
-              <path d="M17.523 15.34l1.996-3.457a.416.416 0 0 0-.152-.567.416.416 0 0 0-.567.152l-2.02 3.497a12.24 12.24 0 0 0-9.56 0L4.6 11.469a.416.416 0 0 0-.567-.152.416.416 0 0 0-.152.567l1.996 3.457C2.938 17.156 1 20.313 1 24h22c0-3.687-1.938-6.844-5.477-8.66zM7 20a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
-            </svg>
-            {tr("wl.hero.download")}
-          </a>
-        </div>
+        <a class="wl-btn" href={PLAY_URL} target="_blank" rel="noreferrer">{tr("wl.hero.download")}</a>
         <p class="wl-hero-note">{tr("wl.hero.note")}</p>
       </div>
-
-      <div class="wl-hero-phone" aria-hidden="true">
-        <div class="wl-phone">
-          <div class="wl-phone-screen">
-            <div class="wl-mock-top">
-              <span class="wl-mock-hello">{tr("wl.mock.resumen")}</span>
-              <span class="wl-mock-month">{tr("wl.mock.month")}</span>
-            </div>
-            <div class="wl-mock-card wl-mock-card--dark">
-              <span class="wl-mock-label">{tr("wl.mock.aportacion")}</span>
-              <span class="wl-mock-amount">1.860&nbsp;€</span>
-              <div class="wl-mock-bar">
-                <span class="wl-mock-bar-a"></span>
-                <span class="wl-mock-bar-b"></span>
-              </div>
-              <div class="wl-mock-members">
-                <span>
-                  <i class="wl-dot wl-dot--a"></i>
-                  {tr("wl.mock.tu")} · 1.080&nbsp;€
-                </span>
-                <span>
-                  <i class="wl-dot wl-dot--b"></i>
-                  {tr("wl.mock.pareja")} · 780&nbsp;€
-                </span>
-              </div>
-            </div>
-            <div class="wl-mock-card">
-              <div class="wl-mock-goal-head">
-                <span class="wl-mock-goal-name">{tr("wl.mock.vacaciones")}</span>
-                <span class="wl-mock-goal-pct">64%</span>
-              </div>
-              <div class="wl-mock-progress"><span></span></div>
-              <span class="wl-mock-goal-sub">
-                1.920 € {tr("wl.mock.de")} 3.000 €
-              </span>
-            </div>
-            <div class="wl-mock-rows">
-              <div class="wl-mock-row">
-                <span class="wl-mock-row-icon" style="background:#4f8ef71a;color:#4f8ef7" set:html={stroke(icons.resumen)} />
-                <span class="wl-mock-row-name">{tr("wl.mock.alquiler")}</span>
-                <span class="wl-mock-row-amount">950&nbsp;€</span>
-              </div>
-              <div class="wl-mock-row">
-                <span class="wl-mock-row-icon" style="background:#22c55e1a;color:#22c55e" set:html={stroke(icons.movimientos)} />
-                <span class="wl-mock-row-name">{tr("wl.mock.super")}</span>
-                <span class="wl-mock-row-amount">312&nbsp;€</span>
-              </div>
-            </div>
-            <div class="wl-mock-dock">
-              <Fragment set:html={stroke(icons.resumen, "wl-mock-dock-icon wl-mock-dock-icon--active")} />
-              <Fragment set:html={stroke(icons.movimientos, "wl-mock-dock-icon")} />
-              <span class="wl-mock-dock-plus">+</span>
-              <Fragment set:html={stroke(icons.ahorros, "wl-mock-dock-icon")} />
-              <Fragment set:html={stroke(icons.informe, "wl-mock-dock-icon")} />
-            </div>
-          </div>
-        </div>
-      </div>
+      <img class="wl-hero-art" src="/duo-mockup.webp" alt="" width="1600" height="1600" fetchpriority="high" />
     </section>
 
-    <div class="wl-marquee" aria-hidden="true">
-      <div class="wl-marquee-track">
-        {
-          [...MARQUEE, ...MARQUEE].map((item) => (
-            <span class="wl-marquee-item">
-              {item}
-              <i class="wl-marquee-dot" />
-            </span>
-          ))
-        }
+    <section class="wl-features" id="funciones">
+      <div class="wl-features-head">
+        <h2>{tr("wl.features.title1")} {tr("wl.features.title2")}</h2>
+        <p>{tr("wl.features.sub")}</p>
       </div>
-    </div>
-
-    <section class="wl-section" id="funciones">
-      <h2 class="wl-section-title">
-        {tr("wl.features.title1")}{" "}
-        <span class="wl-hl-soft">{tr("wl.features.title2")}</span>
-      </h2>
-      <p class="wl-section-sub">{tr("wl.features.sub")}</p>
-      <div class="wl-features">
+      <dl>
         {
           FEATURES.map((f) => (
-            <article class="wl-feature">
-              <span class="wl-feature-icon" set:html={stroke(icons[f])} />
-              <h3>{tr(`wl.feat.${f}.title`)}</h3>
-              <p>{tr(`wl.feat.${f}.body`)}</p>
-            </article>
+            <div>
+              <dt>{tr(`wl.feat.${f}.title`)}</dt>
+              <dd>{tr(`wl.feat.${f}.body`)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="wl-pair">
+      <h2>{tr("wl.duo.title")}</h2>
+      <p class="wl-pair-body">{tr("wl.duo.body")}</p>
+      <div class="wl-pair-grid">
+        {
+          ["sync", "drive", "pin"].map((k) => (
+            <div>
+              <h3>{tr(`wl.duo.${k}.title`)}</h3>
+              <p>{tr(`wl.duo.${k}.body`)}</p>
+            </div>
           ))
         }
       </div>
     </section>
 
-    <section class="wl-section">
-      <div class="wl-duo-card">
-        <div class="wl-duo-copy">
-          <span class="wl-duo-pill">{tr("wl.duo.pill")}</span>
-          <h2>{tr("wl.duo.title")}</h2>
-          <p>{tr("wl.duo.body")}</p>
-        </div>
-        <div class="wl-duo-grid">
-          <div class="wl-duo-item">
-            <Fragment set:html={stroke(icons.sync)} />
-            <h3>{tr("wl.duo.sync.title")}</h3>
-            <p>{tr("wl.duo.sync.body")}</p>
-          </div>
-          <div class="wl-duo-item">
-            <Fragment set:html={stroke(icons.drive)} />
-            <h3>{tr("wl.duo.drive.title")}</h3>
-            <p>{tr("wl.duo.drive.body")}</p>
-          </div>
-          <div class="wl-duo-item">
-            <Fragment set:html={stroke(icons.candado)} />
-            <h3>{tr("wl.duo.pin.title")}</h3>
-            <p>{tr("wl.duo.pin.body")}</p>
-          </div>
-        </div>
+    <section class="wl-free" id="gratis">
+      <div class="wl-free-copy">
+        <h2>{tr("wl.premium.title1")} {tr("wl.premium.title2")}</h2>
+        <p>{tr("wl.premium.sub")}</p>
+        <a class="wl-btn" href={PLAY_URL} target="_blank" rel="noreferrer">{tr("wl.hero.download")}</a>
       </div>
-    </section>
-
-    <section class="wl-section" id="gratis">
-      <h2 class="wl-section-title">
-        {tr("wl.premium.title1")}{" "}
-        <span class="wl-hl-soft">{tr("wl.premium.title2")}</span>
-      </h2>
-      <p class="wl-section-sub">{tr("wl.premium.sub")}</p>
       <div class="wl-compare" role="table" aria-label={tr("wl.nav.premium")}>
         <div class="wl-compare-row wl-compare-row--header" role="row">
           <span role="columnheader"></span>
@@ -302,11 +180,6 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
           ))
         }
       </div>
-      <div class="wl-end">
-        <a class="wl-btn wl-btn--primary" href={PLAY_URL} target="_blank" rel="noreferrer">
-          {tr("wl.hero.download")}
-        </a>
-      </div>
     </section>
 
   </main>
@@ -318,9 +191,7 @@ const LANGS: Array<{ code: Locale; label: string; href: string }> = [
     <p>{tr("wl.footer.tagline")}</p>
     <div class="wl-footer-links">
       <a href={PLAY_URL} target="_blank" rel="noreferrer">Google Play</a>
-      <span aria-hidden="true">·</span>
       <a href="/duo/privacy-policy.html">{tr("wl.footer.privacidad")}</a>
-      <span aria-hidden="true">·</span>
       <a href="/">Kodewari</a>
     </div>
     <span class="wl-footer-copy">

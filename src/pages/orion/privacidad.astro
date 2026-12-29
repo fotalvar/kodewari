@@ -3,6 +3,7 @@ import Marketing from '../../apps/orion/Marketing.astro';
 import MHeader from '../../apps/orion/MHeader.astro';
 import MFooter from '../../apps/orion/MFooter.astro';
 import '../../apps/orion/marketing.css';
+import '../../apps/orion/web-tools.css';
 
 const lastUpdated = '20 de diciembre de 2026';
 ---
@@ -15,12 +16,9 @@ const lastUpdated = '20 de diciembre de 2026';
   <main class="m-shell">
     <a href="/orion/" class="m-back">← Volver a Orion</a>
 
-    <section class="m-hero" style="padding-left:0; padding-right:0; text-align:left;">
-      <div class="m-hero__inner" style="margin:0; max-width:720px;">
-        <span class="m-eyebrow">✦ Legal</span>
-        <h1 style="font-size:clamp(2rem,4vw+1rem,3.25rem);">Política de privacidad</h1>
-        <p>Última actualización: {lastUpdated}</p>
-      </div>
+    <section class="w-hero">
+      <h1>Política de privacidad</h1>
+      <p>Última actualización: {lastUpdated}</p>
     </section>
 
     <div class="m-prose">
