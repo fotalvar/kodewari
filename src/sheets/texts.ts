@@ -170,7 +170,7 @@ const texts: Record<string, [string, string, string]> = {
 		"Paraules, memòria i rapidesa, guiats per Linx, un linx ibèric. Cada repte t'ensenya la història d'una paraula i la guarda al teu quadern.",
 		"Words, memory and speed, guided by Linx, an Iberian lynx. Every challenge teaches you the story of a word and saves it in your notebook.",
 	],
-	"x.linx.note": ["Para iPhone, gratis, sin registro, en castellano y en catalán.", "Per a iPhone, gratis, sense registre, en castellà i en català.", "For iPhone, free, no sign-up, in Spanish and Catalan."],
+	"x.linx.note": ["Para iPhone, gratis, sin registro, en castellano.", "Per a iPhone, gratis, sense registre, en castellà.", "For iPhone, free, no sign-up, in Spanish."],
 	"x.linx.g": ["Encuentra los dos grupos", "Troba els dos grups", "Find the two groups"],
 	"x.linx.g.p": [
 		"Toca las cuatro palabras que van juntas. Es una muestra: en la app son 16 palabras y 4 grupos.",

@@ -7,7 +7,7 @@ import Legal from "../layouts/Legal.astro";
 const title = "Política de privacidad — Kodewari";
 const description =
 	"Qué datos usan Wüllet, Orion, Linx, Büks, Goü y la web de Kodewari, dónde se guardan y cómo puedes borrarlos.";
-const updated = "29 de diciembre de 2026";
+const updated = "31 de diciembre de 2026";
 const mail = "info@kodewari.com";
 
 const apps = [
@@ -146,11 +146,29 @@ const apps = [
 
 	<h2 id="linx">Linx</h2>
 	<p>
-		Tu nombre (opcional), el cuaderno, el progreso y los ajustes se guardan en tu móvil. Linx no
-		tiene cuentas ni servidores propios.
+		Tu nombre (opcional), el cuaderno, el progreso y los ajustes se guardan en tu móvil. Puedes
+		jugar sin crear una cuenta.
 	</p>
 	<ul>
-		<li><strong>Copia en iCloud.</strong> El progreso puede guardarse en tu iCloud. Nosotros no tenemos acceso.</li>
+		<li>
+			<strong>Cuenta (opcional).</strong> Si la creas, guardamos tu correo y una copia de tu
+			progreso, con el nombre que hayas puesto, para que lo recuperes si borras la app o cambias
+			de móvil. Están en una base de datos nuestra en Cloudflare, situada en la Unión Europea. No
+			usamos tu correo para nada más.
+		</li>
+		<li>
+			<strong>Códigos para entrar.</strong> Los envía Resend (Estados Unidos), que recibe tu correo
+			para hacerlo (<a href="https://resend.com/legal/privacy-policy">privacidad de Resend</a>).
+		</li>
+		<li>
+			<strong>Límite de uso.</strong> Para evitar abusos, el servidor cuenta los códigos pedidos con
+			un código derivado de tu correo y otro de tu dirección IP, sin guardar la IP. Los contadores de
+			días anteriores se borran la siguiente vez que alguien pide un código.
+		</li>
+		<li>
+			<strong>Copia en iCloud o en Google.</strong> El progreso también puede guardarse en tu iCloud
+			o, en Android, en tu copia de Google. Nosotros no tenemos acceso.
+		</li>
 		<li>
 			<strong>Anuncios.</strong> Hay vídeos con recompensa, que solo salen si los pides, y anuncios
 			entre niveles en las partidas extra. Puedes cambiar tu decisión sobre ellos en «Yo →
@@ -158,8 +176,16 @@ const apps = [
 		</li>
 	</ul>
 	<p>
-		<strong>Cómo borrar tus datos.</strong> En «Yo → Borrar todos mis datos» se borran del móvil y de
-		iCloud.
+		<strong>Cómo borrar tus datos.</strong> En «Yo → Borrar todos mis datos» se borran del móvil, de
+		iCloud o del almacén de Google Play y, si has entrado en tu cuenta, también la cuenta y su copia.
+		La copia de seguridad de Google se actualiza en la siguiente copia del móvil.
+	</p>
+	<h3 id="linx-borrar-cuenta">Borrar tu cuenta de Linx</h3>
+	<p>
+		En la app, ve a «Yo → Guardar mi progreso → Borrar la cuenta»: se borran al momento tu correo y la
+		copia de tu progreso. Si ya no tienes la app, escríbenos a
+		<a href={`mailto:${mail}?subject=Borrar%20mi%20cuenta%20de%20Linx`}>{mail}</a> desde el correo de la
+		cuenta y la borramos nosotros.
 	</p>
 
 	<h2 id="buks">Büks</h2>
@@ -231,7 +257,7 @@ const apps = [
 		legítimo.
 	</p>
 	<p>
-		Algunos proveedores, como Google, Groq y Cloudflare, pueden tratar datos fuera del Espacio
+		Algunos proveedores, como Google, Groq, Resend y Cloudflare, pueden tratar datos fuera del Espacio
 		Económico Europeo, sobre todo en Estados Unidos.
 	</p>
 
@@ -239,6 +265,7 @@ const apps = [
 	<ul>
 		<li>Lo que está en tu móvil, hasta que lo borres tú.</li>
 		<li>La sincronización de Wüllet y la copia de Goü, hasta que nos pidas borrarlas.</li>
+		<li>La cuenta de Linx y su copia, hasta que la borres.</li>
 		<li>Los textos que reportas en Orion, 90 días como máximo.</li>
 		<li>Los correos que nos envías, el tiempo necesario para atenderlos.</li>
 	</ul>
